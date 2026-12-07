@@ -79,7 +79,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 .setb{background:transparent;color:var(--head);border:1px solid var(--rose);padding:3px 14px;font-size:14px}.setb.on{background:var(--sage);border-color:var(--sageD);color:var(--fg)}
 .gw{width:130px!important;min-width:130px;flex:0 0 130px;padding:4px 10px;font-size:14px}
 details summary{cursor:pointer}
-.quote{font-size:15px;border-inline-start:4px solid var(--rose);padding-inline-start:12px;margin:10px 0}
+.cnote .fchips{display:flex;flex-wrap:wrap;gap:8px}.cnote .fchips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;display:inline-flex;gap:6px;align-items:center}.cnote .fchips b{color:var(--head)}.cnote .goal{margin:12px 0 4px;font-size:14px}.cnote details{margin-top:10px}.cdet{margin-top:12px;background:var(--card);border-radius:14px;padding:4px 14px 10px}.cdet h4{margin:14px 0 4px;color:var(--head);font-size:15px}.cdet p{margin:4px 0;font-size:14.5px;line-height:1.75}.cdet .cue{background:var(--blush);border-radius:10px;padding:6px 10px}.cnote summary{cursor:pointer;display:inline-block;list-style:none;border:none;background:var(--btn);color:var(--btnfg);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}.cnote summary::-webkit-details-marker{display:none}.cnote summary::after{content:' ▾'}.cnote details[open] summary::after{content:' ▴'}.quote{white-space:pre-line;font-size:15px;border-inline-start:4px solid var(--rose);padding-inline-start:12px;margin:10px 0}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 </style>
 </head>
@@ -290,6 +290,8 @@ function gHome(){
  if(pkg)h+='<div class="prog" aria-label="التقدم في الباقة"><i style="width:'+Math.min(100,Math.round(done/pkg*100))+'%"></i></div><div class="muted">أتممتِ '+n(done)+' من '+n(pkg)+' حصص</div>';
  h+='</div>';
  if(nx){var se=planOf(nx);h+='<div class="card"><div class="lbl">حصتكِ القادمة</div><h3>'+esc(dLabel(nx.date))+' · '+esc(tLabel(nx.time))+'</h3><p>الحصة '+n(nx.n||1)+': '+esc(se.t)+(nx.place?' · '+esc(nx.place):'')+'</p><p class="muted">نأمل أن تُحضري معكِ: '+BRING.slice(0,2).concat(se.b).map(esc).join('، ')+'</p>'+calBtn(nx)+'<p class="muted" style="margin:8px 0 0;font-size:13px">بعد إضافتها، فعّلي من التقويم تنبيهًا قبلها بيوم وقبلها بساعتين ⏳</p></div>'}
+ if(ME.comments&&ME.comments.length){var lc=sortS(ME.comments).reverse()[0],L=String(lc.text||'').split(/\n/).map(function(x){return x.trim()}).filter(Boolean),fo=L.filter(function(x){return /^[0-9٠-٩]+[.)]\s*/.test(x)}).map(function(x){return x.replace(/^[0-9٠-٩]+[.)]\s*/,'').replace(/\s*\([^)]*\)\s*$/,'')}),gl=L.filter(function(x){return /^هدفنا/.test(x)})[0]||'';
+  h+='<div class="card tint-sand cnote"><div class="row" style="justify-content:space-between"><div class="lbl">ملاحظات المدرّبة لكِ</div><span class="muted" style="font-size:13px">'+esc(dShort(lc.date))+'</span></div><p style="margin:6px 0 10px;font-weight:600">'+esc(L[0]||'')+'</p>'+(fo.length?'<div class="lbl" style="margin-bottom:6px">ما نطوّره معًا</div><div class="fchips">'+fo.map(function(x,i){return '<span><b>'+n(i+1)+'</b>'+esc(x)+'</span>'}).join('')+'</div>':'')+(gl?'<p class="goal">🎯 '+esc(gl)+'</p>':'')+'<details><summary>عرض التفاصيل والنصائح</summary><div class="cdet">'+L.slice(1).map(function(x){if(/^[0-9٠-٩]+[.)]/.test(x)||/^(🎾|🏠)/.test(x))return '<h4>'+esc(x)+'</h4>';if(/^تذكيركِ/.test(x))return '<p class="cue">💡 '+esc(x)+'</p>';if(/^هدفنا/.test(x))return '<p class="goal">🎯 '+esc(x)+'</p>';return '<p>'+esc(x)+'</p>'}).join('')+'</div></details></div>'}
  h+='<div class="tiles">'+GIRL_VIEWS.slice(1).map(function(v){return '<a class="tile" href="#'+v[0]+'"><b>'+v[1]+'</b><span>'+({bookings:'مواعيدكِ وحضوركِ',level:'تقييمكِ وتقدّمكِ',plan:'محتوى كل حصة',train:'تمارين في البيت',gym:'برنامج ٦ أيام',food:'قبل الحصة وبعدها',rules:'قوانين مبسّطة',videos:'شروحات تأسيسية',tips:'من المدرّبة',courts:'ملاعب الرياض',reviews:'تجارب المشتركات',slots:'حصة إضافية أو تعويضية'})[v[0]]+'</span></a>'}).join('')+'</div>';
  return h;
 }
@@ -297,13 +299,13 @@ function gcalUrl(s){if(!s.date||!s.time)return '';var se=planOf(s),d=s.date.repl
  var det='الحصة '+(s.n||1)+': '+se.t+'\nنأمل أن تُحضري معكِ: '+BRING.slice(0,2).concat(se.b).join('، ');
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('حصة '+(SPORT[s.sport||ME.sport]||'')+' – Jewel Plays')+'&dates='+d+'T'+t+'/'+d+'T'+e+'&ctz=Asia%2FRiyadh&details='+encodeURIComponent(det)+(s.place?'&location='+encodeURIComponent(s.place):'')}
 function calBtn(s){var u=gcalUrl(s);return u?'<a class="btn ghost sm" style="font-size:13px;padding:2px 12px;margin-top:6px" target="_blank" rel="noopener" href="'+esc(u)+'">📅 أضيفيها إلى تقويمكِ</a>':''}
-function planOf(s){var p=PLAN[s.sport]||PLAN[ME.sport]||PLAN.tennis;return p[((+s.n||1)-1)%p.length]}
+function planOf(s){if(s.t||s.c){var d=PLAN[s.sport]||PLAN[ME.sport]||PLAN.tennis,dd=d[((+s.n||1)-1)%d.length];return {t:s.t||dd.t,c:s.c?String(s.c).split(/\n+/).map(function(x){return x.replace(/^[\s•\-–·]+/,'').trim()}).filter(Boolean):dd.c,b:[]}}var p=PLAN[s.sport]||PLAN[ME.sport]||PLAN.tennis;return p[((+s.n||1)-1)%p.length]}
 function gBookings(){
  var ss=sortS((ME.group&&ME.group.sessions)||[]);
  var h='<h2>حجوزاتي</h2><p class="lead">حصص باقتكِ كلها، وما اكتمل منها عليه علامة ✓</p>';
  if(!ss.length)return h+'<div class="card tint-sand">لا حصص محجوزة بعد.. وستظهر هنا فور تثبيت المواعيد بإذن الله 🗓️</div>';
  var td=today();ss.forEach(function(s){var se=planOf(s),st=s.done?['تمت ✓','ok']:s.date===td?['اليوم','badminton']:s.date<td?['لم تتم','']:['قادمة',''];
-  h+='<div class="card'+(s.done?' tint-sage':'')+'"><div class="row" style="justify-content:space-between"><h3>'+esc(dLabel(s.date))+' · '+esc(tLabel(s.time))+'</h3><span class="chip '+st[1]+'">'+st[0]+'</span></div><p>الحصة '+n(s.n||1)+': '+esc(se.t)+' · <span class="muted">'+esc(SPORT[s.sport||ME.sport]||'')+(s.place?' · '+esc(s.place):'')+'</span></p>'+(s.note?'<div class="lbl">ملاحظات المدرّبة في الحصة</div><p class="quote">'+esc(s.note)+'</p>':'')+(!s.done&&s.date>=td?calBtn(s):'')+'</div>'});
+  h+='<div class="card'+(s.done?' tint-sage':'')+'"><div class="row" style="justify-content:space-between"><h3>'+esc(dLabel(s.date))+' · '+esc(tLabel(s.time))+'</h3><span class="chip '+st[1]+'">'+st[0]+'</span></div><p>الحصة '+n(s.n||1)+': '+esc(se.t)+' · <span class="muted">'+esc(SPORT[s.sport||ME.sport]||'')+(s.place?' · '+esc(s.place):'')+'</span></p>'+(!s.done&&se.c&&se.c.length?'<div class="lbl">ماذا سنأخذ</div><ul>'+se.c.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+(s.note?'<div class="lbl">ملاحظات المدرّبة في الحصة</div><p class="quote">'+esc(s.note)+'</p>':'')+(!s.done&&s.date>=td?calBtn(s):'')+'</div>'});
  return h;
 }
 function gLevel(){
@@ -412,7 +414,7 @@ var SPEC={
  assess:[['label','الاختبار','text'],['date','التاريخ','date'],['rally','الرالي (كور)','number'],['fh','الأمامية /١٠','number'],['bh','الخلفية /١٠','number'],['serve','الإرسال /١٠','number'],['volley','الطائرة /١٠','number'],['move','الحركة /٥','number'],['ntrp','المستوى (اختياري)','text']],
  comments:[['date','التاريخ','date'],['text','ملاحظتك لها','text']],
  groups:[['name','اسم المجموعة','text'],['pkg','عدد حصص الباقة','number']],
- sessions:[['date','التاريخ','date'],['time','الوقت','time'],['n','رقم الحصة','number'],['sport','الرياضة','sport'],['place','المكان','text'],['done','تمت','check'],['note','ملاحظاتك في الحصة (تشوفها البنات)','text']],
+ sessions:[['date','التاريخ','date'],['time','الوقت','time'],['n','رقم الحصة','number'],['sport','الرياضة','sport'],['place','المكان','text'],['done','تمت','check'],['t','موضوع الحصة (يظهر للبنات)','text'],['c','ماذا سنأخذ؟ (كل نقطة في سطر)','area'],['note','ملاحظاتك في الحصة (تشوفها البنات)','area']],
  slots:[['date','التاريخ','date'],['time','الوقت','time'],['sport','الرياضة','sport'],['place','المكان','text'],['cap','الأماكن','number'],['booked','المحجوز','number']],
  videos:[['title','العنوان','text'],['url','الرابط (https)','text'],['sport','الرياضة','sport'],['note','وصف قصير','text']],
  tips:[['text','النصيحة','text']],
@@ -425,6 +427,7 @@ function fieldHTML(path,f,val){
  if(t==='check')return '<label class="row" style="flex-direction:row;align-items:center"><input type="checkbox" data-path="'+p+'"'+(val?' checked':'')+' style="width:18px;height:18px"> '+f[1]+'</label>';
  if(t==='sport')return '<label>'+f[1]+'<select data-path="'+p+'">'+Object.keys(SPORT).map(function(k){return '<option value="'+k+'"'+(val===k?' selected':'')+'>'+SPORT[k]+'</option>'}).join('')+'</select></label>';
  if(t==='group')return '<label>'+f[1]+'<select data-path="'+p+'"><option value="">بدون (خاص)</option>'+COACH.groups.map(function(g){return '<option value="'+esc(g.id)+'"'+(val===g.id?' selected':'')+'>'+esc(g.name||'بدون اسم')+'</option>'}).join('')+'</select></label>';
+ if(t==='area')return '<label>'+f[1]+'<textarea data-path="'+p+'">'+esc(val)+'</textarea></label>';
  var warn=(t==='tel'&&val&&normPhone(val).length!==10)?'<span class="err">الرقم ناقص أو غير صحيح، نأمل أن يكون ١٠ أرقام يبدأ بـ 05</span>':'';
  return '<label>'+f[1]+'<input data-path="'+p+'" type="'+(t==='tel'?'text':t)+'"'+(t==='tel'?' inputmode="tel"':'')+' value="'+esc(val)+'">'+warn+'</label>';
 }
