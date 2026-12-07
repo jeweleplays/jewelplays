@@ -61,7 +61,7 @@ th{color:var(--head);font-weight:700;white-space:nowrap}
 .prog{height:14px;border-radius:999px;background:var(--blush);overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--rose);border-radius:999px}
 label{display:flex;flex-direction:column;font-size:13px;font-weight:600;color:var(--muted);gap:3px;min-width:0}
 input,select,textarea{font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 10px;width:100%;min-width:0}
-textarea{min-height:80px}
+textarea{min-height:80px}textarea[data-path$=".cp"]{min-height:300px;background:var(--blush)}textarea[data-path$=".c"]{min-height:120px}
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-height:42px;max-width:100%;text-align:start}
 .grid>*{min-width:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
@@ -414,7 +414,7 @@ var SPEC={
  assess:[['label','الاختبار','text'],['date','التاريخ','date'],['rally','الرالي (كور)','number'],['fh','الأمامية /١٠','number'],['bh','الخلفية /١٠','number'],['serve','الإرسال /١٠','number'],['volley','الطائرة /١٠','number'],['move','الحركة /٥','number'],['ntrp','المستوى (اختياري)','text']],
  comments:[['date','التاريخ','date'],['text','ملاحظتك لها','text']],
  groups:[['name','اسم المجموعة','text'],['pkg','عدد حصص الباقة','number']],
- sessions:[['date','التاريخ','date'],['time','الوقت','time'],['n','رقم الحصة','number'],['sport','الرياضة','sport'],['place','المكان','text'],['done','تمت','check'],['t','موضوع الحصة (يظهر للبنات)','text'],['c','ماذا سنأخذ؟ (كل نقطة في سطر)','area'],['note','ملاحظاتك في الحصة (تشوفها البنات)','area']],
+ sessions:[['date','التاريخ','date'],['time','الوقت','time'],['n','رقم الحصة','number'],['sport','الرياضة','sport'],['place','المكان','text'],['done','تمت','check'],['t','موضوع الحصة (يظهر للبنات)','text'],['c','ماذا سنأخذ؟ (كل نقطة في سطر)','area'],['cp','📋 خطة الحصة لكِ وحدكِ (لا تظهر للبنات)','area'],['note','ملاحظاتك في الحصة (تشوفها البنات)','area']],
  slots:[['date','التاريخ','date'],['time','الوقت','time'],['sport','الرياضة','sport'],['place','المكان','text'],['cap','الأماكن','number'],['booked','المحجوز','number']],
  videos:[['title','العنوان','text'],['url','الرابط (https)','text'],['sport','الرياضة','sport'],['note','وصف قصير','text']],
  tips:[['text','النصيحة','text']],
@@ -500,7 +500,7 @@ function publish(){
   return act.reduce(function(pr,g){return pr.then(function(){
    var grp=COACH.groups.filter(function(x){return x.id===g.group})[0];
    var me={name:g.name,sport:g.sport,fee:g.fee||'',until:accessEnd(g),pkg:+g.pkg||(grp&&+grp.pkg)||0,paid:!!g.paid,paidDate:g.paidDate||'',contractEnd:g.paidDate?addM(g.paidDate,CONTRACT_MONTHS):'',assess:g.assess||[],comments:g.comments||[],K:b64(Kraw),
-    group:grp?{name:grp.name,pkg:grp.pkg,sessions:grp.sessions||[],members:COACH.girls.filter(function(x){return x.group===grp.id&&x.active}).map(function(x){return first(x.name)})}:{sessions:[]}};
+    group:grp?{name:grp.name,pkg:grp.pkg,sessions:(grp.sessions||[]).map(function(x){var y={};for(var k in x)if(k!=='cp'&&k!=='_c')y[k]=x[k];return y}),members:COACH.girls.filter(function(x){return x.group===grp.id&&x.active}).map(function(x){return first(x.name)})}:{sessions:[]}};
    return derive(normPhone(g.phone),salt,iter).then(function(d){return seal(d.key,clean(me)).then(function(b){out.users[d.tag]=b})})})},Promise.resolve())
  }).then(function(){COACH.lastPub=out.at;doSave();return sb.from('published').upsert({id:1,state:out,updated_at:new Date().toISOString()}).then(function(r){if(r.error)throw r.error;PUB=out})}).then(function(){pubBusy=false;render();var s=document.getElementById('pubst');if(s)s.textContent='انتشرت ✓'},function(e){pubBusy=false;render();var s=document.getElementById('pubst');if(s)s.textContent=(e&&e.code==='conflict')?'فيه نسخة أحدث، الصفحة بتتحدث':'ما انتشرت، جربي مرة ثانية'});
 }
