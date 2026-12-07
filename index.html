@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>منصة Jewel Plays</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Pinyon+Script&display=swap">
 <style id="jp-style">
 :root{--bg:#FFFAFB;--card:#FFFFFF;--blush:#FBEAEE;--taif:#F6D3DB;--rose:#EDB4C2;--sand:#F3E2CF;--camel:#E6D0B6;--sage:#E1E6CF;--sageD:#C3CBA4;--line:#F1DCE2;--fg:#5E3441;--muted:#9A6F7B;--head:#A35A6E;--btn:#F2BCC8;--btnfg:#5E3441;--ok:#6E8A55;--warn:#B5687C;color-scheme:light}
 *{box-sizing:border-box}
@@ -13,8 +13,8 @@ html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--fg);fon
 .wrap{max-width:780px;margin:0 auto;padding-block:24px 80px}
 header{text-align:center;padding-block:6px 16px}
 .sig{font-family:'Pinyon Script','Snell Roundhand',cursive;font-size:52px;line-height:1.1;color:var(--head)}
-h1{font-family:'Aref Ruqaa','Noto Naskh Arabic',serif;font-weight:700;font-size:32px;line-height:1.4;margin:2px 0;color:var(--head)}
-h2{font-family:'Aref Ruqaa','Noto Naskh Arabic',serif;font-size:27px;font-weight:700;margin:4px 0 8px;color:var(--head);line-height:1.4}
+h1{font-family:inherit;font-weight:600;font-size:26px;line-height:1.5;margin:2px 0;color:var(--head)}
+h2{font-family:inherit;font-size:21px;font-weight:600;margin:4px 0 8px;color:var(--head);line-height:1.4}
 h3{font-size:17px;margin:0 0 4px;line-height:1.5}
 p{margin:0 0 10px}
 .lead{color:var(--muted)}
@@ -42,7 +42,7 @@ ul{margin:4px 0 8px;padding-inline-start:20px}li{margin-bottom:2px}
 .seg button{background:transparent;color:var(--muted);border-color:var(--line)}
 .seg button[aria-pressed="true"]{background:var(--blush);color:var(--fg);border-color:var(--rose)}
 .sess{display:grid;grid-template-columns:48px 1fr;gap:14px}.sess>div{min-width:0}
-.num{width:48px;height:48px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center;font-family:'Aref Ruqaa',serif;font-size:22px;font-weight:700;color:var(--head)}
+.num{width:48px;height:48px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center;font-family:inherit;font-size:19px;font-weight:600;color:var(--head)}
 .check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
 .check:last-child{border-bottom:0}
 .check input{width:20px;height:20px;margin-top:5px;accent-color:var(--rose);flex:0 0 auto}
@@ -55,7 +55,7 @@ th{color:var(--head);font-weight:700;white-space:nowrap}
 .track{height:12px;border-radius:999px;background:var(--blush);position:relative;overflow:hidden}
 .track i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:999px}
 .track i.a{background:var(--camel)}.track i.b{background:var(--sageD);opacity:.9;height:6px;top:3px}
-.big{font-family:'Aref Ruqaa',serif;font-size:44px;font-weight:700;color:var(--head);line-height:1.2}
+.big{font-family:inherit;font-size:38px;font-weight:600;color:var(--head);line-height:1.2}
 .prog{height:14px;border-radius:999px;background:var(--blush);overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--rose);border-radius:999px}
 label{display:flex;flex-direction:column;font-size:13px;font-weight:600;color:var(--muted);gap:3px;min-width:0}
 input,select,textarea{font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 10px;width:100%;min-width:0}
@@ -79,6 +79,8 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 details summary{cursor:pointer}
 .gcard{background:var(--card)!important}.cbox{margin-top:10px;background:var(--sand);border-radius:14px;padding:10px 12px}.chip.warn{background:#F6D3DB;color:var(--warn)}.scard{background:var(--card)!important}.plan .pstep{display:flex;gap:10px;align-items:flex-start}.plan .pstep b{flex:0 0 auto;background:var(--blush);border-radius:8px;padding:0 8px;font-size:13px}.plan .phead{font-weight:600;color:var(--head)}textarea[data-path$=".text"]{min-height:260px}.cnote .fchips{display:flex;flex-wrap:wrap;gap:8px}.cnote .fchips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;display:inline-flex;gap:6px;align-items:center}.cnote .fchips b{color:var(--head)}.cnote .goal{margin:12px 0 4px;font-size:14px}.cnote details{margin-top:10px}.cdet{margin-top:12px;background:var(--card);border-radius:14px;padding:4px 14px 10px}.cdet h4{margin:14px 0 4px;color:var(--head);font-size:15px}.cdet p{margin:4px 0;font-size:14.5px;line-height:1.75}.cdet .cue{background:var(--blush);border-radius:10px;padding:6px 10px}.cnote summary{cursor:pointer;display:inline-block;list-style:none;border:none;background:var(--btn);color:var(--btnfg);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}.cnote summary::-webkit-details-marker{display:none}.cnote summary::after{content:' ▾'}.cnote details[open] summary::after{content:' ▴'}.quote{white-space:pre-line;font-size:15px;border-inline-start:4px solid var(--rose);padding-inline-start:12px;margin:10px 0}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
+.blist{display:flex;flex-direction:column;gap:8px;margin-top:10px}.brow{background:var(--card,#fff);border-radius:14px;border:1px solid var(--line);overflow:hidden}.brow summary{list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;cursor:pointer}.brow summary::-webkit-details-marker{display:none}.brow .bd{font-weight:600;flex:1 1 140px;min-width:0}.brow .bt{color:var(--muted,#888);font-size:14px}.brow .bm{font-size:13px;color:var(--head);text-decoration:underline}.brow[open] .bm{opacity:.5}.brow .bmore{padding:0 14px 12px;border-top:1px dashed rgba(0,0,0,.08)}.brow.bdone{opacity:.75}.brow.bnow{border-color:var(--head);box-shadow:0 0 0 2px rgba(0,0,0,.04)}.bcal{display:inline-block;margin-top:4px}
+.gday summary{list-style:none;cursor:pointer}.gday summary::-webkit-details-marker{display:none}.gday .bm{font-size:13px;color:var(--head);text-decoration:underline;flex:0 0 auto}.gday[open] .bm{opacity:.5}.gday[open] summary{margin-bottom:10px}.gtoday{border:2px solid var(--head);background:var(--blush)}.gnow{background:linear-gradient(135deg,var(--taif),var(--blush));border-radius:16px;padding:14px 16px;margin:10px 0}.gnow b{font-size:19px;color:var(--head)}.gnow p{margin:4px 0 0;color:var(--fg)}
 </style>
 </head>
 <body>
@@ -297,13 +299,19 @@ function gcalUrl(s){if(!s.date||!s.time)return '';var se=planOf(s),d=s.date.repl
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('حصة '+(SPORT[s.sport||ME.sport]||'')+' – Jewel Plays')+'&dates='+d+'T'+t+'/'+d+'T'+e+'&ctz=Asia%2FRiyadh&details='+encodeURIComponent(det)+(s.place?'&location='+encodeURIComponent(s.place):'')}
 function calBtn(s){var u=gcalUrl(s);return u?'<a class="btn ghost sm" style="font-size:13px;padding:2px 12px;margin-top:6px" target="_blank" rel="noopener" href="'+esc(u)+'">📅 أضيفيها إلى تقويمكِ</a>':''}
 function planOf(s){if(s.t||s.c){var d=PLAN[s.sport]||PLAN[ME.sport]||PLAN.tennis,dd=d[((+s.n||1)-1)%d.length];return {t:s.t||dd.t,c:s.c?String(s.c).split(/\n+/).map(function(x){return x.replace(/^[\s•\-–·]+/,'').trim()}).filter(Boolean):dd.c,b:[]}}var p=PLAN[s.sport]||PLAN[ME.sport]||PLAN.tennis;return p[((+s.n||1)-1)%p.length]}
+function sState(s){var td=today();if(s.done)return ['تمت ✓','ok'];if(s.date===td&&s.time){var nw=new Date(),p=s.time.split(':'),st=new Date(nw.getFullYear(),nw.getMonth(),nw.getDate(),+p[0],+p[1]),en=new Date(st.getTime()+3600000);if(nw>=st&&nw<en)return ['جارية الآن','badminton'];if(nw<st)return ['اليوم','badminton']}if(s.date<td||s.date===td)return ['لم تتم',''];return ['قادمة','']}
+function icsAll(ss){var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jewel Plays//AR','CALSCALE:GREGORIAN'];ss.forEach(function(s,i){if(!s.date||!s.time||s.done)return;var se=planOf(s),d=s.date.replace(/-/g,''),p=s.time.split(':'),h=+p[0],e=h+1;if(e>23)return;var pd=function(x){return (x<10?'0':'')+x};L.push('BEGIN:VEVENT','UID:jp-'+d+'-'+i+'@jewelplays','DTSTAMP:20260101T000000Z','DTSTART;TZID=Asia/Riyadh:'+d+'T'+pd(h)+p[1]+'00','DTEND;TZID=Asia/Riyadh:'+d+'T'+pd(e)+p[1]+'00','SUMMARY:حصة '+(SPORT[s.sport||ME.sport]||'')+' – Jewel Plays','DESCRIPTION:الحصة '+(s.n||1)+': '+String(se.t||'').replace(/[,;\n]/g,' '),(s.place?'LOCATION:'+String(s.place).replace(/[,;\n]/g,' '):''),'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:حصتكِ بعد ساعة','END:VALARM','END:VEVENT')});L.push('END:VCALENDAR');return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(L.filter(Boolean).join('\r\n'))}
 function gBookings(){
  var ss=sortS((ME.group&&ME.group.sessions)||[]);
- var h='<h2>حجوزاتي</h2><p class="lead">حصص باقتكِ كلها، وما اكتمل منها عليه علامة ✓</p>';
+ var h='<h2>حجوزاتي</h2>';
  if(!ss.length)return h+'<div class="card tint-sand">لا حصص محجوزة بعد.. وستظهر هنا فور تثبيت المواعيد بإذن الله 🗓️</div>';
- var td=today();ss.forEach(function(s){var se=planOf(s),st=s.done?['تمت ✓','ok']:s.date===td?['اليوم','badminton']:s.date<td?['لم تتم','']:['قادمة',''];
-  h+='<div class="card'+(s.done?' tint-sage':'')+'"><div class="row" style="justify-content:space-between"><h3>'+esc(dLabel(s.date))+' · '+esc(tLabel(s.time))+'</h3><span class="chip '+st[1]+'">'+st[0]+'</span></div><p>الحصة '+n(s.n||1)+': '+esc(se.t)+' · <span class="muted">'+esc(SPORT[s.sport||ME.sport]||'')+(s.place?' · '+esc(s.place):'')+'</span></p>'+(!s.done&&se.c&&se.c.length?'<div class="lbl">ماذا سنأخذ</div><ul>'+se.c.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+(s.note?'<div class="lbl">ملاحظات المدرّبة في الحصة</div><p class="quote">'+esc(s.note)+'</p>':'')+(!s.done&&s.date>=td?calBtn(s):'')+'</div>'});
- return h;
+ var td=today(),up=ss.filter(function(s){return !s.done&&s.date>=td});
+ if(up.length)h+='<a class="btn ghost sm bcal" href="'+icsAll(up)+'" download="jewel-plays.ics">📅 أضيفي كل الحصص إلى تقويمكِ</a>';
+ h+='<div class="blist">';
+ ss.forEach(function(s){var se=planOf(s),st=sState(s),cu=st[1]==='badminton';
+  var more='<p><b>الحصة '+n(s.n||1)+':</b> '+esc(se.t)+'</p>'+(s.place?'<p class="muted">📍 '+esc(s.place)+'</p>':'')+(!s.done&&se.c&&se.c.length?'<div class="lbl">ماذا سنأخذ</div><ul>'+se.c.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+(s.note?'<div class="lbl">ملاحظات المدرّبة</div><p class="quote">'+esc(s.note)+'</p>':'')+(!s.done&&s.date>=td?calBtn(s):'');
+  h+='<details class="brow'+(s.done?' bdone':'')+(cu?' bnow':'')+'"><summary><span class="bd">'+esc(dLabel(s.date))+'</span><span class="bt">'+esc(tLabel(s.time))+'</span><span class="chip '+st[1]+'">'+st[0]+'</span><span class="bm">المزيد</span></summary><div class="bmore">'+more+'</div></details>'});
+ return h+'</div>';
 }
 function gLevel(){
  var A=sortS(ME.assess||[]);
@@ -339,19 +347,23 @@ function gymSave(L){ls('jp-gymlog',JSON.stringify(L))}
 function setsOf(x){var m=String(x[3]).match(/^([٠-٩0-9]+)\s*×/);if(!m)return 1;return +m[1].replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632})||1}
 function exName(id){for(var a=0;a<GYM.length;a++)for(var b=0;b<GYM[a].ex.length;b++)if(GYM[a].ex[b][0]===id)return GYM[a].ex[b][1];return id}
 function lastRec(L,id,before){var ds=Object.keys(L).filter(function(d){return d<before&&L[d][id]&&(L[d][id].s||[]).some(Boolean)}).sort();if(!ds.length)return null;var d=ds[ds.length-1];return {d:d,r:L[d][id]}}
+var GOPEN={};document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.dataset&&d.dataset.gd!=null)GOPEN[d.dataset.gd]=d.open},true);
+function dayOfEx(id){return (+String(id).charAt(1)||1)-1}
+function gymToday(L,t){var has=function(d){return Object.keys(L[d]||{}).filter(function(id){return (L[d][id].s||[]).some(Boolean)})};var tt=has(t);if(tt.length)return {i:Math.max.apply(null,tt.map(dayOfEx)),busy:true};var ds=Object.keys(L).filter(function(d){return d<t&&has(d).length}).sort();if(!ds.length)return {i:0};var ld=Math.max.apply(null,has(ds[ds.length-1]).map(dayOfEx));return {i:(ld+1)%GYM.length}}
 function gGym(){
- var imgs=(GEN&&GEN.gymImg)||{},L=gymLog(),t=today(),T=L[t]||{};
+ var imgs=(GEN&&GEN.gymImg)||{},L=gymLog(),t=today(),T=L[t]||{},GT=gymToday(L,t);
  var h='<h2>برنامج الجيم</h2><p class="lead">ستة أيام في الأسبوع لتقوية الساعد والكتف والجذع والرجلين، كلها لخدمة ضربتكِ وحركتكِ في الملعب 🌱</p>';
- h+='<div class="card tint-blush"><h3>قبل أن تبدئي</h3><ul><li>نبدأ دائمًا بإحماءٍ ١٠ دقائق</li><li>اختاري وزنًا تُتمّين به التكرارات بأداءٍ صحيح، والأداء أهم من الثقل</li><li>راحة ٦٠ إلى ٩٠ ثانية بين المجموعات</li><li>اليوم السابع راحة، فالعضلة تقوى وهي ترتاح</li><li>إن شعرتِ بألمٍ حاد فتوقّفي، ويسعدني سؤالكِ في الخاص</li></ul><p class="muted" style="margin:0">بعد كل مجموعة اضغطي رقمها ✓، واكتبي الوزن إن شئتِ، فيُحفظ في سجلّكِ تلقائيًا.</p></div>';
- GYM.forEach(function(d,di){
-  h+='<div class="card"><div class="row" style="align-items:center;gap:12px">'+icon(d.ic,'gi day'+(di%4))+'<div style="min-width:0;flex:1"><h3>'+esc(d.t)+'</h3><p class="muted" style="margin:0">'+esc(d.goal)+'</p></div></div>';
+ h+='<details class="card tint-blush gday"><summary><div class="row" style="align-items:center"><h3 style="flex:1;margin:0">قبل أن تبدئي 📌</h3><span class="bm">المزيد</span></div></summary><ul><li>نبدأ دائمًا بإحماءٍ ١٠ دقائق</li><li>اختاري وزنًا تُتمّين به التكرارات بأداءٍ صحيح، والأداء أهم من الثقل</li><li>راحة ٦٠ إلى ٩٠ ثانية بين المجموعات</li><li>اليوم السابع راحة، فالعضلة تقوى وهي ترتاح</li><li>إن شعرتِ بألمٍ حاد فتوقّفي، ويسعدني سؤالكِ في الخاص</li></ul><p class="muted" style="margin:0">بعد كل مجموعة اضغطي رقمها ✓، واكتبي الوزن إن شئتِ، فيُحفظ في سجلّكِ تلقائيًا.</p></details>';
+ var cur=GYM[GT.i];h+='<div class="gnow"><div class="lbl">'+(GT.busy?'أحسنتِ.. أكملي تمارين اليوم 💪':'يلا 💪 اليوم دوركِ مع')+'</div><b>'+esc(cur.t)+'</b><p>'+esc(cur.goal)+'</p></div>';
+ GYM.forEach(function(d,di){var isT=di===GT.i,op=GOPEN[di]!=null?GOPEN[di]:isT;
+  h+='<details class="card gday'+(isT?' gtoday':'')+'" data-gd="'+di+'"'+(op?' open':'')+'><summary><div class="row" style="align-items:center;gap:12px">'+icon(d.ic,'gi day'+(di%4))+'<div style="min-width:0;flex:1"><h3>'+esc(d.t)+(isT?' <span class="chip badminton">اليوم ✨</span>':'')+'</h3><p class="muted" style="margin:0">'+esc(d.goal)+'</p></div><span class="bm">المزيد</span></div></summary>';
   d.ex.forEach(function(x){var u=imgs[x[0]];u=(u&&(/^\/_blob\//.test(u)||/^https:\/\//.test(u)))?u:(DEF_IMG[x[0]]||'');
    var n0=setsOf(x),r=T[x[0]]||{s:[],w:''},lr=lastRec(L,x[0],t),btns='';
    for(var k=0;k<n0;k++){var on=!!(r.s||[])[k];btns+='<button class="setb'+(on?' on':'')+'" data-act="gset" data-ex="'+x[0]+'" data-k="'+k+'" data-n="'+n0+'" aria-pressed="'+on+'">'+(on?'✓ ':'')+n(k+1)+'</button>'}
    h+='<div class="ex">'+(u?'<img src="'+esc(u)+'" alt="'+esc(x[1])+'" loading="lazy">':icon(d.ic,'gi sm day'+(di%4)))+'<div style="min-width:0;flex:1"><b>'+esc(x[1])+'</b> <span class="chip">'+esc(x[3])+'</span><br><span class="muted">'+esc(x[2])+'</span>'+
     '<div class="row" style="margin-top:8px">'+btns+'<input class="gw" data-act="gw" data-ex="'+x[0]+'" inputmode="decimal" placeholder="الوزن (كجم)" value="'+esc(r.w||'')+'"></div>'+
     (lr?'<p class="muted" style="margin:6px 0 0;font-size:13px">آخر مرة: '+esc(dLabel(lr.d))+'، '+cntW((lr.r.s||[]).filter(Boolean).length,'مجموعة واحدة','مجموعتان','مجموعات')+(lr.r.w?'، بوزن '+esc(lr.r.w)+' كجم':'')+'</p>':'')+'</div></div>'});
-  h+='</div>'});
+  h+='</details>'});
  var ds=Object.keys(L).filter(function(d){return Object.keys(L[d]).some(function(id){return (L[d][id].s||[]).some(Boolean)})}).sort().reverse();
  h+='<div class="card tint-sand"><h3>سجلّكِ 📒</h3>';
  if(!ds.length)h+='<p class="muted" style="margin:0">سجلّكِ فارغ بعد.. وأول مجموعة تُتمّينها ستظهر هنا ✨</p>';
