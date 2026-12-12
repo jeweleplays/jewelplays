@@ -81,6 +81,28 @@ details summary{cursor:pointer}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 .blist{display:flex;flex-direction:column;gap:8px;margin-top:10px}.brow{background:var(--card,#fff);border-radius:14px;border:1px solid var(--line);overflow:hidden}.brow summary{list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;cursor:pointer}.brow summary::-webkit-details-marker{display:none}.brow .bd{font-weight:600;flex:1 1 140px;min-width:0}.brow .bt{color:var(--muted,#888);font-size:14px}.brow .bm{font-size:13px;color:var(--head);text-decoration:underline}.brow[open] .bm{opacity:.5}.brow .bmore{padding:0 14px 12px;border-top:1px dashed rgba(0,0,0,.08)}.brow.bdone{opacity:.75}.brow.bnow{border-color:var(--head);box-shadow:0 0 0 2px rgba(0,0,0,.04)}.bcal{display:inline-block;margin-top:4px}
 .gday summary{list-style:none;cursor:pointer}.gday summary::-webkit-details-marker{display:none}.gday .bm{font-size:13px;color:var(--head);text-decoration:underline;flex:0 0 auto}.gday[open] .bm{opacity:.5}.gday[open] summary{margin-bottom:10px}.gtoday{border:2px solid var(--head);background:var(--blush)}.gnow{background:linear-gradient(135deg,var(--taif),var(--blush));border-radius:16px;padding:14px 16px;margin:10px 0}.gnow b{font-size:19px;color:var(--head)}.gnow p{margin:4px 0 0;color:var(--fg)}
+.sbar{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:none}.sbar::-webkit-scrollbar{display:none}
+.sbub{flex:0 0 auto;width:84px;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:var(--fg);font:inherit}
+.sring{width:74px;height:74px;border-radius:50%;padding:3px;background:conic-gradient(#C25E77,#F2BCC8,#C25E77);display:block}.sring span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:var(--card);border:3px solid var(--bg);font-size:30px;box-sizing:border-box}
+.sbub small{font-size:12px;line-height:1.35;text-align:center;font-weight:600}
+.sview{position:fixed;inset:0;z-index:100;background:#2a1419;display:flex;align-items:center;justify-content:center}
+.strack{width:min(100vw,480px);height:min(100dvh,860px);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}.strack::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;min-width:0;scroll-snap-align:start;box-sizing:border-box;padding:64px 26px 56px;display:flex;flex-direction:column;position:relative;color:#8C3F52;font-size:17px;line-height:1.7}
+.sl-rose{background:#C25E77;color:#fff}.sl-white{background:#fff}.sl-pink{background:#F2BCC8}.sl-blush{background:#F8E1E7}
+.sin{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:0;overflow-y:auto}
+.sk{font-weight:600;color:#A85A6C;font-size:15px}.sl-rose .sk{align-self:flex-start;background:#fff;color:#8C3F52;border-radius:999px;padding:4px 16px}
+.sh{font-size:30px;font-weight:600;line-height:1.35}.scover .sh{font-size:42px;line-height:1.3}
+.sp{margin:0}.sl-rose .sp{color:#F8E1E7;font-size:18px}
+.sst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sst div{background:rgba(255,255,255,.75);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}.sl-white .sst div{background:#F8E1E7}.sst b{font-size:22px;color:#C25E77;text-align:right}.sst span{font-size:14px;line-height:1.5}
+.sli{display:flex;flex-direction:column;gap:12px}.sli div{display:flex;gap:12px;align-items:flex-start}.sli i{flex:0 0 30px;height:30px;display:block}.sli i svg{width:30px;height:30px}.sli em{flex:0 0 32px;height:32px;border-radius:50%;background:#F2BCC8;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}.sl-pink .sli em{background:#fff}.sli span{min-width:0}
+.snote{background:rgba(255,255,255,.7);border-radius:16px;padding:12px 14px;font-size:15.5px}.sl-white .snote{background:#F8E1E7}
+.sline{position:relative;background:#F2BCC8;border-radius:16px;height:110px;overflow:hidden}.sline i{position:absolute;left:0;right:0;top:50px;height:10px;background:#fff}.sline span{position:absolute;right:16px;top:12px;font-size:14px;font-weight:600}.sline span+i+span{top:auto;bottom:10px;color:#A85A6C}.sball{position:absolute;left:50%;top:40px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#C25E77;box-shadow:0 0 0 4px #fff}
+.sbig{font-size:36px;font-weight:700;color:#C25E77}
+.sft{position:absolute;left:26px;right:26px;bottom:18px;display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.85}.sig2{font-family:'Pinyon Script',cursive;font-size:26px}
+.sprog{position:absolute;top:max(10px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(calc(100vw - 32px),448px);display:flex;gap:4px;z-index:2;direction:rtl}.sprog i{flex:1;height:3px;border-radius:3px;background:rgba(140,63,82,.25)}.sprog i.on{background:#8C3F52}
+.sx{position:absolute;top:max(20px,calc(env(safe-area-inset-top,0px) + 12px));left:max(14px,calc(50vw - 226px));z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#8C3F52;font-size:16px;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.18)}
+.snav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#8C3F52;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.18)}.snext{left:max(8px,calc(50vw - 280px))}.sprev{right:max(8px,calc(50vw - 280px))}
+@media (max-width:560px){.snav{top:auto;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:none;width:36px;height:36px;font-size:20px}.snext{left:16px}.sprev{right:16px}.sft{justify-content:center;gap:16px}}
 </style>
 </head>
 <body>
@@ -379,7 +401,67 @@ function gFood(){
  h+='<div class="card tint-sage"><h3>الماء أولًا 💧</h3><ul><li>نأمل أن تشربي الماء بانتظام طوال اليوم، لا وقت الحصة فقط</li><li>لا تنتظري العطش، فحين يأتي يكون جسمكِ قد احتاج الماء قبله</li><li>في الجو الحار أو الحصص الطويلة قد يفيدكِ مشروبٌ فيه أملاح (إلكترولايت)</li></ul></div><div class="card tint-sand"><h3>أطعمة نؤجّلها إلى ما بعد الحصة</h3><ul><li>الأطعمة الدسمة والمقلية، لأنها تُثقل الحركة</li><li>المشروبات الغازية والعصائر المحلّاة</li><li>الإكثار من القهوة إن كانت تسبب لكِ خفقانًا أو توترًا</li></ul></div><p class="note">هذه نصائح عامة للرياضيات، وليست خطة غذائية شخصية. وإن كانت لديكِ حالة صحية أو حساسية أو هدفٌ خاص، فنأمل استشارة أخصائية تغذية 🤍</p>';
  return h;
 }
-function gRules(){return '<h2>القوانين</h2><p class="lead">عشر قواعد أساسية تحتاجينها في الملعب، بصياغةٍ مبسّطة.</p>'+segHTML()+RULES[sportPick].map(function(r,i){return '<div class="card'+(i%3===0?' tint-blush':'')+'"><h3>'+esc(r[0])+'</h3><p>'+esc(r[1])+'</p></div>'}).join('')}
+var STORIES={
+tennis:[
+ {t:'كيف تُحسب النقاط؟',ic:'🎾',s:[
+  {bg:'rose',k:'قوانين التنس',h:'كيف تُحسب<br>النقاط؟',p:'من قواعد الاتحاد الدولي للتنس (<span dir="ltr">ITF</span>)'},
+  {bg:'white',k:'نقاط اللعبة',h:'صفر، ١٥، ٣٠، ٤٠',st:[['0','صفر (Love)'],['15','النقطة الأولى'],['30','النقطة الثانية'],['40','النقطة الثالثة']],note:'والنقطة التالية بعد <b>٤٠</b> تعني فوزكِ <b>باللعبة</b> (<span dir="ltr">Game</span>).'},
+  {bg:'pink',k:'التعادل',h:'لو تعادلنا ٤٠–٤٠؟',st:[['Deuce','تعادل'],['Advantage','تقدّم بنقطة']],note:'بعد التعادل تحتاجين <b>نقطتين متتاليتين</b> لتفوزي باللعبة.'},
+  {bg:'blush',k:'المجموعة والمباراة',h:'متى أفوز؟',li:[['n','<b>المجموعة</b> (<span dir="ltr">Set</span>): أول لاعبة تصل إلى <b>٦ ألعاب</b> بفارق لعبتين.'],['n','<b>٦–٦</b>؟ يُلعب <b>شوط فاصل</b> (<span dir="ltr">Tie-break</span>) إلى ٧ نقاط بفارق نقطتين.'],['n','<b>المباراة</b> غالبًا من أفضل <b>٣ مجموعات</b>.']]}]},
+ {t:'Fault ولا Let؟',ic:'🎯',s:[
+  {bg:'rose',k:'قوانين التنس',h:'<span dir="ltr">Fault</span><br>ولا <span dir="ltr">Let</span>؟',p:'متى تخسرين الإرسال، ومتى يُعاد من جديد؟'},
+  {bg:'white',k:'الإرسال',h:'الإرسال الصحيح',li:[['ok','تقفين <b>خلف الخط الخلفي</b>، بين العلامة الوسطى والخط الجانبي.'],['ok','ترسلين <b>قُطريًا</b> إلى مربع الإرسال المقابل.'],['ok','تبدئين كل لعبة من <b>اليمين</b>، ثم تتبادلين اليمين واليسار مع كل نقطة.'],['ok','لاعبة واحدة ترسل طوال اللعبة، ويتبادل الإرسال بعد <b>كل لعبة</b>.']]},
+  {bg:'pink',k:'<span dir="ltr">Fault</span> · خطأ في الإرسال',h:'لو الإرسال...',li:[['x','نزل <b>خارج مربع الإرسال</b>.'],['x','وقع <b>في الشبكة</b>.'],['x','لمستِ الخط الخلفي بقدمكِ قبل ضرب الكرة (<span dir="ltr">Foot fault</span>).']],note:'لكِ <b>محاولتان</b>، وخطآن متتاليان (<span dir="ltr">Double fault</span>) يعنيان نقطة لمنافستكِ.'},
+  {bg:'white',k:'<span dir="ltr">Let</span> · إعادة',h:'الإرسال يُعاد',p:'لا تُحسب لأحد، وتعيدين المحاولة نفسها.',li:[['re','لمست الكرة <b>الشبكة</b> ثم نزلت في مربع الإرسال الصحيح.'],['re','أرسلتِ <b>قبل أن تكون المستقبِلة جاهزة</b>.']],note:'<b>انتبهي:</b> لمست الشبكة <b>وخرجت</b>؟ هذا <span dir="ltr">Fault</span> وليس <span dir="ltr">Let</span>.'}]},
+ {t:'داخل ولا خارج؟',ic:'📏',s:[
+  {bg:'rose',k:'قوانين التنس',h:'داخل<br>ولا خارج؟',p:'متى تخسرين النقطة أثناء اللعب؟'},
+  {bg:'white',k:'خطأ وتخسرين النقطة',h:'لو أنتِ...',li:[['x','تركتِ الكرة <b>ترتدّ مرتين</b> قبل أن تضربيها.'],['x','ضربتِ الكرة <b>خارج الملعب</b> أو <b>في الشبكة</b>.'],['x','لمستِ <b>الشبكة</b> بجسمكِ أو بمضربكِ والكرة في اللعب.'],['x','لمستكِ الكرة أو لمست ملابسكِ.'],['x','ضربتِ الكرة <b>قبل أن تعبر الشبكة</b> إلى جهتكِ.']]},
+  {bg:'blush',k:'السؤال الذي يتكرر',h:'والكرة على الخط؟',line:1,big:'داخل!',p:'لأن <b>الخطوط جزء من الملعب</b>، فالكرة التي تلمس الخط ولو قليلًا تُحسب داخل.'},
+  {bg:'pink',k:'تبديل الجهة',h:'متى نتبادل الجهة؟',li:[['n','بعد <b>اللعبة الأولى</b>.'],['n','ثم بعد كل لعبتين: <b>الثالثة، والخامسة، والسابعة</b>...']],note:'احفظي القصة، وشاركيها مع من تلعب معكِ 🤍'}]},
+ {t:'مقاسات الملعب',ic:'🏟️',s:[
+  {bg:'rose',k:'ملعب التنس',h:'تعرفين<br>مقاسات الملعب؟',p:'كل الأرقام من قواعد الاتحاد الدولي (<span dir="ltr">ITF</span>)'},
+  {bg:'white',k:'الملعب كاملًا',h:'الطول والعرض',st:[['23.77 م','الطول'],['8.23 م','العرض في الفردي'],['10.97 م','العرض في الزوجي'],['6.40 م','مربع الإرسال من الشبكة']]},
+  {bg:'pink',k:'الشبكة',h:'ارتفاع الشبكة',st:[['0.914 م','في المنتصف'],['1.07 م','عند العمودين']],note:'لذلك الضربة <b>من فوق منتصف الشبكة</b> أسهل وأأمن 😉'}]}],
+badminton:[
+ {t:'كيف تُحسب النقطة؟',ic:'🏸',s:[
+  {bg:'rose',k:'قوانين الريشة الطائرة',h:'كيف تُحسب<br>النقطة؟',p:'النقاط والإرسال، من قوانين الاتحاد الدولي للريشة الطائرة (<span dir="ltr">BWF</span>)'},
+  {bg:'white',k:'النقاط',h:'الشوط ٢١ نقطة',li:[['n','المباراة من أفضل <b>٣ أشواط</b>، فمن تفوز بشوطين تفوز بالمباراة.'],['n','تفوزين بالشوط إذا وصلتِ إلى <b>٢١ نقطة</b> قبل منافستكِ.'],['n','كل تبادلٍ تكسبينه = <b>نقطة لكِ</b>، سواء كان الإرسال لكِ أو لمنافستكِ.'],['n','من تفوز بالشوط <b>ترسل أولًا</b> في الشوط الذي يليه.']]},
+  {bg:'pink',k:'التعادل والاستراحات',h:'لو تعادلنا؟',st:[['20 – 20','تحتاجين التقدّم بنقطتين لتفوزي'],['29 – 29','من تسجّل النقطة ٣٠ تفوز بالشوط']],note:'<b>٦٠ ثانية</b> استراحة عند وصول إحداكما إلى ١١ نقطة، و<b>دقيقتان</b> بين الأشواط.'},
+  {bg:'white',k:'الإرسال',h:'الإرسال الصحيح',li:[['ok','الريشة كلها <b>تحت ١٫١٥ متر</b> من الأرض لحظة الضرب.'],['ok','تضربين <b>قاعدة الريشة</b> أولًا.'],['ok','جزء من <b>قدميكِ</b> على الأرض وثابت حتى ترسلي.'],['ok','حركة المضرب <b>إلى الأمام دون توقف</b>.'],['ok','لا تلمسين <b>خطوط منطقة الإرسال</b>، لا أنتِ ولا المستقبِلة.']]},
+  {bg:'blush',k:'من أين ترسلين؟',h:'يمين ولا يسار؟',st:[['اليمين','نقاطكِ زوجية: صفر، ٢، ٤...'],['اليسار','نقاطكِ فردية: ١، ٣، ٥...']],note:'والمستقبِلة تقف دائمًا في منطقة الإرسال <b>المقابلة لكِ قُطريًا</b>.'}]},
+ {t:'Fault ولا Let؟',ic:'🎯',s:[
+  {bg:'rose',k:'قوانين الريشة الطائرة',h:'<span dir="ltr">Fault</span><br>ولا <span dir="ltr">Let</span>؟',p:'متى تخسرين النقطة، ومتى تُعاد من جديد؟'},
+  {bg:'white',k:'<span dir="ltr">Fault</span> · خطأ وتخسرين النقطة',h:'لو الريشة...',li:[['x','سقطت <b>خارج خطوط الملعب</b>.'],['x','لم <b>تعبر الشبكة</b>.'],['x','لمست <b>السقف أو الجدران</b>.'],['x','لمست <b>جسمكِ أو ملابسكِ</b>.'],['x','ضُربت <b>مرتين متتاليتين</b> منكِ، أو منكِ ومن شريكتكِ.']]},
+  {bg:'pink',k:'<span dir="ltr">Fault</span> · خطأ وتخسرين النقطة',h:'لو أنتِ...',li:[['x','لمستِ <b>الشبكة أو العمود</b> والريشة في اللعب.'],['x','ضربتِ الريشة وهي <b>في ملعب منافستكِ</b>.'],['x','<b>عرقلتِ منافستكِ</b> أو شتّتِّ انتباهها قصدًا.']]},
+  {bg:'white',k:'<span dir="ltr">Let</span> · إعادة',h:'النقطة تُعاد',p:'لا تُحسب لأحد، ومن أرسلت آخر مرة ترسل من جديد.',li:[['re','أرسلتِ <b>قبل أن تكون المستقبِلة جاهزة</b>.'],['re','بعد ردّ الإرسال <b>علقت الريشة فوق الشبكة</b>.'],['re','الريشة <b>تفكّكت</b> وانفصلت قاعدتها.']],note:'<b>انتبهي:</b> لو علقت الريشة بالشبكة <b>وقت الإرسال نفسه</b>، فهذا <span dir="ltr">Fault</span> وليس <span dir="ltr">Let</span>.'},
+  {bg:'blush',k:'السؤال الذي يتكرر',h:'والريشة على الخط؟',line:1,big:'داخل!',p:'لأن <b>الخطوط جزء من الملعب</b>، فالريشة التي تسقط على الخط تُحسب داخل.'}]},
+ {t:'مقاسات الملعب',ic:'🏟️',s:[
+  {bg:'rose',k:'ملعب الريشة الطائرة',h:'تعرفين<br>مقاسات الملعب؟',p:'كل الأرقام من قوانين الاتحاد الدولي (<span dir="ltr">BWF</span>)'},
+  {bg:'white',k:'الملعب كاملًا',h:'الطول والعرض',st:[['13.40 م','الطول'],['6.10 م','العرض في الزوجي'],['5.18 م','العرض في الفردي'],['40 mm','عرض كل خط']]},
+  {bg:'pink',k:'منطقة الإرسال',h:'خطوط الإرسال',st:[['1.98 م','خط الإرسال القصير من الشبكة'],['0.76 م','خط الإرسال الطويل للزوجي قبل الخط الخلفي']],note:'وفي الفردي، الخط الخلفي نفسه هو خط الإرسال الطويل.'},
+  {bg:'blush',k:'الشبكة والأدوات',h:'الشبكة والريشة',st:[['1.524 م','ارتفاع الشبكة في المنتصف'],['1.55 م','عند الأطراف'],['16','ريشة مثبّتة في القاعدة'],['4.74–5.50 غ','وزن الريشة']]}]}]};
+var SICON={ok:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F2BCC8"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#8C3F52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',x:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#C25E77"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',re:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F2BCC8"/><path d="M16.5 9.5A5 5 0 1 0 17 13" fill="none" stroke="#8C3F52" stroke-width="2.2" stroke-linecap="round"/><path d="M17 6.5v3.5h-3.5" fill="none" stroke="#8C3F52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+function slideHTML(s,i,N){var h='<div class="sk">'+s.k+'</div><div class="sh">'+s.h+'</div>';
+ if(s.line)h+='<div class="sline"><span>داخل الملعب</span><i></i><span>خارج</span><b class="sball"></b></div><div class="sbig">'+s.big+'</div>';
+ if(s.p)h+='<p class="sp">'+s.p+'</p>';
+ if(s.st)h+='<div class="sst">'+s.st.map(function(x){return '<div><b dir="ltr">'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div>';
+ if(s.li)h+='<div class="sli">'+s.li.map(function(x,j){return '<div>'+(x[0]==='n'?'<em>'+n(j+1)+'</em>':'<i>'+SICON[x[0]]+'</i>')+'<span>'+x[1]+'</span></div>'}).join('')+'</div>';
+ if(s.note)h+='<div class="snote">'+s.note+'</div>';
+ return '<section class="sl sl-'+s.bg+(i===0?' scover':'')+'"><div class="sin">'+h+'</div><div class="sft"><span>'+n(i+1)+' من '+n(N)+'</span><span class="sig2" dir="ltr">Jewel</span></div></section>'}
+function storiesHTML(sp){var L=STORIES[sp]||[];if(!L.length)return '';return '<div class="lbl">اسحبي واقرئي ✨</div><div class="sbar">'+L.map(function(x,i){return '<button class="sbub" data-act="story" data-sp="'+sp+'" data-i="'+i+'"><span class="sring"><span>'+x.ic+'</span></span><small dir="auto">'+esc(x.t)+'</small></button>'}).join('')+'</div>'}
+function openStory(sp,i){var S=STORIES[sp][i];if(!S)return;var N=S.s.length,ov=document.createElement('div');ov.className='sview';ov.dir='rtl';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',S.t);
+ ov.innerHTML='<div class="sprog">'+S.s.map(function(){return '<i></i>'}).join('')+'</div><button class="sx" aria-label="إغلاق">✕</button><div class="strack" tabindex="0">'+S.s.map(function(s,k){return slideHTML(s,k,N)}).join('')+'</div><button class="snav snext" aria-label="التالية">‹</button><button class="snav sprev" aria-label="السابقة">›</button>';
+ document.body.appendChild(ov);document.body.style.overflow='hidden';var tr=ov.querySelector('.strack'),bars=ov.querySelectorAll('.sprog i'),cur=0;
+ function idx(){var w=tr.clientWidth||1;return Math.min(N-1,Math.max(0,Math.round(Math.abs(tr.scrollLeft)/w)))}
+ function upd(){cur=idx();bars.forEach(function(b,k){b.className=k<=cur?'on':''});ov.querySelector('.sprev').style.visibility=cur===0?'hidden':'visible';ov.querySelector('.snext').textContent=cur===N-1?'✓':'‹'}
+ function go(k){if(k>=N){close();return}k=Math.max(0,k);tr.children[k].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})}
+ function close(){document.removeEventListener('keydown',kd);ov.remove();document.body.style.overflow=''}
+ function kd(e){if(e.key==='Escape')close();else if(e.key==='ArrowLeft')go(cur+1);else if(e.key==='ArrowRight')go(cur-1)}
+ tr.addEventListener('scroll',upd,{passive:true});document.addEventListener('keydown',kd);
+ ov.querySelector('.sx').onclick=close;ov.querySelector('.snext').onclick=function(){go(cur+1)};ov.querySelector('.sprev').onclick=function(){go(cur-1)};
+ upd();tr.focus()}
+
+function gRules(){var sg=segHTML();return '<h2>القوانين</h2><p class="lead">قوانين اللعبة بصورةٍ مبسّطة.. اضغطي على أي دائرة واسحبي 🤍</p>'+sg+storiesHTML(sportPick)+'<details class="card gday"><summary><div class="row" style="align-items:center"><h3 style="flex:1;margin:0">القواعد العشر مكتوبة 📖</h3><span class="bm">المزيد</span></div></summary>'+RULES[sportPick].map(function(r){return '<div style="border-top:1px dashed var(--line);padding:8px 0"><b>'+esc(r[0])+'</b><p style="margin:4px 0 0">'+esc(r[1])+'</p></div>'}).join('')+'</details>'}
 function gVideos(){
  var V=(GEN.videos||[]).filter(function(v){return safeUrl(v.url)});
  var h='<h2>الفيديوهات</h2><p class="lead">شروحات تأسيسية تعودين إليها متى شئتِ.</p>';
@@ -560,6 +642,7 @@ app.addEventListener('click',function(e){
  else if(a==='sport'){sportPick=el.dataset.sport;ls('jp-sport',sportPick);render()}
  else if(a==='paymsg'){var pt='أهلًا جويل 🤍\nتمّ تحويل مبلغ الباقة عبر STC Pay'+'\nالاسم: '+ME.name+(ME.group&&ME.group.name?'\nالمجموعة: '+ME.group.name:'')+(ME.fee?'\nالمبلغ: '+ME.fee:'')+'\nوأرفقتُ صورة الإيصال.';document.getElementById('paymsgbox').innerHTML=msgBox('paym',pt,PUB.wa||GEN.payStc)}
  else if(a==='copytxt'){var src=document.getElementById(el.dataset.src),cs=document.getElementById('copyst');try{navigator.clipboard.writeText(src.textContent).then(function(){cs.textContent='نُسخ ✓'},function(){cs.textContent='حدّدي النص وانسخيه'})}catch(x){cs.textContent='حدّدي النص وانسخيه'}}
+ else if(a==='story'){openStory(el.dataset.sp,+el.dataset.i)}
  else if(a==='gset'){var L=gymLog(),t=today();L[t]=L[t]||{};var r=L[t][el.dataset.ex]||{s:[],w:''};r.s=r.s||[];r.s[+el.dataset.k]=!r.s[+el.dataset.k];L[t][el.dataset.ex]=r;gymSave(L);var y=scrollY;render();scrollTo(0,y)}
  else if(a==='resetTrain'){ls(el.dataset.key,'{}');render()}
  else if(a==='logout'){ME=null;GEN=null;ls('jp-phone',null);location.hash='';render()}
