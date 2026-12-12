@@ -624,7 +624,7 @@ function publish(){
 app.addEventListener('submit',function(e){
  e.preventDefault();var f=e.target;
  if(f.id==='coachf'){var fd2=new FormData(f),mode=(e.submitter&&e.submitter.value)||'in',em=String(fd2.get('email')).trim(),pw=String(fd2.get('pass'));coachMsg='لحظات…';render();
-  (mode==='up'?sb.auth.signUp({email:em,password:pw}):sb.auth.signInWithPassword({email:em,password:pw})).then(function(r){if(r.error){coachMsg=r.error.message==='Invalid login credentials'?'البريد أو كلمة المرور غير صحيحة':r.error.message;render();return}if(mode==='up'&&!r.data.session){coachMsg='تم إنشاء الحساب. نرجو تأكيده من الرابط المرسل إلى بريدكِ، ثم الدخول.';render();return}coachSignedIn(r.data.user)});return}
+  (mode==='up'?sb.auth.signUp({email:em,password:pw}):sb.auth.signInWithPassword({email:em,password:pw})).then(function(r){if(r.error){coachMsg=r.error.message==='Invalid login credentials'?'البريد أو كلمة المرور غير صحيحة':/fetch|network/i.test(r.error.message)?'تعذّر الاتصال الآن، وكلمة المرور ليست السبب.. نرجو التأكد من الإنترنت ثم المحاولة من جديد':r.error.message;render();return}if(mode==='up'&&!r.data.session){coachMsg='تم إنشاء الحساب. نرجو تأكيده من الرابط المرسل إلى بريدكِ، ثم الدخول.';render();return}coachSignedIn(r.data.user)});return}
  if(f.id==='loginf'){var fd=new FormData(f);tryLogin(fd.get('phone'),!!fd.get('remember'))}
  if(f.id==='joinf'){var t=joinText(new FormData(f));document.getElementById('joinout').innerHTML=msgBox('joinmsg',t);document.getElementById('joinout').scrollIntoView({behavior:'smooth'})}
 });
@@ -664,7 +664,7 @@ window.addEventListener('hashchange',function(){render();scrollTo({top:0})});
 
 /* ---------- start ---------- */
 render();
-sb.from('published').select('state').eq('id',1).maybeSingle().then(function(r){if(r.data&&r.data.state)PUB=r.data.state;pubLoaded=true;render();var saved=ls('jp-phone');if(saved&&PUB.gen&&!ME)tryLogin(saved,true)});
+var pubTry=0;function loadPub(){sb.from('published').select('state').eq('id',1).maybeSingle().then(function(r){if(r.error&&pubTry<4){pubTry++;setTimeout(loadPub,1500*pubTry);return}if(r.error)loginErr='تعذّر الاتصال الآن.. نرجو التأكد من الإنترنت ثم تحديث الصفحة 🤍';if(r.data&&r.data.state)PUB=r.data.state;pubLoaded=true;render();var saved=ls('jp-phone');if(saved&&PUB.gen&&!ME)tryLogin(saved,true)},function(){if(pubTry<4){pubTry++;setTimeout(loadPub,1500*pubTry)}else{loginErr='تعذّر الاتصال الآن.. نرجو التأكد من الإنترنت ثم تحديث الصفحة 🤍';pubLoaded=true;render()}})}loadPub();
 sb.auth.getSession().then(function(r){var u=r.data&&r.data.session&&r.data.session.user;if(u)coachSignedIn(u)});
 })();
 </script>
