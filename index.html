@@ -118,6 +118,9 @@ nav a[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--g)}
 .sprog i.on{background:var(--g)}
 .brow.bnow{border-color:var(--g)}
 .tint-sage{background:var(--gl)}
+.balls{display:flex;flex-direction:column;gap:12px}.ballrow{display:flex;gap:12px;align-items:flex-start}.ballrow i{flex:0 0 34px;height:34px;border-radius:50%;box-shadow:inset -4px -4px 0 rgba(0,0,0,.08);position:relative}.ballrow i::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid rgba(255,255,255,.75);border-left-color:transparent;border-right-color:transparent}.ballrow p{margin:4px 0 0}.ballrow>div{min-width:0}
+.gear2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:8px}.gear2>div{background:var(--blush);border-radius:14px;padding:12px}.gear2 b{margin-left:6px}.gear2 p{margin:6px 0 0}
+.gtab{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0}.gtab>div{background:var(--gl,#E2EEDB);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}.gtab span{font-size:13px;color:var(--muted)}.gtab b{font-size:17px;text-align:right;color:var(--g,#3F7B55)}.gtab small{font-size:12.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -248,7 +251,7 @@ var NTRP_TXT={'1.0':'بداية الطريق: أول عهدكِ بالمضرب',
 
 /* ---------- routing ---------- */
 var HIDDEN={level:1,plan:1,train:1,food:1,videos:1,tips:1,reviews:1,slots:1};
-var GIRL_VIEWS_ALL=[['home','الرئيسية'],['bookings','حجوزاتي'],['level','مستواي'],['plan','الحصص'],['train','التدريب'],['gym','الجيم'],['food','التغذية'],['rules','القوانين'],['videos','الفيديوهات'],['tips','نصائح'],['courts','الملاعب'],['reviews','آراء المشتركات'],['slots','مواعيد متاحة']];
+var GIRL_VIEWS_ALL=[['home','الرئيسية'],['bookings','حجوزاتي'],['level','مستواي'],['plan','الحصص'],['train','التدريب'],['gym','الجيم'],['food','التغذية'],['rules','القوانين'],['gear','المعدات'],['videos','الفيديوهات'],['tips','نصائح'],['courts','الملاعب'],['reviews','آراء المشتركات'],['slots','مواعيد متاحة']];
 var GIRL_VIEWS=GIRL_VIEWS_ALL.filter(function(v){return !HIDDEN[v[0]]});
 function route(){return (location.hash||'').slice(1)}
 var sportPick=ls('jp-sport')||'tennis';
@@ -318,7 +321,7 @@ function girlHTML(r){
   ps+='<p class="ok" id="copyst" style="margin:6px 0 0"></p></div><div class="card tint-sage"><h3>بعد التحويل 🤍</h3><p>نأمل إرسال رسالة تأكيد الدفع عبر واتساب، مع صورة الإيصال، وستُفعَّل منصتكِ بإذن الله فور التأكيد.</p><button data-act="paymsg">أرسلي تأكيد الدفع</button><div id="paymsgbox" style="margin-top:10px"></div></div>';
   return ps+'<footer><button class="ghost sm" data-act="logout">تسجيل الخروج</button></footer>'}
  var h='<header><div class="sig" dir="ltr">Jewel Plays</div></header><nav aria-label="الأقسام">'+GIRL_VIEWS.map(function(v){return '<a href="#'+v[0]+'"'+(v[0]===r?' aria-current="page"':'')+'>'+v[1]+'</a>'}).join('')+'</nav>';
- h+=({home:gHome,bookings:gBookings,level:gLevel,plan:gPlan,train:gTrain,gym:gGym,food:gFood,rules:gRules,videos:gVideos,tips:gTips,courts:gCourts,reviews:gReviews,slots:gSlots})[r]();
+ h+=({home:gHome,bookings:gBookings,level:gLevel,plan:gPlan,train:gTrain,gym:gGym,food:gFood,rules:gRules,gear:gGear,videos:gVideos,tips:gTips,courts:gCourts,reviews:gReviews,slots:gSlots})[r]();
  return h+'<footer>المعلومات هنا عامة ومبسّطة.. ويسعدني سؤالكِ في الخاص متى شئتِ 🤍<br><button class="ghost sm" data-act="logout" style="margin-top:8px">تسجيل الخروج</button></footer>';
 }
 function nextSession(){var t=today(),s=sortS((ME.group&&ME.group.sessions)||[]).filter(function(x){return !x.done&&!x.x&&x.date&&x.date>=t});return s[0]}
@@ -330,7 +333,7 @@ function gHome(){
  h+='</div>';
  if(nx){var se=planOf(nx);h+='<div class="card"><div class="lbl">حصتكِ القادمة</div><h3>'+esc(dLabel(nx.date))+' · '+esc(tLabel(nx.time))+'</h3><p>الحصة '+n(nx.n||1)+': '+esc(se.t)+(nx.place?' · '+esc(nx.place):'')+'</p><p class="muted">نأمل أن تُحضري معكِ: '+BRING.slice(0,2).concat(se.b).map(esc).join('، ')+'</p>'+calBtn(nx)+'<p class="muted" style="margin:8px 0 0;font-size:13px">بعد إضافتها، فعّلي من التقويم تنبيهًا قبلها بيوم وقبلها بساعتين ⏳</p></div>'}
  if(ME.comments&&ME.comments.length){var lc=sortS(ME.comments).reverse()[0];h+='<div class="card tint-sand cnote"><div class="row" style="justify-content:space-between"><div class="lbl">ملاحظات المدرّبة لكِ</div><span class="muted" style="font-size:13px">'+esc(dShort(lc.date))+'</span></div>'+noteHTML(lc.text)+'</div>'}
- h+='<div class="tiles">'+GIRL_VIEWS.slice(1).map(function(v){return '<a class="tile" href="#'+v[0]+'"><b>'+v[1]+'</b><span>'+({bookings:'مواعيدكِ وحضوركِ',level:'تقييمكِ وتقدّمكِ',plan:'محتوى كل حصة',train:'تمارين في البيت',gym:'برنامج ٦ أيام',food:'قبل الحصة وبعدها',rules:'قوانين مبسّطة',videos:'شروحات تأسيسية',tips:'من المدرّبة',courts:'ملاعب الرياض',reviews:'تجارب المشتركات',slots:'حصة إضافية أو تعويضية'})[v[0]]+'</span></a>'}).join('')+'</div>';
+ h+='<div class="tiles">'+GIRL_VIEWS.slice(1).map(function(v){return '<a class="tile" href="#'+v[0]+'"><b>'+v[1]+'</b><span>'+({bookings:'مواعيدكِ وحضوركِ',level:'تقييمكِ وتقدّمكِ',plan:'محتوى كل حصة',train:'تمارين في البيت',gym:'برنامج ٦ أيام',food:'قبل الحصة وبعدها',rules:'قوانين مبسّطة',gear:'الكرة والمضرب',videos:'شروحات تأسيسية',tips:'من المدرّبة',courts:'ملاعب الرياض',reviews:'تجارب المشتركات',slots:'حصة إضافية أو تعويضية'})[v[0]]+'</span></a>'}).join('')+'</div>';
  return h;
 }
 function gcalUrl(s){if(!s.date||!s.time)return '';var se=planOf(s),d=s.date.replace(/-/g,''),t=s.time.replace(':','')+'00',h=+s.time.split(':')[0]+1,m=s.time.split(':')[1],e=(h<10?'0':'')+h+m+'00';if(h>23)return '';
@@ -477,6 +480,27 @@ function openStory(sp,i){var S=STORIES[sp][i];if(!S)return;var N=S.s.length,ov=d
  tr.addEventListener('scroll',upd,{passive:true});document.addEventListener('keydown',kd);
  ov.querySelector('.sx').onclick=close;ov.querySelector('.snext').onclick=function(){go(cur+1)};ov.querySelector('.sprev').onclick=function(){go(cur-1)};
  upd();tr.focus()}
+
+function gGear(){
+ var B=[['#E2463A','الأحمر','المرحلة ٣','أبطأ من الصفراء بنحو ٧٥٪، وغالبًا إسفنجية أو بلباد خفيف. للصغار من ٥ إلى ٨ سنوات، على ملعب مصغّر.'],['#F28A2E','البرتقالي','المرحلة ٢','أبطأ بنحو ٥٠٪. للأعمار من ٨ إلى ١٠ سنوات، على ملعب متوسط الحجم.'],['#8CC63F','الأخضر','المرحلة ١','أبطأ بنحو ٢٥٪، على الملعب الكامل. للأعمار من ٩ إلى ١٠ سنوات، و<b>ممتازة للكبيرات المبتدئات</b> لأنها تمنحكِ وقتًا أطول لضبط الحركة.'],['#E4F24A','الأصفر','الكرة العادية','للأعمار من ١٠ سنوات فما فوق وللكبيرات، وهي كرة المباريات الرسمية.']];
+ var h='<h2>المعدات</h2><p class="lead">دليلٌ مبسّط لاختيار الكرة والمضرب المناسبَين لكِ 🎾</p>';
+ h+='<div class="card"><h3>ألوان كرات التنس</h3><p class="muted" style="margin-top:0">نظام الاتحاد الدولي للتنس للتعلّم المتدرّج: كلما كانت الكرة أبطأ، سهُل التحكم فيها.</p><div class="balls">'+B.map(function(b){return '<div class="ballrow"><i style="background:'+b[0]+'"></i><div><b>'+b[1]+'</b> <span class="chip">'+b[2]+'</span><p>'+b[3]+'</p></div></div>'}).join('')+'</div></div>';
+ h+='<details class="card gday" open><summary><div class="row" style="align-items:center"><h3 style="flex:1;margin:0">الكرة الصفراء: أي نوع أختار؟</h3><span class="bm">المزيد</span></div></summary>'+
+  '<div class="gear2"><div><b>كرة مضغوطة</b><span class="chip">للمباريات</span><p>ارتدادها حيّ وإحساسها ممتاز، لكن الضغط يبدأ يقلّ من لحظة فتح العلبة، فتبقى جيدة من بضع حصص إلى أسابيع قليلة.</p></div>'+
+  '<div><b>كرة غير مضغوطة</b><span class="chip ok">للتدريب</span><p>ارتدادها من المطاط نفسه، فتعيش <b>أشهرًا</b>، وتنتهي حين يبلى اللباد. أثقل قليلًا في الإحساس، ومثالية للتمارين والسلّة.</p></div></div>'+
+  '<ul><li><b>Extra Duty:</b> لباد أسمك، للملاعب الصلبة (الأكثر في الرياض) ويدوم أطول.</li><li><b>Regular Duty:</b> لباد أخف، للملاعب الترابية والداخلية.</li><li>متى أغيّرها؟ إذا قلّ ارتدادها بوضوح، أو صار اللباد ناعمًا أملس.</li><li>احفظي العلبة مغلقة، وبعيدًا عن حرارة السيارة.</li></ul></details>';
+ h+='<details class="card gday" open><summary><div class="row" style="align-items:center"><h3 style="flex:1;margin:0">كيف أختار مضربي؟</h3><span class="bm">المزيد</span></div></summary>'+
+  '<div class="gtab"><div><span>الطول</span><b>٢٧ بوصة</b><small>المقاس العادي للكبيرات (٦٨٫٦ سم)</small></div><div><span>حجم الرأس</span><b>١٠٠ إلى ١٠٥</b><small>بوصة مربعة: مساحة ضرب مريحة</small></div><div><span>الوزن</span><b>٢٦٠ إلى ٢٨٥ غ</b><small>بدون أوتار: خفيف وسهل الحركة</small></div><div><span>نمط الأوتار</span><b>16×19</b><small>يساعد على القوة والدوران</small></div></div>'+
+  '<p class="muted">هذه بداية مناسبة لأغلب الفتيات المبتدئات. ومع تطوّر مستواكِ قد تنتقلين لرأس أصغر ووزن أثقل للتحكم أكثر.</p>'+
+  '<div class="lbl">حجم الرأس</div><ul><li><b>Midsize</b> (٨٥ إلى ٩٧): تحكم أكثر، ويحتاج ضربًا دقيقًا. للمتقدمات.</li><li><b>Midplus</b> (٩٨ إلى ١٠٥): توازن بين القوة والتحكم. <b>الأنسب لكِ غالبًا</b>.</li><li><b>Oversize</b> (١٠٦ فأكثر): قوة ومساحة أكبر، يسامح الأخطاء.</li></ul>'+
+  '<div class="lbl">الوزن</div><ul><li><b>خفيف</b> (٢٥٠ إلى ٢٨٠ غ): سهل التحريك ومريح للذراع في البداية.</li><li><b>متوسط</b> (٢٨٥ إلى ٣٠٥ غ): ثبات أكثر عند الضرب.</li><li><b>ثقيل</b> (فوق ٣٠٥ غ): للمتقدمات.</li></ul></details>';
+ h+='<details class="card gday" open><summary><div class="row" style="align-items:center"><h3 style="flex:1;margin:0">مقاس المقبض: Grip 1 أو Grip 2؟</h3><span class="bm">المزيد</span></div></summary>'+
+  '<p>الرقم المكتوب على المضرب (مثل <b>G1</b> أو <b>L2</b>) هو <b>سُمك المقبض</b>، وكلما كبر الرقم كان أسمك:</p>'+
+  '<div class="gtab"><div><span>Grip 0</span><b dir="ltr">4″ · 102 mm</b><small>يد صغيرة جدًا</small></div><div><span>Grip 1</span><b dir="ltr">4 ⅛″ · 105 mm</b><small>الأكثر شيوعًا للفتيات</small></div><div><span>Grip 2</span><b dir="ltr">4 ¼″ · 108 mm</b><small>يد متوسطة</small></div><div><span>Grip 3</span><b dir="ltr">4 ⅜″ · 111 mm</b><small>يد كبيرة</small></div></div>'+
+  '<div class="lbl">كيف أعرف مقاسي؟</div><p>أمسكي المضرب بقبضة الضربة الأمامية: إذا دخل إصبع السبابة من يدكِ الأخرى بالكاد بين أطراف أصابعكِ وكفّكِ، فالمقاس مناسب. وإن احترتِ بين مقاسين <b>فاختاري الأصغر</b>؛ لأن تكبيره سهل.</p>'+
+  '<div class="lbl">ما هو الأوفر جريب (Overgrip)؟</div><p>شريط رفيع يُلفّ فوق المقبض الأصلي؛ يمتص العرق ويمنع انزلاق المضرب، ويكبّر المقبض قليلًا (نحو نصف مقاس). سعره بسيط، ويُغيَّر كل بضعة أسابيع حين يصير أملس.</p></details>';
+ h+='<details class="card gday"><summary><div class="row" style="align-items:center"><h3 style="flex:1;margin:0">نصائح قبل الشراء 🛍️</h3><span class="bm">المزيد</span></div></summary><ul><li>اختاري مضربًا من <b>الجرافيت</b>، وابتعدي عن مضارب الألمنيوم الرخيصة؛ فهي ثقيلة وتُتعب المعصم.</li><li>جرّبي حمله في المحل إن أمكن: يجب أن تشعري أنه خفيف وسهل التحريك.</li><li>الأوتار المناسبة للبداية: شدّ متوسط، ويمكن للمحل ضبطه لكِ.</li><li>إن احترتِ، أرسلي لمدرّبتكِ صورة المضرب ومواصفاته قبل الشراء 🤍</li></ul></details>';
+ return h}
 
 function gRules(){var sg=segHTML();return '<h2>القوانين</h2><p class="lead">قوانين اللعبة بصورةٍ مبسّطة.. اضغطي على أي دائرة واسحبي 🤍</p>'+sg+storiesHTML(sportPick)+'<details class="card gday"><summary><div class="row" style="align-items:center"><h3 style="flex:1;margin:0">القواعد العشر مكتوبة 📖</h3><span class="bm">المزيد</span></div></summary>'+RULES[sportPick].map(function(r){return '<div style="border-top:1px dashed var(--line);padding:8px 0"><b>'+esc(r[0])+'</b><p style="margin:4px 0 0">'+esc(r[1])+'</p></div>'}).join('')+'</details>'}
 function gVideos(){
