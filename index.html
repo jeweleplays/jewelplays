@@ -131,12 +131,26 @@ nav a[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--g)}
 .stat b{font-size:16px}.stat small{font-size:12.5px;color:var(--muted)}
 .ring{--p:0;width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--g,#3F7B55) calc(var(--p)*1%),#F0E2E6 0);display:flex;align-items:center;justify-content:center;margin-bottom:4px}.ring i{width:36px;height:36px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:var(--g,#3F7B55)}
 .tile em{display:block;font-style:normal;font-size:24px;margin-bottom:4px}
-.lp section{margin:0 0 14px}.lhero{text-align:center;padding:26px 8px 18px}.lhero .sig{font-size:44px;line-height:1.1}.lby{color:var(--g,#3F7B55);font-weight:600;letter-spacing:.5px;margin-bottom:10px}
-.lhero h1{font-size:24px;margin:6px 0}.lhero p{color:var(--mut,#8a6b74);margin:0 auto 16px;max-width:420px}.lcta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.lcta .btn{padding:10px 20px}
-.lcred{display:grid;gap:8px}.lcred div{display:flex;gap:10px;align-items:center;background:var(--gl,#E2EEDB);border-radius:14px;padding:9px 12px}.lcred b{font-size:20px}
-.lpk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.lpk .card{margin:0}.lpk b{font-size:17px;color:#C25E77}.lpk p{margin:6px 0 0;font-size:14px}
-.lprice{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.lprice div{border:1px solid #F0D5DC;border-radius:14px;padding:8px 4px;display:flex;flex-direction:column}.lprice b{font-size:24px;color:#C25E77;line-height:1.3}.lprice small{font-size:12px;color:var(--mut,#8a6b74)}
-.lsteps{margin:0;padding-inline-start:22px}.lsteps li{margin:6px 0}
+.lp{max-width:560px;margin:0 auto}.lp h2{margin:0 0 6px}.lp .lh{margin:22px 4px 10px;font-size:20px}
+.lhero{position:relative;overflow:hidden;margin:6px 0 16px;border-radius:26px;padding:34px 18px 26px;text-align:center;color:#fff;background:linear-gradient(150deg,#B9506C 0%,#D9788F 55%,#E9A3B3 100%);box-shadow:0 14px 30px rgba(185,80,108,.28)}
+.lcourt{position:absolute;inset:auto -30px -40px auto;width:300px;opacity:.18;transform:rotate(-12deg)}.lcourt *{fill:none;stroke:#fff;stroke-width:2}
+.lin{position:relative}.lball{display:inline-flex;width:52px;height:52px;border-radius:50%;background:#fff;align-items:center;justify-content:center;font-size:28px;box-shadow:0 6px 14px rgba(0,0,0,.12);margin-bottom:6px}
+.lhero .sig{color:#fff;font-size:46px;line-height:1.05}.lby{color:#E9F5E1;font-weight:600;letter-spacing:.6px;margin:2px 0 12px;font-size:14px}
+.lhero h1{color:#fff;font-size:23px;margin:4px 0 6px}.lhero p{color:#FFEFF3;margin:0 auto 18px;max-width:400px;font-size:15px}
+.lcta{display:flex;flex-direction:column;gap:10px;align-items:center}.btn.big{padding:12px 26px;font-size:16px;box-shadow:0 6px 16px rgba(37,211,102,.3)}
+.lghost{background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.7)!important;color:#fff!important}
+.lme{display:flex;gap:14px;align-items:flex-start;background:var(--card,#fff);border:1px solid #F0D5DC;border-radius:22px;padding:16px}
+.lav{flex:none;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#3F7B55,#6FA57F);color:#fff;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lme h2{font-size:18px}.lme p{margin:0 0 10px;font-size:14.5px}.lbadges{display:grid;gap:6px}.lbadges span{display:block;border-radius:12px!important;background:var(--gl,#E2EEDB);color:#2F5E40;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+.lpk{display:grid;gap:10px}.lpc{border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+.lpc i{grid-row:span 2;font-style:normal;font-size:24px;width:46px;height:46px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center}.lpc b{font-size:17px}.lpc p{margin:2px 0 0;font-size:14px}
+.lpc.c1{background:#FCE8EE}.lpc.c1 b{color:#B9506C}.lpc.c2{background:#E7F1E2}.lpc.c2 b{color:#3F7B55}.lpc.c3{background:#FFF1DE}.lpc.c3 b{color:#A86A1E}
+.lprice{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.lprice div{background:var(--card,#fff);border:1px solid #F0D5DC;border-radius:18px;padding:10px 2px;display:flex;flex-direction:column}
+.lprice b{font-size:26px;color:#B9506C;line-height:1.25}.lprice small{font-size:12px;color:var(--mut,#8a6b74)}.lprice .best{background:#B9506C;border-color:#B9506C}.lprice .best b,.lprice .best small{color:#fff}
+.lnote{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.lnote span{font-size:13px;background:#FFF6F8;border:1px dashed #E8BFCB;border-radius:999px;padding:4px 10px}
+.lsteps{display:grid;gap:8px}.lsteps div{display:flex;gap:12px;align-items:center;background:var(--card,#fff);border:1px solid #F0D5DC;border-radius:16px;padding:10px 12px}
+.lsteps b{flex:none;width:32px;height:32px;border-radius:50%;background:#3F7B55;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}.lsteps span{font-size:14.5px}
+.lmem{text-align:center;background:linear-gradient(135deg,#E7F1E2,#FCE8EE);border-radius:22px;padding:20px 16px}.lmem p{margin:4px 0 12px;font-size:14.5px}
 .wab{background:#25D366!important;color:#fff!important;border:0!important;text-decoration:none}
 .ball4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.ball4>div{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}.ball4 i{width:44px;height:44px;border-radius:50%;position:relative;box-shadow:inset -5px -5px 0 rgba(0,0,0,.08);margin-bottom:4px}.ball4 i::after{content:"";position:absolute;inset:7px;border-radius:50%;border:2px solid rgba(255,255,255,.8);border-left-color:transparent;border-right-color:transparent}.ball4 b{font-size:15px}.ball4 span{font-size:12.5px;font-weight:600;color:var(--head)}.ball4 small{font-size:11.5px;color:var(--muted);line-height:1.4}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vs>div{background:var(--blush);border-radius:16px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:2px}.vs .vs-ok{background:var(--gl,#E2EEDB)}.vs em{font-style:normal;font-size:24px}.vs b{font-size:16px}.vs span{font-weight:600;color:var(--head);font-size:14px}.vs small{color:var(--muted);font-size:12.5px}
@@ -160,7 +174,7 @@ var PUB={v:1,wa:'',salt:'',iter:150000,gen:null,users:{}},pubLoaded=false;
 var sb=window.supabase.createClient('https://ogwcqzexxvgkdoestsgc.supabase.co','sb_publishable_cNbf_h8nEpMoeppqvYBnXw_zdK64EOy');
 
 var app=document.getElementById('app');
-var ME=null,GEN=null,loginErr='',busy=false;
+var CUR=null,pinMsg='',ME=null,GEN=null,loginErr='',busy=false;
 var assetsNS=null,isCoach=false,COACH=null,db=null,artifactNS=null,coachDocRef=null,coachTab='girls',coachMsg='',openGirl=null,openGroup=null,editGirl=null,openSess=null,editSess=null,parsed=null,pubBusy=false;
 
 /* ---------- static content ---------- */
@@ -296,7 +310,7 @@ function coachSignedIn(user){
   sb.from('coach_state').select('data').eq('id',1).maybeSingle().then(function(q){
    if(q.error){coachMsg='تعذّر تحميل بياناتكِ ('+q.error.message+')';render();return}
    var d=q.data&&q.data.data;var fresh=d&&Object.keys(d).length?d:JSON.parse(JSON.stringify(COACH_DEFAULT));fresh.content=fresh.content||JSON.parse(JSON.stringify(COACH_DEFAULT.content));fresh.girls=fresh.girls||[];fresh.groups=fresh.groups||[];
-   COACH=fresh;coachMsg='كل شيء محفوظ ✓';render()})})
+   COACH=fresh;coachMsg='كل شيء محفوظ ✓';render();syncPins()})})
 }
 function render(){
  var r=route(),h='';
@@ -313,25 +327,28 @@ function headerHTML(t,sub){return '<header><div class="sig" dir="ltr">Jewel Play
 /* ---------- public ---------- */
 function coachWa(msg){var wa=normPhone(PUB.wa||'0582033577');if(wa[0]==='0')wa='966'+wa.slice(1);return 'https://wa.me/'+wa+'?text='+encodeURIComponent(msg)}
 function landingHTML(){
- var book=coachWa('أهلًا كوتش جوجو 🤍\nأرغب في حجز حصة تجربة.\nالاسم: \nالرياضة (تنس / ريشة): \nعددنا: \nالأوقات المناسبة لي: ');
- var P=[['١',150],['٢',200],['٣',250],['٤',300]];
+ var book=coachWa('أهلًا كوتش الجوهرة 🤍\nأرغب في حجز حصة تجربة.\nالاسم: \nالرياضة (تنس / ريشة): \nعددنا: \nالأوقات المناسبة لي: ');
+ var court='<svg class="lcourt" viewBox="0 0 200 120" aria-hidden="true"><rect x="6" y="6" width="188" height="108" rx="4"/><line x1="100" y1="6" x2="100" y2="114"/><line x1="6" y1="22" x2="194" y2="22"/><line x1="6" y1="98" x2="194" y2="98"/><line x1="52" y1="22" x2="52" y2="98"/><line x1="148" y1="22" x2="148" y2="98"/><line x1="52" y1="60" x2="148" y2="60"/></svg>';
+ var P=[['لاعبة واحدة',150],['لاعبتان',200],['٣ لاعبات',250],['٤ لاعبات',300]];
+ var steps=['راسليني على واتساب بالرياضة والأوقات المناسبة لكِ','نتفق معًا على الموعد والملعب','أؤكّد حجزكِ بعد التحويل، ولا يُعدّ الطلب مؤكدًا قبل ذلك','تصلكِ رسالة فيها رابط المنصة ورمز دخولكِ 🔑'];
  return '<div class="lp">'
- +'<section class="lhero"><div class="sig" dir="ltr">Jewel Plays</div><div class="lby" dir="ltr">by Coach Jojo</div>'
- +'<h1>تدريب تنس وريشة طائرة للفتيات</h1><p>حصص خاصة وبمجموعات صغيرة، بخطة تناسب مستواكِ، ومتابعة لكِ بعد كل حصة 🎾🏸</p>'
- +'<div class="lcta"><a class="btn wab" href="'+book+'" target="_blank" rel="noopener">💬 احجزي حصة تجربة</a><a class="btn ghost" href="#login">أنا مشتركة · دخول</a></div></section>'
- +'<section class="card"><h2>من أنا؟</h2><p>أهلًا بكِ، أنا جوجو 🤍 مدرّبة مستقلة، أحب أن أرى كل لاعبة تتقدّم بخطوات واضحة وتستمتع باللعب.</p>'
- +'<div class="lcred"><div><b>🎾</b><span>شهادات دورات التدريب من الاتحاد الدولي للتنس ITF</span></div><div><b>🏸</b><span>حكم ريشة طائرة معتمدة من الاتحاد السعودي</span></div><div><b>⏱️</b><span>أكثر من ١٠٠ ساعة تدريب</span></div></div></section>'
- +'<section><h2>الحصص</h2><div class="lpk">'
- +'<div class="card"><b>حصة تجربة</b><p>ساعة واحدة نتعرّف فيها على مستواكِ، ونضع معًا أول أهدافكِ.</p></div>'
- +'<div class="card"><b>باقة ٤ حصص</b><p>أربع حصص متتابعة بخطة واضحة، تتابعين فيها تقدّمكِ من المنصة.</p></div>'
- +'<div class="card"><b>حصص مع صديقاتكِ</b><p>العبي مع صديقة أو اثنتين أو ثلاث، فيقلّ السعر على كل واحدة منكن.</p></div></div></section>'
- +'<section class="card"><h2>سعر الساعة</h2><div class="lprice">'+P.map(function(x){return '<div><small>'+(x[0]==='١'?'لاعبة واحدة':x[0]+' لاعبات')+'</small><b>'+x[1]+'</b><small>ريال</small></div>'}).join('')+'</div>'
- +'<p class="muted" style="margin:10px 0 0">🎾 الكرات عليّ · 🏟️ أجرة الملعب على اللاعبات · ⏱️ مدة الحصة ساعة</p></section>'
- +'<section class="card"><h2>كيف أحجز؟</h2><ol class="lsteps"><li>راسليني على واتساب بالرياضة والأوقات المناسبة لكِ</li><li>نتفق معًا على الموعد والملعب</li><li>أؤكّد حجزكِ بعد التحويل، ولا يُعدّ الطلب مؤكدًا قبل ذلك</li><li>تصلكِ رسالة فيها رابط المنصة ورمز دخولكِ 🔑</li></ol>'
- +'<p style="text-align:center;margin:14px 0 0"><a class="btn wab" href="'+book+'" target="_blank" rel="noopener">💬 راسليني على واتساب</a></p></section>'
- +'<section class="card tint-blush"><h2>لمشتركاتي 🤍</h2><p>منصتكِ فيها مواعيدكِ، وتمارينكِ، وملاحظاتي لكِ بعد كل حصة، وقواعد اللعب بطريقة سهلة.</p><p style="margin:0"><a class="btn" href="#login">الدخول إلى منصتي</a></p></section>'
+ +'<section class="lhero">'+court+'<div class="lin"><span class="lball">🎾</span><div class="sig" dir="ltr">Jewel Plays</div><div class="lby" dir="ltr">by Coach Jojo</div>'
+ +'<h1>تدريب تنس وريشة طائرة للفتيات</h1><p>حصص خاصة وبمجموعات صغيرة، بخطة تناسب مستواكِ، ومتابعة لكِ بعد كل حصة</p>'
+ +'<div class="lcta"><a class="btn wab big" href="'+book+'" target="_blank" rel="noopener">💬 احجزي حصة تجربة</a><a class="btn lghost" href="#login">أنا مشتركة · دخول</a></div></div></section>'
+ +'<section class="lme"><div class="lav">ج</div><div><h2>أهلًا بكِ، أنا الجوهرة 🤍</h2><p>مدرّبة مستقلة، أحب أن أرى كل لاعبة تتقدّم بخطوات واضحة وتستمتع باللعب.</p>'
+ +'<div class="lbadges"><span>🏅 شهادات دورات تدريب من الاتحاد السعودي</span><span>🏸 حكم ريشة طائرة معتمدة من الاتحاد السعودي</span></div></div></section>'
+ +'<h2 class="lh">الحصص</h2><div class="lpk">'
+ +'<div class="lpc c1"><i>✨</i><b>حصة تجربة</b><p>ساعة نتعرّف فيها على مستواكِ، ونضع معًا أول أهدافكِ.</p></div>'
+ +'<div class="lpc c2"><i>📅</i><b>باقة ٤ حصص</b><p>أربع حصص بخطة واضحة، تتابعين فيها تقدّمكِ من المنصة.</p></div>'
+ +'<div class="lpc c3"><i>👭</i><b>مع صديقاتكِ</b><p>العبي مع صديقة أو أكثر، فيقلّ السعر على كل واحدة منكن.</p></div></div>'
+ +'<h2 class="lh">سعر الساعة</h2><div class="lprice">'+P.map(function(x,i){return '<div'+(i===3?' class="best"':'')+'><small>'+x[0]+'</small><b>'+x[1]+'</b><small>ريال</small></div>'}).join('')+'</div>'
+ +'<div class="lnote"><span>🎾 الكرات عليّ</span><span>🏟️ أجرة الملعب على اللاعبات</span><span>⏱️ الحصة ساعة</span></div>'
+ +'<h2 class="lh">كيف أحجز؟</h2><div class="lsteps">'+steps.map(function(t,i){return '<div><b>'+'١٢٣٤'[i]+'</b><span>'+t+'</span></div>'}).join('')+'</div>'
+ +'<p style="text-align:center;margin:16px 0 22px"><a class="btn wab big" href="'+book+'" target="_blank" rel="noopener">💬 راسليني على واتساب</a></p>'
+ +'<section class="lmem"><h2>لمشتركاتي 🤍</h2><p>مواعيدكِ، وتمارينكِ، وملاحظاتي لكِ بعد كل حصة، وقواعد اللعب.. كلها في منصتكِ.</p><a class="btn" href="#login">الدخول إلى منصتي</a></section>'
  +'<footer>Jewel Plays by Coach Jojo</footer></div>';
 }
+
 function loginHTML(){
  var ready=PUB.users&&Object.keys(PUB.users).length;if(!pubLoaded)return '<p class="muted" style="text-align:center">لحظات…</p>';
  var h='<div class="card tint-blush" style="max-width:460px;margin:0 auto 14px"><form id="loginf"><label>رقم جوالكِ<input name="phone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" required></label><label style="margin-top:10px">رمز الدخول<input name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" placeholder="٤ أرقام من مدرّبتكِ"></label><label class="row" style="flex-direction:row;margin-top:10px;font-weight:500"><input type="checkbox" name="remember" checked style="width:18px;height:18px"> تذكُّر دخولي على هذا الجوال</label><div class="row" style="margin-top:12px"><button type="submit"'+(busy?' disabled':'')+'>'+(busy?'لحظات…':'دخول')+'</button></div>'+(loginErr?'<p class="err" style="margin-top:10px">'+esc(loginErr)+'</p>':'')+'</form></div>';
@@ -357,7 +374,26 @@ function msgBox(id,text,waNum){var wa=normPhone(waNum||PUB.wa);if(wa&&wa[0]==='0
  return '<div class="card msg"><pre id="'+id+'">'+esc(text)+'</pre><div class="row"><button data-act="copy" data-src="'+id+'">نسخ الرسالة</button>'+(wa?'<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent(text)+'">الإرسال عبر واتساب</a>':'')+'<span class="ok" id="'+id+'-st"></span></div>'+(wa?'':'<p class="muted" style="margin-top:8px">نرجو نسخها وإرسالها لي في الخاص 🤍</p>')+'</div>'}
 
 /* ---------- girl views ---------- */
+function pinSetHTML(){
+ return headerHTML('أهلًا بكِ يا '+first(ME.name)+' 🤍','خطوة أخيرة: اختاري رمز دخولكِ الخاص')+'<div class="card tint-blush" style="max-width:460px;margin:0 auto"><p style="margin-top:0">الرمز اللي وصلكِ مؤقت 🔑 اختاري الآن ٤ أرقام تتذكّرينها بسهولة، وبها تدخلين منصتكِ من اليوم.</p><form id="pinf"><label>رمزكِ الجديد<input name="p1" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="٤ أرقام" required></label><label style="margin-top:10px">أعيدي كتابته للتأكيد<input name="p2" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" required></label>'+(pinMsg?'<p class="err">'+esc(pinMsg)+'</p>':'')+'<p style="margin:14px 0 0"><button type="submit"'+(busy?' disabled':'')+'>'+(busy?'لحظات…':'حفظ رمزي')+'</button></p></form></div>';
+}
+function digits(x){return String(x||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/\D/g,'')}
+function savePin(p1,p2){
+ p1=digits(p1);p2=digits(p2);
+ if(p1.length!==4){pinMsg='نرجو أن يكون الرمز ٤ أرقام';render();return}
+ if(p1!==p2){pinMsg='الرمزان غير متطابقين، نرجو إعادة كتابتهما';render();return}
+ if(/^(\d)\1{3}$/.test(p1)||'0123456789'.indexOf(p1)>=0||'9876543210'.indexOf(p1)>=0){pinMsg='نرجو اختيار رمز أصعب قليلًا (لا أرقام متكررة أو متسلسلة)';render();return}
+ if(typeof sb==='undefined'||!CUR){pinMsg='تعذّر الحفظ الآن، نرجو المحاولة لاحقًا';render();return}
+ busy=true;pinMsg='';render();
+ var me2=JSON.parse(JSON.stringify(ME));me2.tmp=false;
+ derive(CUR.phone,PUB.salt,PUB.iter,p1).then(function(d){return seal(d.key,me2).then(function(box){
+  return sb.rpc('set_pin',{old_tag:CUR.tag,new_tag:d.tag,new_box:box,new_pin:p1}).then(function(r){if(r.error)throw r.error;
+   CUR.tag=d.tag;ME.tmp=false;if(ls('jp-phone'))ls('jp-pin',p1);pinMsg='';homeMsg='تمّ حفظ رمزكِ الجديد ✓ ادخلي به من الآن'})})
+ }).catch(function(){pinMsg='تعذّر الحفظ الآن، نرجو المحاولة بعد قليل'}).then(function(){busy=false;render()});
+}
+var homeMsg='';
 function girlHTML(r){
+ if(ME&&ME.tmp&&PUB.pin)return pinSetHTML();
  if(ME)sportPick=ME.sport||'tennis';
  var valid=r==='learn'||GIRL_VIEWS.some(function(v){return v[0]===r});if(!valid)r='home';
  if(ME.until&&ME.until<today())return headerHTML('أهلًا بكِ يا '+first(ME.name),'')+'<div class="card tint-blush" style="text-align:center"><h2>اكتملت باقتكِ 🤍</h2><p>أُغلقت المنصة بتاريخ '+esc(dShort(ME.until))+'. كم سعدتُ برفقتكِ في الملعب.. ويسعدني تجديد اشتراككِ متى رغبتِ، وسيعود ملفكِ ومستواكِ كما هما ✨</p><button class="ghost" data-act="logout">تسجيل الخروج</button></div>';
@@ -383,7 +419,7 @@ function nextSession(){var t=today(),s=sortS((ME.group&&ME.group.sessions)||[]).
 function daysTo(ds){var t=today().split('-'),d=ds.split('-');var x=(new Date(+d[0],+d[1]-1,+d[2])-new Date(+t[0],+t[1]-1,+t[2]))/864e5;return Math.round(x)}
 function gHome(){
  var g=ME.group||{},ss=g.sessions||[],done=ss.filter(function(x){return x.done&&!x.x}).length,pkg=+ME.pkg||+g.pkg||ss.length||0,nx=nextSession();
- var h='<h2>أهلًا يا '+esc(first(ME.name))+' 🤍</h2>';
+ var h='<h2>أهلًا يا '+esc(first(ME.name))+' 🤍</h2>'+(homeMsg?'<p class="chip ok" style="display:inline-block">'+esc(homeMsg)+'</p>':'');homeMsg='';
  if(nx){var se=planOf(nx),dd=daysTo(nx.date),when=dd===0?'اليوم':dd===1?'غدًا':'بعد '+n(dd)+' أيام';
   h+='<div class="hero"><div class="hero-k">حصتكِ القادمة · '+when+'</div><div class="hero-d">'+esc(dLabel(nx.date))+'</div><div class="hero-t">'+esc(tLabel(nx.time))+(nx.place?' · '+esc(nx.place):'')+'</div><div class="hero-s">الحصة '+n(nx.n||1)+': '+esc(se.t)+'</div><div class="hero-b">'+calBtn(nx).replace('btn ghost sm','btn hbtn').replace(/style="[^"]*"/,'')+'<a class="btn hbtn" href="#bookings">ماذا سنأخذ؟</a></div></div>'}
  else h+='<div class="hero"><div class="hero-k">حصتكِ القادمة</div><div class="hero-d" style="font-size:22px">سيظهر موعدكِ هنا فور تثبيته 🗓️</div></div>';
@@ -611,7 +647,7 @@ function tryLogin(phone,remember,pin){
  if(!PUB.salt||!PUB.gen){loginErr=isCoach?'لا مشتركات منشورة بعد.. أضيفي المشتركة من لوحة المدرّبة، ثم اضغطي «النشر للمشتركات»، وبعدها ادخلي برقمها.':'نُجهّز المنصة، وستُفتح للمشتركات قريبًا بإذن الله';render();return}
  busy=true;loginErr='';render();
  Promise.resolve().then(function(){return derive(phone,PUB.salt,PUB.iter,PUB.pin?pin:'')}).then(function(d){
-  var box=PUB.users[d.tag];if(!box)throw 'nf';
+  var box=PUB.users[d.tag];if(!box)throw 'nf';CUR={phone:phone,tag:d.tag};
   return open_(d.key,box).then(function(me){
    return crypto.subtle.importKey('raw',unb64(me.K),'AES-GCM',false,['decrypt']).then(function(k){return open_(k,PUB.gen)}).then(function(gen){ME=me;GEN=gen;if(remember){ls('jp-phone',phone);ls('jp-pin',pin)}})});
  }).catch(function(){loginErr='الرقم أو الرمز غير صحيح، أو أن الاشتراك متوقف.. نرجو التأكد منهما، ويسعدني تواصلكِ في الخاص 🤍';ls('jp-phone',null);ls('jp-pin',null)}).then(function(){busy=false;if(ME&&!route())location.hash='home';render()});
@@ -655,13 +691,13 @@ function planHTML(text){return '<div class="cdet plan">'+String(text||'').split(
 var SITE_URL='https://jeweleplays.github.io/jewelplays/';
 function waLink(g,gr){var p=String(g.phone||'').replace(/[^\d]/g,'');if(!p)return '';if(p.indexOf('05')===0)p='966'+p.slice(1);else if(p.indexOf('5')===0&&p.length===9)p='966'+p;
  var t=today(),nx=sortS((gr&&gr.sessions)||[]).filter(function(x){return !x.done&&!x.x&&x.date&&x.date>=t})[0];
- var m='أهلًا '+first(g.name)+' 🤍\n'+(g.paid?'تم تأكيد الدفع، شكرًا لكِ ✓\n':'')+(nx?'حصتكِ القادمة: '+dLabel(nx.date)+' الساعة '+tLabel(nx.time)+(nx.place?' في '+nx.place:'')+'\n':'')+'تجدين مواعيدكِ وملاحظاتي لكِ هنا:\n'+SITE_URL+(g.pin?'\nرمز دخولكِ: '+g.pin+' (لا تشاركيه مع أحد)':'')+'\nنلقاكِ في الملعب 🎾';
+ var m='أهلًا '+first(g.name)+' 🤍\n'+(g.paid?'تم تأكيد الدفع، شكرًا لكِ ✓\n':'')+(nx?'حصتكِ القادمة: '+dLabel(nx.date)+' الساعة '+tLabel(nx.time)+(nx.place?' في '+nx.place:'')+'\n':'')+'تجدين مواعيدكِ وملاحظاتي لكِ هنا:\n'+SITE_URL+(g.pin?(g.pinSet?'\nادخلي برقم جوالكِ ورمزكِ اللي اخترتيه 🔑':'\nرمز دخولكِ المؤقت: '+g.pin+'\nبعد أول دخول ستختارين رمزكِ الخاص 🔑'):'')+'\nنلقاكِ في الملعب 🎾';
  return 'https://wa.me/'+p+'?text='+encodeURIComponent(m)}
 function girlsCoachHTML(){
  var gs=COACH.girls||[];
  var h='<div class="row" style="justify-content:space-between;margin:10px 0 6px"><h3>المشتركات ('+n(gs.length)+')</h3><button class="sm" data-act="add" data-path="girls" data-spec="girls">+ مشتركة جديدة</button></div>';
  gs.forEach(function(g,i){var ip='girls.'+i,gr=COACH.groups.filter(function(x){return x.id===g.group})[0],cs=sortS(g.comments||[]).reverse(),lc=cs[0],cnt=(g.assess||[]).length+(g.comments||[]).length;
-  h+='<div class="item gcard"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="min-width:0"><h3 style="margin:0">'+esc(g.name||'بدون اسم')+'</h3><div class="muted" style="font-size:14px">'+esc(SPORT[g.sport]||'')+(gr?' · مجموعة '+esc(gr.name):'')+(g.pkg?' · '+n(g.pkg)+' حصص':'')+'</div><div class="muted" dir="ltr" style="font-size:13px;text-align:right">'+esc(g.phone||'— بلا رقم —')+'</div><div class="muted" style="font-size:13px">🔑 رمز الدخول: <b dir="ltr">'+esc(g.pin||'يُنشأ عند النشر')+'</b></div></div>'+(g.paid?'<span class="chip ok">دفعت ✓</span>':'<span class="chip warn">لم تدفع</span>')+'</div>'+(g.fee?'<p class="muted" style="margin:6px 0 0;font-size:14px">💳 '+esc(g.fee)+'</p>':'');
+  h+='<div class="item gcard"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="min-width:0"><h3 style="margin:0">'+esc(g.name||'بدون اسم')+'</h3><div class="muted" style="font-size:14px">'+esc(SPORT[g.sport]||'')+(gr?' · مجموعة '+esc(gr.name):'')+(g.pkg?' · '+n(g.pkg)+' حصص':'')+'</div><div class="muted" dir="ltr" style="font-size:13px;text-align:right">'+esc(g.phone||'— بلا رقم —')+'</div><div class="muted" style="font-size:13px">🔑 رمز الدخول: <b dir="ltr">'+esc(g.pin||'يُنشأ عند النشر')+'</b> '+(g.pin?(g.pinSet?'<span class="chip ok">اختارته بنفسها ✓</span>':'<span class="chip">مؤقت</span>'):'')+' <button class="ghost sm" data-act="repin" data-id="'+esc(g.id)+'">رمز جديد</button></div></div>'+(g.paid?'<span class="chip ok">دفعت ✓</span>':'<span class="chip warn">لم تدفع</span>')+'</div>'+(g.fee?'<p class="muted" style="margin:6px 0 0;font-size:14px">💳 '+esc(g.fee)+'</p>':'');
   if(lc)h+='<div class="cnote cbox"><div class="row" style="justify-content:space-between"><div class="lbl">آخر ملاحظة لها</div><span class="muted" style="font-size:13px">'+esc(dShort(lc.date))+'</span></div>'+noteHTML(lc.text)+'</div>';
   var wa=waLink(g,gr);h+='<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:6px">'+(wa?'<a class="btn sm wab" target="_blank" rel="noopener" href="'+esc(wa)+'">💬 واتساب</a>':'')+'<button class="ghost sm" data-act="eg" data-id="'+esc(g.id)+'">'+(editGirl===g.id?'إغلاق التعديل':'✏️ تعديل البيانات')+'</button><button class="ghost sm" data-act="og" data-id="'+esc(g.id)+'">'+(openGirl===g.id?'إغلاق':'📝 التقييم والملاحظات')+' ('+n(cnt)+')</button></div>';
   if(editGirl===g.id)h+='<div class="nested"><div class="grid">'+SPEC.girls.map(function(f){return fieldHTML(ip,f,g[f[0]])}).join('')+'</div><div class="row" style="margin-top:8px"><button class="ghost sm" data-act="del" data-path="'+esc(ip)+'">'+(g._c?'متأكدة؟ احذفيها':'حذف المشتركة')+'</button></div></div>';
@@ -682,6 +718,7 @@ function sessionsCoachHTML(g,ip){
 function coachHTML(){
  var h=headerHTML('لوحة المدرّبة','خاصةٌ بكِ وحدكِ')+'<p style="text-align:center"><button class="ghost sm" data-act="coachout">خروج المدرّبة</button></p>';
  if(!COACH)return h+'<div class="card">'+(coachMsg||'لحظات، نجهّز بياناتكِ…')+'</div>';
+ if(coachNote)h+='<div class="card" style="background:var(--gl,#E2EEDB)">'+esc(coachNote)+'</div>';
  var tabs=[['girls','المشتركات'],['groups','المجموعات والحصص'],['content','المحتوى'],['gymimg','صور الجيم'],['publish','النشر']];
  h+='<div class="seg">'+tabs.map(function(t){return '<button data-act="ctab" data-t="'+t[0]+'" aria-pressed="'+(coachTab===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
  if(coachTab==='girls'){
@@ -711,6 +748,11 @@ function coachHTML(){
 }
 var saveT=null,saving=false,saveAgain=false,localDirty=false;
 function setSaveMsg(m){coachMsg=m;var st=document.getElementById('savest');if(st)st.textContent=m}
+var coachNote='';
+function syncPins(){if(typeof sb==='undefined'||!COACH)return Promise.resolve();
+ return sb.from('pin_changes').select('id,girl_id,pin,at').eq('applied',false).order('at').then(function(r){if(r.error||!r.data||!r.data.length)return;var ids=[];
+  r.data.forEach(function(x){var g=COACH.girls.filter(function(y){return y.id===x.girl_id})[0];if(g&&/^\d{4}$/.test(x.pin)){g.pin=x.pin;g.pinSet=true}ids.push(x.id)});
+  persist();sb.from('pin_changes').update({applied:true}).in('id',ids).then(function(){});coachNote='اختارت '+r.data.length+' مشتركة رمزها الخاص، وحدّثتُه في بطاقتها ✓';render()})}
 function persist(){localDirty=true;setSaveMsg('فيه تعديلات…');clearTimeout(saveT);saveT=setTimeout(doSave,700)}
 function clean(o){return JSON.parse(JSON.stringify(o,function(k,v){return k.charAt(0)==='_'?undefined:v}))}
 function doSave(){if(!isCoach||!COACH)return;if(saving){saveAgain=true;return}saving=true;localDirty=false;setSaveMsg('جارٍ الحفظ…');
@@ -727,27 +769,29 @@ function groupOf(g){return COACH.groups.filter(function(x){return x.id===g.group
 function finishedOn(g){var grp=groupOf(g),pk=+g.pkg||(grp&&+grp.pkg)||0;if(!grp||!pk)return '';var d=sortS((grp.sessions||[]).filter(function(x){return x.done}));return d.length>=pk?(d[d.length-1].date||today()):''}
 function accessEnd(g){if(g.until)return g.until;var ends=[];if(g.paidDate)ends.push(addM(g.paidDate,ACCESS_MONTHS));var f=finishedOn(g);if(f)ends.push(addD(f,GRACE_DAYS));ends.sort();return ends[0]||''}
 function closedFor(g,t){var e=accessEnd(g);return !!(e&&e<t)}
-function publish(){
+function publish(){if(pubBusy)return;syncPins().then(publish0,publish0)}
+function publish0(){
  if(pubBusy)return;if(!isCoach)return;
- if(localDirty||saving){var s1=document.getElementById('pubst');if(s1)s1.textContent='لحظات، نحفظ تعديلاتكِ أولًا…';setTimeout(publish,900);return}pubBusy=true;render();
+ if(localDirty||saving){var s1=document.getElementById('pubst');if(s1)s1.textContent='لحظات، نحفظ تعديلاتكِ أولًا…';setTimeout(publish0,900);return}pubBusy=true;render();
  var t=today(),c=COACH.content;
  var gen={payStc:c.payStc||'',payBank:c.payBank||'',gymImg:c.gymImg||{},videos:c.videos,tips:c.tips,courts:c.courts,reviews:c.reviews,slots:c.slots};
  var salt=b64(crypto.getRandomValues(new Uint8Array(16))),iter=150000,Kraw=crypto.getRandomValues(new Uint8Array(32));
- var out={v:1,pin:1,wa:c.wa||'',salt:salt,iter:iter,gen:null,users:{},at:new Date().toISOString()};
+ var out={v:1,pin:1,ids:{},wa:c.wa||'',salt:salt,iter:iter,gen:null,users:{},at:new Date().toISOString()};
  var act=COACH.girls.filter(function(g){return g.active&&normPhone(g.phone).length===10&&!closedFor(g,t)});
  var newPin=false;COACH.girls.forEach(function(g){if(!/^\d{4}$/.test(String(g.pin||''))){g.pin=String(1000+crypto.getRandomValues(new Uint16Array(1))[0]%9000);newPin=true}});if(newPin)persist();
  crypto.subtle.importKey('raw',Kraw,'AES-GCM',false,['encrypt']).then(function(K){return seal(K,clean(gen))}).then(function(box){out.gen=box;
   return act.reduce(function(pr,g){return pr.then(function(){
    var grp=COACH.groups.filter(function(x){return x.id===g.group})[0];
-   var me={name:g.name,sport:g.sport,fee:g.fee||'',until:accessEnd(g),pkg:+g.pkg||(grp&&+grp.pkg)||0,paid:!!g.paid,paidDate:g.paidDate||'',contractEnd:g.paidDate?addM(g.paidDate,CONTRACT_MONTHS):'',assess:g.assess||[],comments:g.comments||[],K:b64(Kraw),
+   var me={name:g.name,sport:g.sport,fee:g.fee||'',until:accessEnd(g),pkg:+g.pkg||(grp&&+grp.pkg)||0,paid:!!g.paid,paidDate:g.paidDate||'',contractEnd:g.paidDate?addM(g.paidDate,CONTRACT_MONTHS):'',id:g.id,tmp:!g.pinSet,assess:g.assess||[],comments:g.comments||[],K:b64(Kraw),
     group:grp?{name:grp.name,pkg:grp.pkg,sessions:(grp.sessions||[]).map(function(x){var y={};for(var k in x)if(k!=='cp'&&k!=='_c')y[k]=x[k];return y}),members:COACH.girls.filter(function(x){return x.group===grp.id&&x.active}).map(function(x){return first(x.name)})}:{sessions:[]}};
-   return derive(normPhone(g.phone),salt,iter,String(g.pin)).then(function(d){return seal(d.key,clean(me)).then(function(b){out.users[d.tag]=b})})})},Promise.resolve())
+   return derive(normPhone(g.phone),salt,iter,String(g.pin)).then(function(d){return seal(d.key,clean(me)).then(function(b){out.users[d.tag]=b;out.ids[d.tag]=g.id})})})},Promise.resolve())
  }).then(function(){COACH.lastPub=out.at;doSave();return sb.from('published').upsert({id:1,state:out,updated_at:new Date().toISOString()}).then(function(r){if(r.error)throw r.error;PUB=out})}).then(function(){pubBusy=false;render();var s=document.getElementById('pubst');if(s)s.textContent='انتشرت ✓'},function(e){pubBusy=false;render();var s=document.getElementById('pubst');if(s)s.textContent=(e&&e.code==='conflict')?'فيه نسخة أحدث، الصفحة بتتحدث':'ما انتشرت، جربي مرة ثانية'});
 }
 
 /* ---------- events ---------- */
 app.addEventListener('submit',function(e){
  e.preventDefault();var f=e.target;
+ if(f.id==='pinf'){var fp=new FormData(f);savePin(fp.get('p1'),fp.get('p2'))}
  if(f.id==='coachf'){var fd2=new FormData(f),mode=(e.submitter&&e.submitter.value)||'in',em=String(fd2.get('email')).trim(),pw=String(fd2.get('pass'));coachMsg='لحظات…';render();
   (mode==='up'?sb.auth.signUp({email:em,password:pw}):sb.auth.signInWithPassword({email:em,password:pw})).then(function(r){if(r.error){coachMsg=r.error.message==='Invalid login credentials'?'البريد أو كلمة المرور غير صحيحة':/fetch|network/i.test(r.error.message)?'تعذّر الاتصال الآن، وكلمة المرور ليست السبب.. نرجو التأكد من الإنترنت ثم المحاولة من جديد':r.error.message;render();return}if(mode==='up'&&!r.data.session){coachMsg='تم إنشاء الحساب. نرجو تأكيده من الرابط المرسل إلى بريدكِ، ثم الدخول.';render();return}coachSignedIn(r.data.user)});return}
  if(f.id==='loginf'){var fd=new FormData(f);tryLogin(fd.get('phone'),!!fd.get('remember'),fd.get('pin'))}
@@ -775,6 +819,7 @@ app.addEventListener('click',function(e){
   var t='أهلًا جويل 🤍\nأودّ حجز حصة '+(SPORT[s.sport]||'')+'\nيوم '+dLabel(s.date)+' الساعة '+tLabel(s.time)+(s.place?'\nالمكان: '+s.place:'')+'\nاسمي: '+ME.name;
   document.getElementById('sm-'+s.id).innerHTML=msgBox('slm-'+s.id,t)}
  else if(a==='ctab'){coachTab=el.dataset.t;render()}
+ else if(a==='repin'){var gp=COACH.girls.filter(function(x){return x.id===el.dataset.id})[0];if(gp){gp.pin=String(1000+crypto.getRandomValues(new Uint16Array(1))[0]%9000);gp.pinSet=false;persist();coachNote='أنشأتُ رمزًا مؤقتًا جديدًا لـ'+first(gp.name)+'. اضغطي «النشر للمشتركات» ثم أرسليه لها من زر واتساب 🤍';render()}}
  else if(a==='og'){openGirl=openGirl===el.dataset.id?null:el.dataset.id;render()}  else if(a==='eg'){editGirl=editGirl===el.dataset.id?null:el.dataset.id;render()}  else if(a==='os'){openSess=openSess===el.dataset.id?null:el.dataset.id;render()}  else if(a==='es'){editSess=editSess===el.dataset.id?null:el.dataset.id;render()}
  else if(a==='ogr'){openGroup=openGroup===el.dataset.id?null:el.dataset.id;render()}
  else if(a==='add'){var arr=getP(el.dataset.path);if(!arr){setP(el.dataset.path,[]);arr=getP(el.dataset.path)}var it=newItem(el.dataset.spec);if(el.dataset.spec==='girls'){arr.unshift(it);openGirl=null;editGirl=it.id}else{arr.push(it);if(el.dataset.spec==='sessions')editSess=it.id}persist();render();if(el.dataset.spec==='girls'){var f=app.querySelector('[data-path="girls.0.name"]');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});}}}
