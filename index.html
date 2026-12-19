@@ -735,7 +735,7 @@ function publish(){
  var salt=b64(crypto.getRandomValues(new Uint8Array(16))),iter=150000,Kraw=crypto.getRandomValues(new Uint8Array(32));
  var out={v:1,pin:1,wa:c.wa||'',salt:salt,iter:iter,gen:null,users:{},at:new Date().toISOString()};
  var act=COACH.girls.filter(function(g){return g.active&&normPhone(g.phone).length===10&&!closedFor(g,t)});
- COACH.girls.forEach(function(g){if(!/^\d{4}$/.test(String(g.pin||'')))g.pin=String(1000+crypto.getRandomValues(new Uint16Array(1))[0]%9000)});
+ var newPin=false;COACH.girls.forEach(function(g){if(!/^\d{4}$/.test(String(g.pin||''))){g.pin=String(1000+crypto.getRandomValues(new Uint16Array(1))[0]%9000);newPin=true}});if(newPin)persist();
  crypto.subtle.importKey('raw',Kraw,'AES-GCM',false,['encrypt']).then(function(K){return seal(K,clean(gen))}).then(function(box){out.gen=box;
   return act.reduce(function(pr,g){return pr.then(function(){
    var grp=COACH.groups.filter(function(x){return x.id===g.group})[0];
