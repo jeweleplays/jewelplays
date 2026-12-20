@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jewel Plays · معاينة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Pinyon+Script&display=swap">
+<style>
+:root{
+ --pink:#C25E77;--pink-d:#A8405E;--pink-l:#F8E1E7;--bg:#FBF4F6;--ink:#4A2632;--mut:#8A6F78;
+ --clay:#C4744A;--clay-l:#F3DCCB;--grass:#6E9A4E;--grass-l:#E3EDD6;--blue:#4F86B4;--blue-l:#DCE8F2;--green:#3F7B55;--green-l:#DDEBE1;
+ --surf:var(--clay);--surf-l:var(--clay-l);
+ --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.sig{font-family:'Pinyon Script','Snell Roundhand',cursive;font-weight:400;line-height:1}
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .4s,box-shadow .4s}
+.top.solid{background:rgba(251,244,246,.9);backdrop-filter:blur(12px);box-shadow:0 1px 0 #efdfe4}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:26px;height:40px}
+.brand .sig{font-size:32px;color:var(--pink-d)}
+.pill{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;transition:transform .3s var(--ease),background .3s}
+.pill:active{transform:scale(.97)}
+.pill.ghost{border:1px solid #e6cfd6;background:rgba(255,255,255,.7);color:var(--pink-d)}
+.pill.main{background:var(--pink);color:#fff;box-shadow:0 10px 24px rgba(194,94,119,.28)}
+.pill.light{background:#fff;color:var(--pink-d)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:96px 0 40px}
+.hero-court{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.hero-court svg{position:absolute;left:50%;top:50%;width:min(118vw,1100px);height:auto;transform:translate(-50%,-50%) rotate(-8deg)}
+.hero-court .surface{fill:var(--surf);transition:fill 1.2s var(--ease)}
+.hero-court .apron{fill:var(--surf-l);transition:fill 1.2s var(--ease)}
+.cl{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:square;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s var(--ease) forwards}
+.cl.d2{animation-delay:.35s}.cl.d3{animation-delay:.7s}.cl.d4{animation-delay:1s}
+.net{stroke:#fff;stroke-width:7;opacity:0;animation:fade .8s 1.3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+.hero-veil{position:absolute;inset:0;background:radial-gradient(ellipse 60% 42% at 50% 50%,rgba(251,244,246,.86) 0 35%,rgba(251,244,246,.45) 70%,rgba(251,244,246,0) 100%)}
+.hero-in{position:relative;text-align:center;padding:0 18px}
+.kick{display:inline-block;font-size:13px;letter-spacing:.06em;color:var(--pink-d);background:rgba(255,255,255,.8);border:1px solid #efd7de;border-radius:999px;padding:5px 14px}
+.hero h1{text-shadow:0 0 24px #fff,0 0 2px #fff;margin:14px 0 0;font-size:clamp(64px,15vw,132px);color:var(--pink-d)}
+.hero .by{display:block;font-size:15px;letter-spacing:.14em;color:var(--mut);margin-top:6px}
+.hero p.tag{font-size:clamp(19px,3.4vw,24px);font-weight:500;margin:18px auto 6px;max-width:560px}
+.hero p.sub{color:var(--mut);margin:0 auto 26px;max-width:480px;font-size:15px}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rise{opacity:0;transform:translateY(18px);animation:rise 1s var(--ease) forwards}
+.r1{animation-delay:.9s}.r2{animation-delay:1.15s}.r3{animation-delay:1.4s}.r4{animation-delay:1.6s}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero-ball{position:absolute;width:28px;height:28px;left:50%;top:50%;margin:-14px;animation:enter 2.4s 1.2s var(--ease) both}
+@keyframes enter{0%{transform:translate(-60vw,-40vh) scale(.6);opacity:0}45%{opacity:1}70%{transform:translate(18vw,22vh) scale(1)}85%{transform:translate(24vw,14vh)}100%{transform:translate(28vw,20vh)}}
+.scrollcue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut);letter-spacing:.1em;opacity:0;animation:fade 1s 2.4s forwards}
+/* sections */
+section{position:relative}
+.sec{padding:84px 0}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.12em;color:var(--pink);margin:0 0 6px}
+.h2{font-size:clamp(28px,5vw,40px);font-weight:600;line-height:1.35;margin:0 0 12px}
+.lead{color:var(--mut);max-width:560px;margin:0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.dl1{transition-delay:.08s}.reveal.dl2{transition-delay:.16s}.reveal.dl3{transition-delay:.24s}
+/* courts story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.stick{position:sticky;top:90px;height:calc(100svh - 120px);display:grid;place-items:center}
+.stick svg{width:auto;max-width:440px;max-height:calc(100svh - 150px);height:auto;filter:drop-shadow(0 24px 40px rgba(74,38,50,.15))}
+.stick .surface{fill:var(--surf);transition:fill 1s var(--ease)}
+.stick .apron{fill:var(--surf-l);transition:fill 1s var(--ease)}
+.sball{transition:transform 1.1s var(--ease)}
+.steps{padding:12vh 0 18vh}
+.step{min-height:62svh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .6s}
+.step.on{opacity:1}
+.step .sw{width:46px;height:8px;border-radius:4px;margin-bottom:14px}
+.step h3{font-size:clamp(24px,4vw,32px);margin:0 0 4px}
+.step .en{font-size:14px;color:var(--mut);letter-spacing:.08em}
+.meter{display:flex;gap:18px;margin:14px 0 10px;font-size:13.5px;color:var(--mut)}
+.meter span{display:flex;align-items:center;gap:6px}.meter i{display:inline-block;width:20px;height:7px;border-radius:4px;background:#ead9de}
+.meter i.on{background:currentColor}
+.step p{margin:6px 0 0;max-width:420px}
+/* sports */
+.sports{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.sport{border-radius:28px;padding:28px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
+.sport:hover{transform:translateY(-4px);box-shadow:0 22px 40px rgba(74,38,50,.12)}
+.sport.t{background:var(--clay-l)}.sport.b{background:var(--pink-l)}
+.sport svg{width:150px;height:150px;align-self:flex-end}
+.sport b{font-size:26px;display:block}.sport span{color:var(--mut);font-size:14.5px}
+.sport .go{position:absolute;top:24px;inset-inline-start:24px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px}
+/* learn */
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.lt{background:#fff;border:1px solid #f0dfe4;border-radius:22px;padding:20px;text-decoration:none;transition:border-color .3s,transform .4s var(--ease)}
+.lt:hover{border-color:var(--pink);transform:translateY(-3px)}
+.lt .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;margin-bottom:10px}
+.lt .ic svg{width:24px;height:24px}
+.lt b{display:block;font-size:17px}.lt span{font-size:13.5px;color:var(--mut)}
+/* coach */
+.coach{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:#fff;border-radius:32px;padding:34px;border:1px solid #f0dfe4}
+.coach .mark{width:110px;height:170px}
+.badges{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.badges span{display:flex;gap:10px;align-items:center;font-size:14.5px}
+.badges i{width:10px;height:10px;border-radius:50%;flex:none}
+/* prices */
+.prices{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.pr{background:#fff;border-radius:24px;padding:22px 14px;text-align:center;border:1px solid #f0dfe4;position:relative;overflow:hidden}
+.pr:before{content:'';position:absolute;inset:0 0 auto;height:6px;background:var(--c)}
+.pr small{color:var(--mut);font-size:13px}.pr b{display:block;font-size:34px;line-height:1.3;color:var(--ink)}
+.pr.best{background:var(--pink);border-color:var(--pink);color:#fff}.pr.best b,.pr.best small{color:#fff}
+.notes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:13.5px}
+.notes span{background:#fff;border:1px solid #f0dfe4;border-radius:999px;padding:6px 14px}
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px;counter-reset:s}
+.how div{background:var(--pink-l);border-radius:22px;padding:20px;font-size:14.5px}
+.how div:before{counter-increment:s;content:counter(s,arabic-indic);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;margin-bottom:10px}
+/* member */
+.member{border-radius:32px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:linear-gradient(120deg,var(--clay-l),var(--pink-l) 40%,var(--blue-l) 75%,var(--grass-l))}
+/* sticky book */
+.book{position:fixed;z-index:60;inset:auto 0 0;padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;transform:translateY(120%);transition:transform .5s var(--ease);pointer-events:none}
+.book.show{transform:none}
+.book a{pointer-events:auto;min-width:min(420px,100%);justify-content:center;font-size:16px;padding:14px 22px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:40px 0 110px}
+.flying{position:fixed;width:22px;height:22px;z-index:40;pointer-events:none;top:0;left:0;will-change:transform;opacity:0;transition:opacity .4s}
+@media (max-width:760px){
+ .story{grid-template-columns:1fr}
+ .stick{position:sticky;top:64px;height:auto;padding:10px 0;z-index:2;background:linear-gradient(var(--bg) 85%,rgba(251,244,246,0))}
+ .stick svg{max-height:30svh;max-width:none}
+ .hero-court svg{width:94svh;max-width:none;transform:translate(-50%,-50%) rotate(-84deg)}
+ .steps{padding:0 0 10vh}.step{min-height:56svh}
+ .sports{grid-template-columns:1fr}.sport{min-height:220px}.sport svg{width:110px;height:110px}
+ .learn{grid-template-columns:1fr 1fr}
+ .coach{grid-template-columns:1fr;text-align:center;padding:26px}.coach .mark{margin:0 auto;width:80px;height:124px}.badges span{justify-content:center}
+ .prices{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr 1fr}
+ .member{flex-direction:column;text-align:center}
+ .flying{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
+ .reveal{opacity:1;transform:none}.flying,.hero-ball{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="ball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#D9E65A"/><path d="M6 10c8 6 8 14 0 20M34 10c-8 6-8 14 0 20" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="gem" viewBox="0 0 60 92"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 2h36l10 14v48L30 90 2 64V16z"/><path d="M12 2l-10 14h56L48 2"/><path d="M2 64h56"/><path d="M10 16v48M50 16v48M10 28h40M10 52h40M30 28v24"/><path d="M2 40h56" stroke-width="3.6"/></g></symbol>
+ </defs>
+</svg>
+
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="brand" href="#" aria-label="Jewel Plays"><svg style="color:var(--pink-d)"><use href="#gem"/></svg><span class="sig" dir="ltr">Jewel Plays</span></a>
+  <a class="pill ghost" href="./#login">منصتي ←</a>
+ </div>
+</header>
+
+<section class="hero" id="hero">
+ <div class="hero-court" aria-hidden="true">
+  <svg viewBox="0 0 1000 560">
+   <rect class="apron" x="0" y="0" width="1000" height="560" rx="40"/>
+   <rect class="surface" x="80" y="70" width="840" height="420" rx="6"/>
+   <rect class="cl" x="110" y="100" width="780" height="360"/>
+   <path class="cl d2" d="M110 145h780M110 415h780"/>
+   <path class="cl d3" d="M305 145v270M695 145v270M305 280h390"/>
+   <path class="cl d4" d="M110 280h14M876 280h14"/>
+   <path class="net" d="M500 88v384"/>
+  </svg>
+ </div>
+ <div class="hero-veil"></div>
+ <svg class="hero-ball" aria-hidden="true"><use href="#ball"/></svg>
+ <div class="hero-in">
+  <span class="kick rise r1">تدريب تنس وريشة طائرة للفتيات والسيدات</span>
+  <h1 class="sig rise r2" dir="ltr">Jewel Plays</h1>
+  <span class="by rise r2" dir="ltr">by Coach Jojo</span>
+  <p class="tag rise r3">ملعبكِ الأول.. بخطواتٍ واضحة وروحٍ جميلة</p>
+  <p class="sub rise r3">حصص خاصة ومجموعات صغيرة، وخطة تناسب مستواكِ، ومتابعة بعد كل حصة.</p>
+  <div class="acts rise r4">
+   <a class="pill main" id="bookHero" href="#">احجزي حصتكِ الأولى</a>
+   <a class="pill ghost" href="#courts">اكتشفي الملاعب</a>
+  </div>
+ </div>
+ <span class="scrollcue">مرّري للأسفل ↓</span>
+</section>
+
+<section class="sec" id="courts">
+ <div class="wrap">
+  <p class="eyebrow reveal">أربعة ملاعب، ولعبة واحدة</p>
+  <h2 class="h2 reveal dl1">لكل أرضيةٍ شخصيتها</h2>
+  <p class="lead reveal dl2">مرّري ببطء، وشاهدي كيف يتغيّر الملعب.. وتتغيّر معه طريقة اللعب.</p>
+  <div class="story">
+   <div class="stick" aria-hidden="true">
+    <svg viewBox="0 0 300 520" id="storyCourt">
+     <rect class="apron" width="300" height="520" rx="28"/>
+     <rect class="surface" x="22" y="22" width="256" height="476" rx="4"/>
+     <g fill="none" stroke="#fff" stroke-width="3"><rect x="40" y="40" width="220" height="440"/><path d="M68 40v440M232 40v440M68 150h164M68 370h164M150 150v220"/></g>
+     <path d="M26 260h248" stroke="#fff" stroke-width="5"/>
+     <g class="sball" id="sball"><use href="#ball" x="-14" y="-14" width="28" height="28"/></g>
+    </svg>
+   </div>
+   <div class="steps">
+    <div class="step" data-s="clay" data-x="190" data-y="410">
+     <span class="sw" style="background:var(--clay)"></span>
+     <h3>الترابي</h3><span class="en" dir="ltr">CLAY · ROLAND-GARROS</span>
+     <div class="meter" style="color:var(--clay)"><span>السرعة <i class="on"></i><i></i><i></i></span><span>الارتداد <i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+     <p>الكرة ترتدّ عاليًا وأبطأ، فيطول التبادل. ملعب الصبر وبناء النقطة من الخط الخلفي، والانزلاق جزءٌ من حركتكِ عليه.</p>
+    </div>
+    <div class="step" data-s="grass" data-x="120" data-y="200">
+     <span class="sw" style="background:var(--grass)"></span>
+     <h3>العشبي</h3><span class="en" dir="ltr">GRASS · WIMBLEDON</span>
+     <div class="meter" style="color:var(--grass)"><span>السرعة <i class="on"></i><i class="on"></i><i class="on"></i></span><span>الارتداد <i class="on"></i><i></i><i></i></span></div>
+     <p>أسرع الأسطح: ارتدادٌ منخفض والكرة تنزلق. يكافئ الإرسال القوي واللعب قرب الشبكة، وخطواتكِ فيه قصيرة ومتوازنة.</p>
+    </div>
+    <div class="step" data-s="blue" data-x="210" data-y="120">
+     <span class="sw" style="background:var(--blue)"></span>
+     <h3>الصلب الأزرق</h3><span class="en" dir="ltr">HARD · US OPEN & AUSTRALIAN OPEN</span>
+     <div class="meter" style="color:var(--blue)"><span>السرعة <i class="on"></i><i class="on"></i><i></i></span><span>الارتداد <i class="on"></i><i class="on"></i><i></i></span></div>
+     <p>سرعة متوسطة وارتدادٌ منتظم تتوقّعينه، لذلك هو الأنسب للبدايات. احرصي فيه على حذاءٍ مبطّن وإحماءٍ جيد.</p>
+    </div>
+    <div class="step" data-s="green" data-x="100" data-y="330">
+     <span class="sw" style="background:var(--green)"></span>
+     <h3>الصلب الأخضر</h3><span class="en" dir="ltr">HARD · LOCAL CLUBS</span>
+     <div class="meter" style="color:var(--green)"><span>السرعة <i class="on"></i><i class="on"></i><i></i></span><span>الارتداد <i class="on"></i><i class="on"></i><i></i></span></div>
+     <p>هو الصلب نفسه بلونٍ آخر، ومنتشرٌ في الأندية. فإذا تعلّمتِ على الأزرق فلن تحتاجي إلى تغيير شيءٍ هنا.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="sports" style="padding-top:20px">
+ <div class="wrap">
+  <p class="eyebrow reveal">رياضتان، ومدرّبة واحدة</p>
+  <h2 class="h2 reveal dl1">اختاري لعبتكِ.. أو جرّبي الاثنتين</h2>
+  <div class="sports">
+   <a class="sport t reveal dl1" href="./#v-rules">
+    <span class="go">↖</span>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#4A2632" stroke-width="3" stroke-linecap="round"><ellipse cx="54" cy="44" rx="26" ry="34" transform="rotate(-35 54 44)"/><path d="M40 22l34 46M30 40l40 18M34 58l32-38M46 72l28-12" stroke-width="1.4" opacity=".6"/><path d="M73 72l9 9"/></g><path d="M80 79l24 24" stroke="var(--pink)" stroke-width="9" stroke-linecap="round"/><use href="#ball" x="80" y="18" width="26" height="26"/></svg>
+    <div><b>التنس</b><span>الضربات، والقوانين، والمسكات، وأرضيات الملاعب</span></div>
+   </a>
+   <a class="sport b reveal dl2" href="./#v-rules">
+    <span class="go">↖</span>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#4A2632" stroke-width="3" stroke-linecap="round"><ellipse cx="46" cy="34" rx="17" ry="22" transform="rotate(-35 46 34)"/><path d="M58 52l26 34"/></g><path d="M84 86l16 20" stroke="var(--pink)" stroke-width="8" stroke-linecap="round"/><g transform="translate(88 30) rotate(25)"><path d="M-10-22L10-22 6 0-6 0z" fill="#fff" stroke="#4A2632" stroke-width="2"/><path d="M-4-22l-1 22M4-22l1 22" stroke="#4A2632" stroke-width="1"/><circle cy="5" r="6" fill="#4A2632"/></g></svg>
+    <div><b>الريشة الطائرة</b><span>سرعة، وخفّة، ومتعة.. من أول ضربة</span></div>
+   </a>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="learn" style="padding-top:20px">
+ <div class="wrap">
+  <p class="eyebrow reveal">ملعب Jewel</p>
+  <h2 class="h2 reveal dl1">تعلّمي قبل أن تنزلي الملعب</h2>
+  <div class="learn">
+   <a class="lt reveal" href="./#v-dict"><span class="ic" style="background:var(--pink-l)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--pink-d)" stroke-width="1.8"><path d="M4 5h9a3 3 0 013 3v11H7a3 3 0 01-3-3z"/><path d="M16 8h4v11h-4"/></svg></span><b>المعجم</b><span>مصطلحات الملعب بالعربي والإنجليزي</span></a>
+   <a class="lt reveal dl1" href="./#v-rules"><span class="ic" style="background:var(--clay-l)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--clay)" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><b>القوانين</b><span>النقاط، وFault ولا Let؟</span></a>
+   <a class="lt reveal dl2" href="./#v-grips"><span class="ic" style="background:var(--grass-l)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--grass)" stroke-width="1.8"><path d="M8 20V9l4-5 4 5v11z"/><path d="M8 13h8M8 16h8"/></svg></span><b>المسكات</b><span>كيف تمسكين المضرب في كل ضربة</span></a>
+   <a class="lt reveal" href="./#v-gear"><span class="ic" style="background:var(--blue-l)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M5 8c4 3 4 5 0 8M19 8c-4 3-4 5 0 8"/></svg></span><b>المعدات</b><span>الكرة والمضرب المناسبان لكِ</span></a>
+   <a class="lt reveal dl1" href="./#v-surf"><span class="ic" style="background:var(--green-l)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8"><rect x="3" y="6" width="18" height="12"/><path d="M12 6v12M7 6v12M17 6v12M7 12h10"/></svg></span><b>أنواع الملاعب</b><span>الترابي والعشبي والصلب</span></a>
+   <a class="lt reveal dl2" href="./#v-fit"><span class="ic" style="background:var(--pink-l)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--pink-d)" stroke-width="1.8"><path d="M3 12h3M18 12h3M6 8v8M18 8v8M9 10v4M15 10v4M9 12h6"/></svg></span><b>تمرّني في البيت</b><span>إحماء وتمارين جذع بلا أجهزة</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="coach" style="padding-top:20px">
+ <div class="wrap">
+  <div class="coach reveal">
+   <svg class="mark" style="color:var(--pink)" aria-hidden="true"><use href="#gem"/></svg>
+   <div>
+    <p class="eyebrow">مدرّبتكِ</p>
+    <h2 class="h2" style="margin-bottom:4px">أهلًا بكِ، أنا الجوهرة 🤍</h2>
+    <p class="lead">أحبّ أن أرى كل لاعبة تتقدّم بخطواتٍ واضحة، وتستمتع بكل ضربة.</p>
+    <div class="badges">
+     <span><i style="background:var(--clay)"></i>٤ شهادات دورات تدريب من الاتحاد الدولي للتنس ITF</span>
+     <span><i style="background:var(--pink)"></i>حكم ريشة طائرة معتمدة من الاتحاد السعودي</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="prices" style="padding-top:20px">
+ <div class="wrap">
+  <p class="eyebrow reveal">التدريب الشخصي</p>
+  <h2 class="h2 reveal dl1">كلما شاركتكِ صديقاتكِ، أصبحت الحصة ألطف على الجميع</h2>
+  <div class="prices">
+   <div class="pr reveal" style="--c:var(--clay)"><small>لاعبة واحدة</small><b>١٥٠</b><small>ريال / ساعة</small></div>
+   <div class="pr reveal dl1" style="--c:var(--grass)"><small>لاعبتان</small><b>٢٠٠</b><small>ريال / ساعة</small></div>
+   <div class="pr reveal dl2" style="--c:var(--blue)"><small>٣ لاعبات</small><b>٢٥٠</b><small>ريال / ساعة</small></div>
+   <div class="pr best reveal dl3" style="--c:var(--green)"><small>٤ لاعبات</small><b>٣٠٠</b><small>ريال / ساعة</small></div>
+  </div>
+  <div class="notes reveal"><span>🎾 الكرات عليّ</span><span>🏟️ أجرة الملعب على اللاعبات</span></div>
+  <div class="how">
+   <div class="reveal">راسليني على واتساب بالرياضة والأوقات المناسبة لكِ</div>
+   <div class="reveal dl1">نتفق معًا على الموعد والملعب</div>
+   <div class="reveal dl2">أؤكّد حجزكِ بعد التحويل</div>
+   <div class="reveal dl3">تُفتح لكِ «منصتي» بمواعيدكِ وملاحظاتي لكِ</div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:10px">
+ <div class="wrap">
+  <div class="member reveal">
+   <div><p class="eyebrow">للمشتركات</p><h2 class="h2" style="margin:0">منصتكِ الرياضية بانتظاركِ</h2><p class="lead">مواعيدكِ وتمارينكِ وملاحظاتي لكِ بعد كل حصة، في مكانٍ واحد.</p></div>
+   <a class="pill light" href="./#login">الدخول إلى منصتي ←</a>
+  </div>
+ </div>
+</section>
+
+<footer><span class="sig" dir="ltr" style="font-size:28px;color:var(--pink-d)">Jewel Plays</span><br>by Coach Jojo · الرياض</footer>
+
+<svg class="flying" id="fly" aria-hidden="true"><use href="#ball"/></svg>
+<div class="book" id="book"><a class="pill main" id="bookBar" href="#">💬 احجزي معي</a></div>
+
+<script>
+(function(){
+ var wa='966582033577',msg='أهلًا كوتش الجوهرة 🤍\nأرغب في التدريب الشخصي.\nالاسم: \nالرياضة (تنس / ريشة): \nعددنا: \nالأوقات المناسبة لي: ';
+ var link='https://wa.me/'+wa+'?text='+encodeURIComponent(msg);
+ ['bookHero','bookBar'].forEach(function(id){var a=document.getElementById(id);a.href=link;a.target='_blank';a.rel='noopener'});
+ var root=document.documentElement,top=document.getElementById('top'),book=document.getElementById('book'),hero=document.getElementById('hero');
+ var C={clay:['#C4744A','#F3DCCB'],grass:['#6E9A4E','#E3EDD6'],blue:['#4F86B4','#DCE8F2'],green:['#3F7B55','#DDEBE1']};
+ function setSurf(k){root.style.setProperty('--surf',C[k][0]);root.style.setProperty('--surf-l',C[k][1])}
+ // hero cycles slowly through the four surfaces
+ var order=['clay','grass','blue','green'],hi=0,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,inStory=false;
+ if(!reduced)setInterval(function(){if(inStory||scrollY>innerHeight*.6)return;hi=(hi+1)%4;setSurf(order[hi])},4200);
+ // reveal
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+ // court story
+ var sball=document.getElementById('sball');
+ var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('on',s===e.target)});var d=e.target.dataset;setSurf(d.s);sball.setAttribute('transform','translate('+d.x+' '+d.y+')')}})},{threshold:.55});
+ document.querySelectorAll('.step').forEach(function(s){so.observe(s)});
+ sball.setAttribute('transform','translate(190 410)');
+ var story=document.getElementById('courts');
+ new IntersectionObserver(function(es){inStory=es[0].isIntersecting},{threshold:0}).observe(story);
+ // bar + flying ball that follows the scroll like a long rally
+ var fly=document.getElementById('fly'),tick=false;
+ function onScroll(){tick=false;var y=scrollY,h=hero.offsetHeight;top.classList.toggle('solid',y>40);book.classList.toggle('show',y>h*.7);
+  if(reduced)return;var max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=Math.min(1,y/max);
+  var x=innerWidth*(.5+.42*Math.sin(p*Math.PI*6)),yy=innerHeight*(.2+.55*Math.abs(Math.sin(p*Math.PI*9)));
+  fly.style.opacity=(y>h*.85&&p<.96)?'.95':'0';fly.style.transform='translate3d('+(x-11)+'px,'+(yy-11)+'px,0) rotate('+(p*1440)+'deg)'}
+ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>
