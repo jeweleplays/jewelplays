@@ -1,8 +1,6 @@
-# Jewel Plays — Riyadh court directory
+# دليل ملاعب الرياض
 
-- This proposal changes only public court directory rendering and public venue metadata. Both visitor `#v-courts` and subscriber `#courts` routes use the same components; existing coach-published entries remain readable and are merged where exact name/map or name+area match.
-- Refresh `courts-data.js` daily (new unique physical venues/branches; IDs immutable). Keep field sources, last desk-check date, rating provider/count, and actual dated social posts separate. Do not mark a renovation or opening without a dated source. Unverified fields remain unknown.
-- Photo choices are references with attribution; no third-party photos are copied to this repository. Review branch identity, actual resolution and usage rights before publishing the chosen cover. External previews may be blocked by upstream hosts.
-- The current repository has `index.html`, but `source/jewel-platform.html` and `source/mksite.py` were not found on main. When editing the original source separately, keep the stylesheet and both scripts before the main script, and preserve the early returns in `vCourts` and `gCourts`. Do not overwrite the current published index with the older source snapshot.
-- No changes to login, Supabase tables, cryptographic functions, or coach data. Do not merge without Coach Jojo's approval.
-- TikTok dates are approximate: displayed relative dates 1d, 3d, 4d ago at review on 21 December 2026. Four Seasons Riyadh's official hotel amenities identify squash/racquet facilities, but not a conventional tennis court; do not add it as a confirmed tennis facility.
+- مسودة دليل مخصصة للزائرات، دون صور أو عناصر نائبة للصور. احتفظنا بالبحث والفلاتر والمقارنة وروابط المصادر والحجز المتحققة.
+- أكاديمية راكيت وملعب مركز الملك سلمان الاجتماعي الخاص سجلان منفصلان. رابط حجز راكيت لا يخص ملعب المركز. بيانات حجز الملعب الخاص غير مؤكدة.
+- تكامل الدليل في `src/jewel-platform.html`؛ بعد التعديل أعيدي بناء `index.html` من `src/mksite.py` حسب دليل المطوّر. واجهة المشتركات لم تتغيّر.
+- سجّلي مصادر المعلومات وميّزي تاريخ التحقق من تاريخ الافتتاح أو التجديد. لا تنشري بيانات حجز غير مؤكدة على أنها سارية.

@@ -2,18 +2,18 @@
 window.JEWEL_COURTS = [
   {
     "id": "racket-kssc",
-    "name": "ركت تنس وبادل",
+    "name": "أكاديمية راكيت للتنس والبادل",
     "english": "Racket Tennis & Padel",
-    "area": "حي الملك عبدالله · مركز الملك سلمان الاجتماعي",
+    "area": "قرب مركز الملك سلمان الاجتماعي · الرياض",
     "region": "وسط الرياض",
     "sports": [
       "تنس",
       "بادل"
     ],
     "kind": "خارجي",
-    "surface": "أرضية صلبة (تظهر بالصور)",
+    "surface": "ملاعب متعددة؛ تحققي من نوع الأرضية قبل الحجز",
     "privacy": "قسم نسائي منفصل",
-    "privacyNote": "يذكر منشور ديمة ملعبًا نسائيًا بالمركز. تأكدي من حجز الملعب نفسه ومن الخصوصية قبل الوصول.",
+    "privacyNote": "القسم النسائي مذكور لدى الأكاديمية. تحققي من خصوصية الملعب الذي تحجزينه؛ هذا السجل لا يشمل ملعب المركز الخاص.",
     "price": "١٩٩ ريال / ساعة؛ ١٤٩ صباحًا حسب العرض المنشور",
     "priceNum": 149,
     "priceNote": "السعر من صفحات الحجز المنشورة؛ التوافر والسعر عند الدفع قد يختلفان.",
@@ -29,6 +29,10 @@ window.JEWEL_COURTS = [
     "checked": "2026-12-21",
     "sources": [
       [
+        "موقع الأكاديمية",
+        "https://racket-tennis.com/ar"
+      ],
+      [
         "الحجز الرسمي",
         "https://racket-tennis.com/ar/%D8%AD%D8%AC%D8%B2-%D9%85%D9%84%D8%B9%D8%A8-%D8%AA%D9%86%D8%B3-%D8%B3%D8%A7%D8%B9%D8%A9-%D9%88%D8%A7%D8%AD%D8%AF%D8%A9/p2058639149"
       ],
@@ -36,30 +40,32 @@ window.JEWEL_COURTS = [
         "الحجز الصباحي",
         "https://racket-tennis.com/ar/%D8%AD%D8%AC%D8%B2-%D9%85%D9%84%D8%B9%D8%A8-%D8%AA%D9%86%D8%B3-%D9%81%D8%AA%D8%B1%D8%A9-%D8%B5%D8%A8%D8%A7%D8%AD%D9%8A%D8%A9-%D8%B3%D8%A7%D8%B9%D8%A9-%D9%88%D8%A7%D8%AD%D8%AF%D8%A9/p1433921358"
       ]
+    ]
+  },
+  {
+    "id": "kssc-private-tennis",
+    "name": "ملعب مركز الملك سلمان الاجتماعي الخاص",
+    "english": "King Salman Social Center · Private Tennis Court",
+    "area": "حي المغرزات · مركز الملك سلمان الاجتماعي",
+    "region": "وسط الرياض",
+    "sports": [
+      "تنس"
     ],
-    "social": {
-      "date": "حوالي ٢٠ ديسمبر ٢٠٢٦",
-      "caption": "ديمة: تجربة ملعب تنس نسائي في مركز الملك سلمان الاجتماعي. ظهر في TikTok «منذ يوم». لا يُعد ذلك تأكيدًا رسميًا لخصوصية كل الملاعب.",
-      "url": "https://www.tiktok.com/@deema.muha/photo/7720932873884159253"
-    },
-    "photos": [
-      {
-        "label": "خيار ١ · الملعب الأزرق من صفحة التأجير",
-        "url": "https://cdn.salla.sa/Vqbovj/products/rGiSd2s4bBAxEEhOTMD43B6ZU24NbzzyUNjTHBQm.png",
-        "source": "ركت تنس · لقطة رسمية، تاريخ التصوير غير منشور",
-        "image": true
-      },
-      {
-        "label": "خيار ٢ · الملعب الوردي في مراجعة ديمة",
-        "url": "https://www.tiktok.com/@deema.muha/photo/7720932873884159253",
-        "source": "TikTok · ~٢٠ ديسمبر ٢٠٢٦"
-      },
-      {
-        "label": "خيار ٣ · الملعب الوردي من البرامج الرسمية",
-        "url": "https://cdn.salla.sa/Vqbovj/0526adba-899d-4231-a855-7487df42dfcf-400x500-pvlEx4OQeg8pWmHDJu7zxkX38COykqVoejV9Zsvi.jpg",
-        "source": "ركت تنس · صورة دعائية ٤٠٠×٥٠٠",
-        "image": true
-      }
+    "privacy": "ملعب خاص؛ الدخول يحتاج تأكيدًا",
+    "price": "الحجز العام غير مؤكد",
+    "hours": "غير مؤكدة",
+    "access": "ملعب مستقل عن أكاديمية راكيت. لا تستخدمي رابط حجز الأكاديمية لهذا الملعب.",
+    "surface": "غير مؤكدة",
+    "checked": "2026-12-21",
+    "sources": [
+      [
+        "الموقع الرسمي للمركز",
+        "https://kssc.org.sa/"
+      ],
+      [
+        "عنوان المركز",
+        "https://ncnp.gov.sa/ar/node/449"
+      ]
     ]
   },
   {
@@ -96,21 +102,8 @@ window.JEWEL_COURTS = [
     ],
     "social": {
       "date": "حوالي ١٨ ديسمبر ٢٠٢٦",
-      "caption": "ديمة وصفت المكان بالاحترافية ومعايير عالمية؛ هذا رأيها الشخصي وليس اعتمادًا رسميًا أو درجة فنية. ظهر المنشور «منذ ٣ أيام».",
-      "url": "https://www.tiktok.com/@deema.muha/photo/7720167670028586261"
-    },
-    "photos": [
-      {
-        "label": "خيار ١ · صور مراجعة ديمة",
-        "url": "https://www.tiktok.com/@deema.muha/photo/7720167670028586261",
-        "source": "TikTok · ~١٨ ديسمبر ٢٠٢٦"
-      },
-      {
-        "label": "خيار ٢ · معرض صفحة الحجز",
-        "url": "https://www.tamwin.win/f/2536/club-third-tennis",
-        "source": "تمريني وين · تاريخ الصور غير مؤكد"
-      }
-    ]
+      "caption": "ديمة وصفت المكان بالاحترافية ومعايير عالمية؛ هذا رأيها الشخصي وليس اعتمادًا رسميًا أو درجة فنية. ظهر المنشور «منذ ٣ أيام»."
+    }
   },
   {
     "id": "tha-king-fahd",
@@ -147,18 +140,6 @@ window.JEWEL_COURTS = [
         "حجز ملعب التنس",
         "https://tennishomeacademy.com/tennis-court-rent/"
       ]
-    ],
-    "photos": [
-      {
-        "label": "معرض الفروع الرسمي",
-        "url": "https://tennishomeacademy.com/",
-        "source": "أكاديمية بيت التنس · الفرع الرئيسي"
-      },
-      {
-        "label": "صور الفرع في الخرائط",
-        "url": "https://maps.app.goo.gl/H9H1Pa8QWLEj4ip99?g_st=ic",
-        "source": "Google Maps · تحققي من تاريخ الصورة"
-      }
     ]
   },
   {
@@ -195,19 +176,6 @@ window.JEWEL_COURTS = [
         "معرض الفندق الرسمي",
         "https://www.marriott.com/en-us/hotels/ruhap-riyadh-airport-marriott-hotel/photos/"
       ]
-    ],
-    "photos": [
-      {
-        "label": "خيار ١ · ملعب الفندق الخارجي",
-        "url": "https://cache.marriott.com/content/dam/marriott-renditions/RUHAP/ruhap-tennis-court-4421-hor-wide.jpg?downsize=1336px%3A%2A&interpolation=progressive-bilinear&output-quality=70",
-        "source": "Marriott · عرض ١٣٣٦ بكسل مطلوب من الخادم، تاريخ التصوير غير منشور؛ تأكدي من مطابقته للملعب المحجوز",
-        "image": true
-      },
-      {
-        "label": "خيار ٢ · صور الفرع في الخرائط",
-        "url": "https://maps.app.goo.gl/zBd8t1hcmGxn1s7c6?g_st=ic",
-        "source": "Google Maps · تحققي من التاريخ"
-      }
     ]
   },
   {
@@ -245,21 +213,8 @@ window.JEWEL_COURTS = [
     ],
     "social": {
       "date": "حوالي ١٧ ديسمبر ٢٠٢٦",
-      "caption": "مراجعة حديثة لأكاديمية بيت التنس؛ لم يتم التأكد من الفرع المقصود، لذا لا ننسب تفاصيل التجربة لهذا الفرع.",
-      "url": "https://www.tiktok.com/@deema.muha/photo/7719911590555929877"
-    },
-    "photos": [
-      {
-        "label": "خيار ١ · إعلان الفرع الرسمي",
-        "url": "https://tennishomeacademy.com/2025/03/03/%D8%AA%D9%86%D8%B3-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/",
-        "source": "أكاديمية بيت التنس · مارس ٢٠٢٥"
-      },
-      {
-        "label": "خيار ٢ · صور الخرائط",
-        "url": "https://maps.app.goo.gl/nNbgzZ862MCBSW1x9?g_st=ic",
-        "source": "Google Maps · تحققي من الفرع والتاريخ"
-      }
-    ]
+      "caption": "مراجعة حديثة لأكاديمية بيت التنس؛ لم يتم التأكد من الفرع المقصود، لذا لا ننسب تفاصيل التجربة لهذا الفرع."
+    }
   },
   {
     "id": "raed-rimal",
@@ -296,25 +251,6 @@ window.JEWEL_COURTS = [
         "دليل المنشأة ومعرض الصور",
         "https://allracketsport.com/en/clubs/riyadh/raed-pro-court"
       ]
-    ],
-    "photos": [
-      {
-        "label": "خيار ١ · صالة الريشة والبادل",
-        "url": "https://allracketsport.com/uploads/directory/16320/f5f4471f68.webp",
-        "source": "ملاعب رائد برو كورت · فبراير ٢٠٢٣ · عبر Google Maps؛ صورة قديمة",
-        "image": true
-      },
-      {
-        "label": "خيار ٢ · الملاعب الخضراء أثناء اللعب",
-        "url": "https://allracketsport.com/uploads/directory/16320/cfc710bd87.webp",
-        "source": "Khaled Essam · نوفمبر ٢٠٢٤ · عبر Google Maps",
-        "image": true
-      },
-      {
-        "label": "خيار ٣ · معرض الصور المؤرخة",
-        "url": "https://allracketsport.com/en/clubs/riyadh/raed-pro-court",
-        "source": "All Racket Sport · صور أصلية من الخرائط بتواريخ وأسماء المصورين"
-      }
     ]
   },
   {
@@ -346,18 +282,6 @@ window.JEWEL_COURTS = [
         "رابط النادي الرسمي",
         "https://linktr.ee/raedcourt"
       ]
-    ],
-    "photos": [
-      {
-        "label": "صور فرع المعذر في الخرائط",
-        "url": "https://www.google.com/maps/search/?api=1&query=Raed%20Badminton%20%26%20Pickleball%20Club%20Riyadh%20Saudi%20Arabia&query_place_id=ChIJT_YLaQAdLz4RRGP_8SQH61Y",
-        "source": "Google Maps · لا نستخدم صور فرع الرمال هنا"
-      },
-      {
-        "label": "حسابات رائد الرسمية",
-        "url": "https://linktr.ee/raedcourt",
-        "source": "المنشأة · حددي الفرع عند اختيار الصور"
-      }
     ]
   },
   {
@@ -388,18 +312,6 @@ window.JEWEL_COURTS = [
         "فندق إنتركونتيننتال الرسمي",
         "https://www.ihg.com/intercontinental/hotels/gb/en/riyadh/ruhha/hoteldetail/amenities"
       ]
-    ],
-    "photos": [
-      {
-        "label": "صور الملعب في خرائط Google",
-        "url": "https://www.google.com/maps/search/?api=1&query=Tennis%20Courts%20Palms%20Fitness%20Club%20InterContinental%20Riyadh%20Riyadh%20Saudi%20Arabia&query_place_id=ChIJJ-9sB5kELz4RJBqEjW9wwo4",
-        "source": "Google Maps · تاريخ التصوير غير مؤكد"
-      },
-      {
-        "label": "معرض الفندق الرسمي",
-        "url": "https://www.ihg.com/intercontinental/hotels/gb/en/riyadh/ruhha/hoteldetail/amenities",
-        "source": "IHG · يلزم اختيار صورة الملعب نفسه"
-      }
     ]
   }
 ];
