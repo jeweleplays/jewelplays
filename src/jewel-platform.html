@@ -402,6 +402,13 @@ html[lang=en] .lx-steps li::before{content:counter(s)}
 .lx-entry{min-height:calc(100svh - 120px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(24px,5vw,64px)}
 .lx-entry .wm{font-family:'Pinyon Script',cursive;font-size:clamp(58px,8vw,104px);line-height:1;color:var(--lx-rose);margin:8px 0 2px}
 .lx-entry .by{font-family:'DM Sans',sans-serif;letter-spacing:.24em;font-size:12px;text-transform:uppercase;color:#86707A;margin-bottom:26px}
+.lx-entry .by{position:relative}
+.lx-entry .lx-wordmark-load{position:absolute;inset-block-start:100%;inset-inline:0;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--lx-ink);font:400 12px/1.4 'IBM Plex Sans Arabic',system-ui,sans-serif;letter-spacing:normal;text-transform:none;pointer-events:none}
+.lx-wordmark-load:not(.is-loading) svg{display:none}
+.lx-wordmark-load svg{width:30px;height:22px;flex:none}
+.lx-wordmark-load .bounce{animation:lx-wordmark-bounce .65s infinite alternate cubic-bezier(.42,0,.87,.55)}
+@keyframes lx-wordmark-bounce{from{transform:translateY(-8px)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.lx-wordmark-load .bounce{animation:none}}
 .lx-entry .gem{width:58px;height:58px;color:var(--lx-rose)}
 .lx-entry .q{font-family:'El Messiri','IBM Plex Sans Arabic',serif;font-size:clamp(22px,2.4vw,28px);font-weight:600;margin:0 0 16px;color:var(--lx-ink)}
 .lx-door{display:flex;align-items:center;gap:16px;text-decoration:none;background:var(--lx-paper);border:1px solid var(--lx-line);border-radius:22px;padding:18px 20px;margin-bottom:12px;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
@@ -684,6 +691,23 @@ function langBtn(){return '<button class="langb" data-act="lang" aria-label="Lan
 
 function lxReveal(){var els=[].slice.call(document.querySelectorAll('.lx [data-r]:not(.in)'));if(!els.length)return;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e,k){e.style.transitionDelay=(k%4)*60+'ms';io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500)}
+// This state survives entry re-renders (for example, when the language changes).
+var lxWordmarkState='idle';
+function lxWordmarkStatus(){
+ var status=app.querySelector('.lx-entry .lx-wordmark-load');
+ if(!status)return;
+ status.dir=LANG==='en'?'ltr':'rtl';
+ var waiting=lxWordmarkState==='slow';
+ status.classList.toggle('is-loading',waiting);
+ var text=waiting?T('جارٍ تهيئة الشعار…','Loading the wordmark…'):'';
+ var label=status.querySelector('span');
+ if(label.textContent!==text)label.textContent=text;
+ if(lxWordmarkState!=='idle'||!document.fonts||!document.fonts.load)return;
+ lxWordmarkState='waiting';
+ var reveal=setTimeout(function(){lxWordmarkState='slow';lxWordmarkStatus()},450);
+ function finish(){clearTimeout(reveal);lxWordmarkState='done';lxWordmarkStatus()}
+ try{document.fonts.load('58px "Pinyon Script"','Jewel Plays').then(finish,finish)}catch(e){finish()}
+}
 function render(){
  var r=route(),h='';
  if(r==='coach'&&isCoach){h=coachHTML()}
@@ -696,6 +720,7 @@ function render(){
  var isC=(r==='coach');var en=LANG==='en'&&!isC;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
  if(!isC&&h.indexOf('class="ent')<0)h+=langBtn();
  i18nBusy=true;app.innerHTML=h;i18nBusy=false;if(en)i18nApply(app);
+ lxWordmarkStatus();
  try{initScrolly()}catch(e){}
  try{lxReveal()}catch(e){}
  if(mlIsRoute())mlRevealSelected();
@@ -757,7 +782,7 @@ function entryHTML(){
  var wa=coachWa('أهلًا كوتش الجوهرة 🤍 أرغب في الاستفسار عن التدريب الشخصي');
  return '<div class="ent lx" data-noi18n><section class="lx-entry"><div>'
  +'<div class="top">'+lxI('gem','gem')+'<div class="lx-lang"><button data-act="setlang" data-l="ar" aria-pressed="'+(LANG!=='en')+'">العربية</button><button data-act="setlang" data-l="en" aria-pressed="'+(LANG==='en')+'">English</button></div></div>'
- +'<div class="wm" dir="ltr">Jewel Plays</div><div class="by" dir="ltr">by Coach Jojo</div>'
+ +'<div class="wm" dir="ltr">Jewel Plays</div><div class="by" dir="ltr">by Coach Jojo<span class="lx-wordmark-load" role="status" aria-atomic="true"><svg viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path d="M2 19h26" fill="none" stroke="#e3cdd5" stroke-width="1.5" stroke-linecap="round"/><g class="bounce"><circle cx="15" cy="13.5" r="5" fill="#C25E77"/><path d="M11.5 10q3.5 3.5 0 7m7-7q-3.5 3.5 0 7" fill="none" stroke="#fff" stroke-width=".8"/></g></svg><span></span></span></div>'
  +'<p class="q">'+T('أهلًا بكِ.. من أين تبدئين؟','Welcome. Where would you like to start?')+'</p>'
  +'<a class="lx-door" href="#login" style="--c:var(--lx-rose)"><span class="ic">'+lxI('user')+'</span><div><b>'+T('منصتي','My platform')+'</b><span>'+T('لمشتركاتي: مواعيدكِ وتمارينكِ وملاحظاتي لكِ','For my players: your sessions, drills and notes')+'</span></div><span class="lx-arrow">'+lxI('arrow')+'</span></a>'
  +'<a class="lx-door" href="#v" style="--c:var(--lx-green)"><span class="ic">'+lxI('ball')+'</span><div><b>'+T('ملعب Jewel','Jewel Court')+'</b><span>'+T('تعلّمي اللعبة وتمرّني معي','Learn the game and train with me')+'</span></div><span class="lx-arrow">'+lxI('arrow')+'</span></a>'
