@@ -240,6 +240,27 @@ html[lang=en] h1{font-size:36px}html[lang=en] .vh{font-size:24px}html[lang=en] .
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .backl{display:inline-block;margin:4px 0 8px;color:var(--head);font-weight:600;text-decoration:none;font-size:14px}
 .llist{display:flex;flex-direction:column;gap:10px}.lrow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid #F0E2E6;border-radius:18px;padding:14px;text-decoration:none;color:var(--fg);box-shadow:0 2px 10px rgba(94,52,65,.05);min-height:44px}.lrow em{font-style:normal;font-size:26px;width:46px;height:46px;border-radius:14px;background:var(--blush);display:flex;align-items:center;justify-content:center;flex:0 0 auto}.lrow div{flex:1;min-width:0;display:flex;flex-direction:column}.lrow b{font-size:16px}.lrow span{font-size:13px;color:var(--muted)}.lrow i{font-style:normal;font-size:22px;color:var(--muted)}
+
+ /* Jewel Motion Lab — visitor route only */
+ .ml-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px;margin:12px 0 20px;border:1px solid #EBC8D3;border-radius:20px;background:linear-gradient(135deg,#F8E1E7,#fff);color:#4A2632;text-decoration:none}
+ .ml-card strong{display:block;color:#A8405E;font-size:20px}.ml-card small{display:block;font-size:14px;color:#795662}.ml-card .ml-arrow{font-size:26px;color:#A8405E}
+ .ml{--ml-deep:#A8405E;--ml-ink:#4A2632;--ml-muted:#785663;--ml-line:#E7D2DA;color:var(--ml-ink)}
+ .ml h1{font-size:34px;line-height:1.25;color:var(--ml-deep);margin:8px 0}.ml .ml-intro{font-size:15px;color:var(--ml-muted);margin-bottom:18px}
+ .ml-tabs,.ml-lessons,.ml-steps{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+ .ml-tabs button,.ml-lessons button,.ml-steps button,.ml-controls button{background:#fff;border:1px solid var(--ml-line);color:var(--ml-ink);min-height:44px;padding:8px 13px;line-height:1.45}
+ .ml button[aria-pressed="true"],.ml button[aria-current="step"]{background:var(--ml-deep);border-color:var(--ml-deep);color:white}
+ .ml-lessons button{text-align:start;flex:1 1 155px;border-radius:13px;font-size:14px}
+ .ml-panel{background:white;border:1px solid var(--ml-line);border-radius:23px;padding:18px;box-shadow:0 12px 35px #4A26320b}
+ .ml-panel h2{font-size:22px;color:var(--ml-deep);margin:3px 0 12px}.ml-panel h2:after{display:none}.ml-ref{font-size:13px;color:var(--ml-muted);margin:0 0 10px}
+ .ml-focus{display:flex;gap:5px;background:#F7EDF0;padding:4px;border-radius:12px}.ml-focus button{flex:1;background:transparent;border:0;border-radius:9px;color:var(--ml-ink);font-size:13px;min-height:44px}
+ .ml-focus button[aria-pressed="true"]{color:var(--ml-deep);background:white;box-shadow:0 2px 7px #4a263214}
+ .ml-stage{background:#F8E1E7;border-radius:16px;padding:17px;margin:16px 0;min-height:138px}
+ .ml-stage .ml-count{font-size:13px;color:var(--ml-deep);font-weight:600}.ml-stage h3{font-size:24px;line-height:1.35;margin:8px 0}.ml-stage p{font-size:16px;margin:0;line-height:1.7}
+ .ml input[type=range]{accent-color:#A8405E;width:100%;padding:0;min-height:38px;background:transparent;border:none}
+ .ml-steps button{border-radius:10px;font-size:13px;flex:1 1 100px;text-align:start}.ml-controls{display:flex;justify-content:space-between;gap:8px;margin:12px 0 0}.ml-controls button{flex:1}
+ .ml-controls button:last-child{background:var(--ml-deep);color:white;border-color:var(--ml-deep)}
+ .ml button:focus-visible,.ml input:focus-visible,.ml-card:focus-visible{outline:3px solid #4F86B4;outline-offset:3px}
+ .ml-foot{font-size:13px;color:var(--ml-muted);line-height:1.6;margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -493,6 +514,7 @@ function vHome(){
  h+='<div class="vsports"><a class="vsp t" href="#v-rules" data-act="sport" data-sport="tennis"><span class="vph" aria-hidden="true"></span><span class="vtx"><b>التنس</b><span>ضربات وقوانين ومسكات</span></span></a>'
  +'<a class="vsp b" href="#v-rules" data-act="sport" data-sport="badminton"><span class="vph" aria-hidden="true"></span><span class="vtx"><b>الريشة الطائرة</b><span>سرعة وحركة ومتعة</span></span></a></div><div class="vgal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
  h+='<h2 class="vh">تعلّمي</h2><div class="vgrid">'+V_LEARN.map(function(x){return '<a class="vtile" href="#'+x[0]+'"><em>'+x[3]+'</em><b>'+x[1]+'</b><span>'+x[2]+'</span></a>'}).join('')+'</div>';
+ h+='<a class="ml-card" href="#v-motion" data-noi18n><div><strong>'+mlText('مختبر الحركة','Motion Lab')+'</strong><small>'+mlText('فور هاند، باك هاند، فولي، إرسال وحركة القدمين','Forehand, backhand, volley, serve and footwork')+'</small></div><span class="ml-arrow" aria-hidden="true">'+mlText('‹','›')+'</span></a>';
  h+='<h2 class="vh">تمرّني</h2><a class="vfree" href="#v-fit"><span>🧘‍♀️</span><div><b>الإحماء + تمارين الجذع في البيت</b><small>فيديو إحماء وخمسة تمارين بلا أجهزة تقريبًا</small></div><i>‹</i></a>';
  h+='<section class="lme"><div class="lav">ج</div><div><h2>مدرّبتكِ: الجوهرة 🤍</h2><p>مدرّبة مستقلة، أحب أن أرى كل لاعبة تتقدّم بخطوات واضحة وتستمتع باللعب.</p><div class="lbadges"><span>🎾 ٤ شهادات دورات تدريب من الاتحاد الدولي للتنس ITF</span><span>🏸 حكم ريشة طائرة معتمدة من الاتحاد السعودي</span></div></div></section>';
  h+='<h2 class="vh">مع التدريب الشخصي ✨</h2><div class="vlock">'+[['💪','برنامج اللياقة الكامل','ستة أيام للساعد والكتف والجذع والرجلين'],['📝','ملاحظاتي لكِ بعد كل حصة','ما أتقنتِه، وما نعمل عليه في الحصة القادمة'],['📅','جدول حصصكِ','مواعيدكِ مع تذكيرٍ قبلها، وتقدّم باقتكِ']].map(function(x){return '<div><em>'+x[0]+'</em><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join('')+'</div>';
@@ -501,6 +523,82 @@ function vHome(){
  h+='<h2 class="vh">أسئلة شائعة</h2><div class="vfaq"><details><summary>كيف أحجز أول حصة؟</summary><p>راسليني على واتساب بالرياضة والأوقات المناسبة لكِ، ونتفق معًا على الموعد والملعب.</p></details><details><summary>هل أقدر ألعب مع صديقاتي؟</summary><p>نعم، حتى ٤ لاعبات في الحصة، وكلما زاد العدد قلّ السعر على كل واحدة.</p></details><details><summary>كم مدة الحصة؟</summary><p>ساعة كاملة، والكرات عليّ، وأجرة الملعب على اللاعبات.</p></details><details><summary>متى يتأكد حجزي؟</summary><p>بعد التحويل، ولا يُعدّ الطلب مؤكدًا قبل ذلك.</p></details><details><summary>كم مدة صلاحية الباقة؟</summary><p>تُستكمل الحصص خلال ٣ أشهر من تاريخ الدفع.</p></details><details><summary>كيف أدخل «منصتي»؟</summary><p>بعد تأكيد حجزكِ تصلكِ رسالة فيها رابط المنصة، وتدخلين برقم جوالكِ.</p></details></div>';
  return h;
 }
+
+var ML_LESSONS=[
+{id:'paolini',group:'fore',player:'Jasmine Paolini',ar:'فور هاند بالوقفة المفتوحة',en:'Open Stance Forehand',pattern:'Mogul',stages:['ready','turn','load','swing','finish','recover'],feet:['ready','load','wide','push','land','recover']},
+{id:'gauffRun',group:'fore',player:'Coco Gauff',ar:'فور هاند أثناء الجري',en:'Running Forehand',pattern:'Mogul',stages:['ready','run','prepare','reach','load','swing','contact','finish','recover'],feet:['split','run','long','land','push','adjust','balance','land','recover']},
+{id:'saba',group:'back',player:'Aryna Sabalenka',ar:'باك هاند بالوقفة المفتوحة',en:'Open Stance Backhand',pattern:'Jab Step',stages:['ready','turn','load','swing','contact','finish','follow','recover'],feet:['ready','jab','wide','load','push','balance','land','recover']},
+{id:'zhengDef',group:'back',player:'Qinwen Zheng',ar:'باك هاند دفاعي',en:'Defensive Backhand',pattern:'Drop Step',stages:['ready','turn','prepare','reach','load','swing','follow','recover'],feet:['ready','drop','move','adjust','balance','push','land','recover']},
+{id:'gauffShort',group:'back',player:'Coco Gauff',ar:'باك هاند للكرة القصيرة',en:'Backhand on a Short Ball',pattern:'Step Down / Short Ball',stages:['ready','prepare','turn','load','swing','follow'],feet:['split','move','step','load','push','land']},
+{id:'zhengSlice',group:'back',player:'Qinwen Zheng',ar:'باك هاند مقطوع للكرة القصيرة',en:'Slice Backhand',pattern:'Step Down / Short Ball',stages:['ready','run','prepare','reach','load','contact','follow','recover'],feet:['ready','move','adjust','step','reach','balance','push','recover']},
+{id:'emma',group:'serve',player:'Emma Raducanu',ar:'الإرسال وخطوة الاستعداد',en:'Serve & Split',pattern:'Serve & Split',stages:['toss','serve','follow','recover'],feet:['ready','land','push','split']}
+,
+{id:'serveBasic',group:'serve',player:'',ar:'أساسيات الإرسال',en:'Serve fundamentals',pattern:'',stages:['serveReady','toss','trophy','reachUp','serveFollow','recover'],feet:['serveReady','balance','load','push','land','split']},
+{id:'volleyBasic',group:'volley',player:'',ar:'الفولي أمام الشبكة',en:'Volley fundamentals',pattern:'',stages:['volleyReady','split','volleyPrepare','volleyContact','volleyRecover'],feet:['ready','split','adjust','step','recover']}
+];
+var ML_WORDS={
+ready:['الاستعداد','ابدئي بوقفة متوازنة وثني خفيف للركبتين والمضرب أمامكِ.','Ready position','Start balanced, with soft knees and the racket in front.'],
+turn:['الدوران','لفّي الكتفين نحو جهة الضربة وجهّزي المضرب مبكرًا.','Unit turn','Turn your shoulders toward the hitting side and prepare early.'],
+load:['التحميل','حمّلي الوزن بتوازن قبل بدء الحركة الأمامية.','Load','Load your weight in balance before the forward movement.'],
+swing:['التأرجح','حرّكي المضرب للأمام بسلاسة نحو الكرة.','Swing','Swing smoothly forward toward the ball.'],
+contact:['منطقة التلامس','قابلي الكرة أمام جسمكِ بمسافة تتيح حركة مريحة.','Contact zone','Meet the ball comfortably in front of your body.'],
+finish:['إنهاء الضربة','أنهي حركة المضرب بتوازن دون إيقافه فجأة.','Finish','Finish in balance without stopping the racket abruptly.'],
+follow:['المتابعة','أكملي حركة المضرب والجذع طبيعيًا بعد التلامس.','Follow-through','Let the racket and torso follow through naturally.'],
+recover:['العودة','عودي بتوازن نحو وضع الاستعداد التالي.','Recovery','Recover in balance toward the next ready position.'],
+prepare:['التحضير','جهّزي المضرب ولفّي الجذع مبكرًا قبل الضربة.','Preparation','Prepare the racket and turn the torso early.'],
+run:['التحرك للكرة','تحرّكي نحو الكرة مع تحضير المضرب مبكرًا.','Move to the ball','Move toward the ball while preparing the racket early.'],
+reach:['الوصول للكرة','اضبطي المسافة بين جسمكِ والكرة لتصلي إليها بتوازن.','Reach','Adjust your spacing so you can reach the ball in balance.'],
+toss:['رمي الكرة','ارفعي الكرة بذراع الرمي نحو نقطة ثابتة ومريحة للإرسال.','Ball toss','Lift the tossing arm toward a consistent, comfortable toss point.'],
+serve:['تنفيذ الإرسال','مدّي الجسم والمضرب بسلاسة نحو نقطة التلامس.','Serve action','Extend smoothly toward the contact point.'],
+wide:['اتساع الوقفة','حافظي على قاعدة ارتكاز مستقرة تتناسب مع اتجاه الحركة.','Wide stance','Keep a stable base appropriate to the direction of travel.'],
+push:['الدفع','ادفعي من الأرض باتجاه الحركة التالية مع الحفاظ على التوازن.','Push-off','Push off the ground toward the next movement in balance.'],
+land:['الهبوط','اهبطي بخفة مع ثني الركبتين واستعدّي للخطوة التالية.','Landing','Land softly with knees bent, ready for the next step.'],
+split:['خطوة الاستعداد','نفّذي قفزة استعداد خفيفة عند ضرب الخصم للكرة.','Split step','Use a light split step as your opponent strikes the ball.'],
+long:['خطوة الوصول','اضبطي طول خطوة الوصول دون فقدان التوازن.','Reach step','Adjust reach-step length without losing balance.'],
+adjust:['تعديل الخطوات','استخدمي خطوات تعديل صغيرة لضبط المسافة قبل الضربة.','Adjustment steps','Use small adjustment steps to find comfortable spacing.'],
+balance:['التوازن','ثبّتي قاعدة ارتكازكِ مع الحفاظ على اتجاه الجسم المناسب.','Balance','Maintain a stable base and appropriate body orientation.'],
+jab:['Jab Step','ابدئي بخطوة قصيرة وسريعة لتوجيه الدفع.','Jab Step','Take a quick initial step to direct the push.'],
+drop:['Drop Step','افتحي القدم نحو الخلف والجانب لتبدئي التحرك الدفاعي.','Drop Step','Open the foot back and to the side to initiate defensive movement.'],
+move:['الانتقال','تحرّكي بخطوات تناسب اتجاه الكرة مع إبقاء التوازن.','Movement','Use steps suited to the ball direction and stay balanced.'],
+step:['Step Down','تقدّمي نحو الكرة القصيرة بخطوة مضبوطة.','Step Down','Step forward toward the short ball with control.']
+,
+serveReady:['وقفة الإرسال','قفي خلف خط القاعدة بتوازن، وأمسكي المضرب بمسكة قارية.','Serve stance','Stand balanced behind the baseline and use a continental grip.'],
+trophy:['وضع التحضير','ارفعي ذراع الرمي وجهّزي المضرب خلف الرأس بشكل مريح دون شدّ الكتف.','Trophy position','Extend the tossing arm and prepare the racket comfortably without straining the shoulder.'],
+reachUp:['الامتداد والتلامس','مدّي جسمكِ للأعلى والتقي بالكرة عند نقطة مريحة ومرتفعة أمامكِ.','Reach and contact','Extend upward and meet the ball at a comfortable high point in front.'],
+serveFollow:['المتابعة والهبوط','دعي المضرب يتابع حركته طبيعيًا واهبطي بتوازن قبل الاستعداد.','Follow-through and landing','Let the racket follow through naturally and land in balance before recovering.'],
+volleyReady:['الاستعداد','أمسكي المضرب أمام الجسم بمسكة قارية وثني خفيف للركبتين.','Ready position','Hold the racket in front using a continental grip with a slight knee bend.'],
+volleyPrepare:['التحضير القصير','وجّهي الكتفين نحو الكرة مع إبقاء المضرب أمام الجسم.','Compact preparation','Turn the shoulders toward the ball, keeping the racket in front.'],
+volleyContact:['التلامس','قابلي الكرة أمام الجسم قبل ارتدادها بحركة قصيرة ومضرب ثابت.','Contact','Meet the ball in front before it bounces with a compact, stable racket action.'],
+volleyRecover:['العودة','أعيدي المضرب أمامكِ واستعدّي للكرة التالية.','Recovery','Return the racket to the front and prepare for the next ball.']
+};
+var ML_CATS=[['fore','فور هاند','Forehand'],['back','باك هاند','Backhand'],['serve','إرسال','Serve'],['feet','حركة القدمين','Footwork'],['volley','فولي','Volley']];
+var mlCat='fore',mlLesson=0,mlFrame=0,mlMode='stroke';
+function mlText(ar,en){return LANG==='en'?en:ar}
+function mlAvailable(){return ML_LESSONS.map(function(d,i){return {d:d,i:i}}).filter(function(x){return mlCat==='feet'||x.d.group===mlCat}).sort(function(a,b){return mlCat==='serve'?(a.d.id==='serveBasic'?-1:b.d.id==='serveBasic'?1:0):0})}
+function mlBtn(value,label,cur,cls){return '<button type="button" data-ml="'+esc(value)+'" class="'+(cls||'')+'" aria-pressed="'+(cur?'true':'false')+'">'+esc(label)+'</button>'}
+function mlHTML(){
+ var d=ML_LESSONS[mlLesson],en=LANG==='en',keys=mlMode==='feet'?d.feet:d.stages,word=ML_WORDS[keys[mlFrame]],label=function(k){return ML_WORDS[k][en?2:0]},out='';
+ out+='<section class="ml" data-noi18n><h1>'+mlText('مختبر الحركة','Motion Lab')+'</h1><p class="ml-intro">'+mlText('تعلّمي مراحل ضربات التنس خطوة بخطوة، وركّزي على المضرب والجسم أو حركة القدمين.','Explore tennis technique step by step, focusing on the racket and body or footwork.')+'</p>';
+ out+='<div class="ml-tabs" role="group" aria-label="'+mlText('المهارات','Skills')+'">'+ML_CATS.map(function(c){return mlBtn('cat:'+c[0],c[en?2:1],mlCat===c[0])}).join('')+'</div>';
+ out+='<div class="ml-lessons" role="group" aria-label="'+mlText('الدروس','Lessons')+'">'+mlAvailable().map(function(x){return mlBtn('lesson:'+x.i,x.d[en?'en':'ar']+(x.d.pattern?' · '+x.d.pattern:''),mlLesson===x.i)}).join('')+'</div>';
+ out+='<div class="ml-panel"><h2>'+esc(d[en?'en':'ar'])+'</h2>'+(d.player?'<p class="ml-ref">'+mlText('مرجع الدرس من ملاحظات الدورة: ','Course-note reference: ')+esc(d.player)+(d.pattern?' · '+esc(d.pattern):'')+'</p>':'');
+ out+='<div class="ml-focus" role="group" aria-label="'+mlText('محور التركيز','Focus')+'">'+mlBtn('mode:stroke',mlText('المضرب والجسم','Racket & body'),mlMode==='stroke')+mlBtn('mode:feet',mlText('حركة القدمين','Footwork'),mlMode==='feet')+'</div>';
+ out+='<div class="ml-stage" aria-live="polite"><span class="ml-count">'+mlText('المرحلة ','Stage ')+(mlFrame+1)+' / '+keys.length+'</span><h3>'+esc(word[en?2:0])+'</h3><p>'+esc(word[en?3:1])+'</p></div>';
+ out+='<input type="range" data-ml-range="1" min="0" max="'+(keys.length-1)+'" value="'+mlFrame+'" aria-label="'+mlText('مرحلة الحركة','Motion stage')+'" aria-valuetext="'+esc(label(keys[mlFrame]))+'"><div class="ml-steps" role="group" aria-label="'+mlText('تسلسل الحركة','Motion sequence')+'">'+keys.map(function(k,i){return '<button type="button" data-ml="stage:'+i+'"'+(i===mlFrame?' aria-current="step"':'')+'>'+ (i+1)+' · '+esc(label(k))+'</button>'}).join('')+'</div>';
+ out+='<div class="ml-controls"><button type="button" data-ml="stage:'+(mlFrame-1)+'"'+(mlFrame===0?' disabled':'')+'>'+mlText('السابق','Previous')+'</button><button type="button" data-ml="stage:'+(mlFrame+1)+'"'+(mlFrame===keys.length-1?' disabled':'')+'>'+mlText('التالي','Next')+'</button></div></div>';
+ out+='<p class="ml-foot">'+mlText('نسخة تعليمية نصية: ستُضاف اللقطات بعد اعتمادها. المراحل توجيهات تدريبية عامة، وليست تحليلًا لمباراة محددة.','Text-based lesson edition: imagery will be added after approval. Stages are general coaching cues, not analysis of a specific match.')+'</p></section>';return out
+}
+function mlUpdate(value){
+ var p=value.split(':'),i=Number(p[1]);
+ if(p[0]==='cat'&&ML_CATS.some(function(c){return c[0]===p[1]})){mlCat=p[1];mlMode=mlCat==='feet'?'feet':'stroke';mlLesson=mlAvailable()[0].i;mlFrame=0}
+ else if(p[0]==='lesson'&&mlAvailable().some(function(x){return x.i===i})){mlLesson=i;mlFrame=0}
+ else if(p[0]==='mode'){mlMode=p[1]==='feet'?'feet':'stroke'}
+ else if(p[0]==='stage'&&Number.isInteger(i)){var d=ML_LESSONS[mlLesson],len=(mlMode==='feet'?d.feet:d.stages).length;mlFrame=Math.max(0,Math.min(len-1,i))}
+ else return;
+ var old=app.querySelector('.ml');if(!old)return;var focus=document.activeElement,sel=focus&&focus.getAttribute('data-ml');var range=focus&&focus.hasAttribute('data-ml-range');old.outerHTML=mlHTML();
+ if(range){var r=app.querySelector('[data-ml-range]');if(r)r.focus({preventScroll:true})}else if(sel){var b=Array.from(app.querySelectorAll('[data-ml]')).find(function(x){return x.dataset.ml===sel&&!x.disabled});if(b)b.focus({preventScroll:true})}
+}
+
 function vFit(){var d=GYM[2];
  var h='<h2>تمرّني 🧘‍♀️</h2><p class="lead">ابدئي بالإحماء، ثم تمارين الجذع: الجذع القوي ينقل القوة من رجليكِ إلى المضرب، ويحمي ظهركِ.</p>';
  h+='<div class="card wvid"><h3 style="margin:0 0 8px">١. الإحماء ▶</h3><div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/AYJu5sZjIpg?rel=0" title="إحماء التنس" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="muted" style="font-size:13px" href="https://www.youtube.com/watch?v=AYJu5sZjIpg" target="_blank" rel="noopener">لم يعمل الفيديو؟ افتحيه في يوتيوب</a></div>';
@@ -560,6 +658,7 @@ function vCourts(){var C=PUB.pubCourts||[];var h='<h2>ملاعب الرياض</h
 function visitorHTML(r){
  var top='<div class="vtop"><a href="#" class="sig" dir="ltr">Jewel Plays</a><a class="vin-btn" href="#login">منصتي ←</a></div>';
  var sub={'v-dict':gDict,'v-rules':gRules,'v-grips':gGrips,'v-gear':gGear,'v-courts':vCourts,'v-surf':gSurf,'v-fit':vFit}[r];
+ if(r==='v-motion')return '<div class="vz">'+top+'<a class="backl" href="#v">→ ملعب Jewel</a>'+mlHTML()+'<footer>Jewel Plays by Coach Jojo</footer></div>';
  var body=sub?('<a class="backl" href="#v">→ ملعب Jewel</a>'+sub()+vTrainCard()):vHome();
  return '<div class="vz">'+top+body+'<footer>Jewel Plays by Coach Jojo · المعلومات هنا عامة ومبسّطة 🤍</footer></div>';
 }
@@ -1045,7 +1144,9 @@ app.addEventListener('change',function(e){var el=e.target;
  if(el.dataset.path&&COACH){setP(el.dataset.path,el.type==='checkbox'?el.checked:el.value);persist();if(/group$/.test(el.dataset.path))render()}
  if(el.dataset.gymimg&&el.files&&el.files[0]&&isCoach&&COACH){var id=el.dataset.gymimg,f=el.files[0],path=id+'-'+Date.now()+'.'+((f.name.split('.').pop()||'png').toLowerCase());coachMsg='جارٍ رفع الصورة…';render();sb.storage.from('gym').upload(path,f,{upsert:true,contentType:f.type}).then(function(r){if(r.error)throw r.error;var u=sb.storage.from('gym').getPublicUrl(path).data.publicUrl;COACH.content.gymImg=COACH.content.gymImg||{};COACH.content.gymImg[id]=u;persist();coachMsg='';render()}).catch(function(){coachMsg='تعذّر رفع الصورة، جرّبي صورة أصغر';render()})}
  if(el.dataset.act==='tick'){var d={};try{d=JSON.parse(ls(el.dataset.key)||'{}')||{}}catch(x){}d[el.dataset.i]=el.checked;ls(el.dataset.key,JSON.stringify(d))}});
+app.addEventListener('change',function(e){if(route()==='v-motion'&&e.target.hasAttribute('data-ml-range'))mlUpdate('stage:'+e.target.value)});
 app.addEventListener('click',function(e){
+ var ml=e.target.closest('[data-ml]');if(ml&&route()==='v-motion'){mlUpdate(ml.dataset.ml);return}
  var el=e.target.closest('[data-act]');if(!el)return;var a=el.dataset.act;
  if(a==='copy'){var pre=document.getElementById(el.dataset.src),st=document.getElementById(el.dataset.src+'-st');var txt=pre.textContent;
   var selAll=function(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);st.textContent='حدّدتُها لكِ، يمكنكِ نسخها الآن'};
