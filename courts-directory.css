@@ -10,3 +10,6 @@
 .jc-compare{background:#fff8fa;border:1px solid var(--jb);border-radius:14px;padding:10px;margin-bottom:16px;overflow-x:auto}.jc-compare table{border-collapse:collapse;min-width:360px;width:100%;font-size:.85rem}.jc-compare th,.jc-compare td{text-align:start;padding:8px;border-bottom:1px solid var(--jb);vertical-align:top}.jc-compare th{color:#863b53}.jc-empty{padding:20px;text-align:center;border:1px dashed var(--jb);border-radius:14px;color:var(--jm)}
 .jc-footer{font-size:.82rem;color:var(--jm);line-height:1.6;margin-top:18px}
 @media(min-width:680px){.jc-filters{grid-template-columns:repeat(3,1fr)}.jc-filters label:first-child{grid-column:1/-1}}
+
+.jc-court-photo{margin:0;background:#dfedf5;border-bottom:1px solid var(--jb);overflow:hidden}
+.jc-court-photo img{display:block;width:100%;height:clamp(170px,57vw,220px);object-fit:cover;object-position:center 30%}

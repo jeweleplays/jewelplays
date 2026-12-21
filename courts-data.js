@@ -1,6 +1,36 @@
 /* Jewel Plays — Public venue research only. Update records with evidence, never member data. */
 window.JEWEL_COURTS = [
   {
+    "id": "al-aqiq-tennis",
+    "name": "ملعب التنس الداخلي – العقيق",
+    "english": "Al Aqiq Indoor Tennis · School for Tennis",
+    "area": "حي العقيق · طريق الإمام سعود بن فيصل",
+    "region": "شمال الرياض",
+    "sports": [
+      "تنس"
+    ],
+    "kind": "داخلي",
+    "surface": "صلبة",
+    "privacy": "اسألي عن الخصوصية قبل الحجز",
+    "price": "١٣٠ ريال / ساعة · ١٧٠ ريال / ٩٠ دقيقة · ٢٢٠ ريال / ساعتين",
+    "priceNum": 130,
+    "priceNote": "أسعار تأجير الملعب بحسب رد جهة الحجز في ٢٠ ديسمبر ٢٠٢٦.",
+    "hours": "٧ صباحًا إلى ٣ فجرًا في اليوم التالي، بحسب رد الحجز.",
+    "phone": "+966555204022",
+    "map": "https://www.google.com/maps/search/?api=1&query=RRAA2669%20%D8%B7%D8%B1%D9%8A%D9%82%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A8%D9%86%20%D9%81%D9%8A%D8%B5%D9%84%D8%8C%20%D8%AD%D9%8A%20%D8%A7%D9%84%D8%B9%D9%82%D9%8A%D9%82%D8%8C%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6",
+    "access": "التواصل مع جهة الحجز للتأكد من التوافر قبل الذهاب.",
+    "training": "٣٥٠ ريال للحصة الفردية (ساعة). الباقات: ٤ حصص بـ١٣٥٠، ٨ بـ٢٧٠٠، ١٠ بـ٣١٠٠، و١٢ بـ٣٤٠٠ ريال. ذكرت جهة الحجز خصم ٥٠٪ للشخص الثاني عند التدريب معًا؛ تحققي من شروطه عند الحجز.",
+    "photo": "assets/courts/al-aqiq-tennis.jpg",
+    "photoAlt": "الملعب الداخلي الأزرق للتنس في حي العقيق",
+    "checked": "2026-12-20",
+    "sources": [
+      [
+        "حساب School for Tennis",
+        "https://www.instagram.com/school_for_tennis/"
+      ]
+    ]
+  },
+  {
     "id": "racket-kssc",
     "name": "أكاديمية راكيت للتنس والبادل",
     "english": "Racket Tennis & Padel",
