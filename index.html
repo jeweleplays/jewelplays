@@ -262,10 +262,13 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  .ml button:focus-visible,.ml input:focus-visible,.ml-card:focus-visible{outline:3px solid #4F86B4;outline-offset:3px}
  .ml-foot{font-size:13px;color:var(--ml-muted);line-height:1.6;margin:14px 0 0}
 </style>
+<link rel="stylesheet" href="courts-directory.css">
 </head>
 <body>
 <main class="wrap" id="app"></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="courts-data.js"></script>
+<script src="courts-directory.js"></script>
 <script id="jp-js">
 (function(){
 document.documentElement.dir='rtl';document.documentElement.lang='ar';
@@ -652,7 +655,7 @@ function initScrolly(){
     sc.querySelector('.score').textContent=r.sc}}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)act(e.target)})},{rootMargin:'-45% 0px -45% 0px'});
   steps.forEach(function(st){io.observe(st)});act(steps[0])})}
-function vCourts(){var C=PUB.pubCourts||[];var h='<h2>ملاعب الرياض</h2><p class="lead">قد تتغير الأوقات والأسعار، فنأمل التواصل مع الملعب للتأكد قبل الذهاب 📍</p>';
+function vCourts(){if(window.JewelCourts&&window.JEWEL_COURTS)return window.JewelCourts.render(PUB.pubCourts||[],LANG);var C=PUB.pubCourts||[];var h='<h2>ملاعب الرياض</h2><p class="lead">قد تتغير الأوقات والأسعار، فنأمل التواصل مع الملعب للتأكد قبل الذهاب 📍</p>';
  if(!C.length)return h+'<div class="card tint-sand">نُجهّز قائمة الملاعب، وستكون هنا قريبًا بإذن الله 📍</div>';
  return h+C.map(function(c){var u=safeUrl(c.link);return '<div class="card"><div class="row" style="justify-content:space-between"><h3>'+esc(c.name)+'</h3>'+(c.kind?'<span class="chip tennis">'+esc(c.kind)+'</span>':'')+'</div>'+[['📍',c.area],['🕐',c.hours],['💰',c.price]].filter(function(x){return x[1]}).map(function(x){return '<p class="muted" style="margin:4px 0">'+x[0]+' '+esc(x[1])+'</p>'}).join('')+(u?'<a class="btn sm ghost" href="'+esc(u)+'" target="_blank" rel="noopener">الموقع على الخريطة</a>':'')+'</div>'}).join('')}
 function visitorHTML(r){
