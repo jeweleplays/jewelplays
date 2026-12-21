@@ -241,39 +241,73 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .backl{display:inline-block;margin:4px 0 8px;color:var(--head);font-weight:600;text-decoration:none;font-size:14px}
 .llist{display:flex;flex-direction:column;gap:10px}.lrow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid #F0E2E6;border-radius:18px;padding:14px;text-decoration:none;color:var(--fg);box-shadow:0 2px 10px rgba(94,52,65,.05);min-height:44px}.lrow em{font-style:normal;font-size:26px;width:46px;height:46px;border-radius:14px;background:var(--blush);display:flex;align-items:center;justify-content:center;flex:0 0 auto}.lrow div{flex:1;min-width:0;display:flex;flex-direction:column}.lrow b{font-size:16px}.lrow span{font-size:13px;color:var(--muted)}.lrow i{font-style:normal;font-size:22px;color:var(--muted)}
 
- /* Jewel Motion Lab — visitor route only */
- .ml-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px;margin:12px 0 20px;border:1px solid #EBC8D3;border-radius:20px;background:linear-gradient(135deg,#F8E1E7,#fff);color:#4A2632;text-decoration:none}
+ /* Jewel Motion Lab — scoped to the visitor and approved member routes */
+ .ml-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px;margin:12px 0 20px;border:1px solid #EBC8D3;border-radius:22px;background:linear-gradient(135deg,#F8E1E7,#fff);color:#4A2632;text-decoration:none}
  .ml-card strong{display:block;color:#A8405E;font-size:20px}.ml-card small{display:block;font-size:14px;color:#795662}.ml-card .ml-arrow{font-size:26px;color:#A8405E}
- .ml{--ml-deep:#A8405E;--ml-ink:#4A2632;--ml-muted:#785663;--ml-line:#E7D2DA;color:var(--ml-ink)}
- .ml h1{font-size:34px;line-height:1.25;color:var(--ml-deep);margin:8px 0}.ml .ml-intro{font-size:15px;color:var(--ml-muted);margin-bottom:18px}
- .ml-tabs,.ml-lessons,.ml-steps{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
- .ml-tabs button,.ml-lessons button,.ml-steps button,.ml-controls button{background:#fff;border:1px solid var(--ml-line);color:var(--ml-ink);min-height:44px;padding:8px 13px;line-height:1.45}
- .ml button[aria-pressed="true"],.ml button[aria-current="step"]{background:var(--ml-deep);border-color:var(--ml-deep);color:white}
- .ml-lessons button{text-align:start;flex:1 1 155px;border-radius:13px;font-size:14px}
- .ml-panel{background:white;border:1px solid var(--ml-line);border-radius:23px;padding:18px;box-shadow:0 12px 35px #4A26320b}
- .ml-panel h2{font-size:22px;color:var(--ml-deep);margin:3px 0 12px}.ml-panel h2:after{display:none}.ml-ref{font-size:13px;color:var(--ml-muted);margin:0 0 10px}
- .ml-focus{display:flex;gap:5px;background:#F7EDF0;padding:4px;border-radius:12px}.ml-focus button{flex:1;background:transparent;border:0;border-radius:9px;color:var(--ml-ink);font-size:13px;min-height:44px}
- .ml-focus button[aria-pressed="true"]{color:var(--ml-deep);background:white;box-shadow:0 2px 7px #4a263214}
- .ml-stage{background:#F8E1E7;border-radius:16px;padding:17px;margin:16px 0;min-height:138px}
- .ml-stage .ml-count{font-size:13px;color:var(--ml-deep);font-weight:600}.ml-stage h3{font-size:24px;line-height:1.35;margin:8px 0}.ml-stage p{font-size:16px;margin:0;line-height:1.7}
- .ml input[type=range]{accent-color:#A8405E;width:100%;padding:0;min-height:38px;background:transparent;border:none}
- .ml-steps button{border-radius:10px;font-size:13px;flex:1 1 100px;text-align:start}.ml-controls{display:flex;justify-content:space-between;gap:8px;margin:12px 0 0}.ml-controls button{flex:1}
- .ml-controls button:last-child{background:var(--ml-deep);color:white;border-color:var(--ml-deep)}
- .ml button:focus-visible,.ml input:focus-visible,.ml-card:focus-visible{outline:3px solid #4F86B4;outline-offset:3px}
-
- .ml-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
- .ml-detail{min-width:0;background:white;border:1px solid var(--ml-line);border-radius:16px;padding:14px;overflow-wrap:anywhere}
- .ml-detail h3,.ml-video h3{font-size:17px;color:var(--ml-deep);margin:0 0 8px}
- .ml-detail p,.ml-detail ol{margin:0;font-size:14px;line-height:1.75}.ml-detail ol{padding-inline-start:21px}.ml-detail li+li{margin-top:5px}
- .ml-detail a{display:inline-block;margin-top:8px;color:var(--ml-deep);text-decoration:underline;font-size:14px}
- .ml-practice{grid-column:1/-1;background:#eef4ee;border-color:#cbdcca}.ml-practice h3{color:#3F7B55}
- .ml-video{margin:14px 0;background:#fff;border:1px solid var(--ml-line);border-radius:16px;padding:14px}
- .ml-video a{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px;background:#f8e1e7;border-radius:12px;color:var(--ml-ink);text-decoration:none;overflow-wrap:anywhere}
- .ml-video a+a{margin-top:8px}.ml-play{background:#A8405E;color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:0 0 36px}
- .ml-video small,.ml-video b{display:block}.ml-video small{font-size:12px;color:var(--ml-muted);margin-top:4px}
- .ml-video a:focus-visible,.ml-detail a:focus-visible{outline:3px solid #4F86B4;outline-offset:3px}
- @media(max-width:480px){.ml-guide{grid-template-columns:1fr}.ml-panel{padding:14px}.ml h1{font-size:30px}}
- .ml-foot{font-size:13px;color:var(--ml-muted);line-height:1.6;margin:14px 0 0}
+ .ml{--ml-accent:#C4744A;--ml-dark:#834326;--ml-tint:#F8E9E0;--ml-ink:#4A2632;--ml-muted:#725763;--ml-line:#EADDE1;min-width:0;color:var(--ml-ink);font-family:"IBM Plex Sans Arabic",sans-serif}
+ .ml[data-group="back"]{--ml-accent:#4F86B4;--ml-dark:#275779;--ml-tint:#E7F0F7}
+ .ml[data-group="serve"]{--ml-accent:#6E9A4E;--ml-dark:#3C6325;--ml-tint:#EAF1E3}
+ .ml[data-group="volley"]{--ml-accent:#3F7B55;--ml-dark:#28573B;--ml-tint:#E4EFE7}
+ .ml[data-group="feet"]{--ml-accent:#C25E77;--ml-dark:#8F3954;--ml-tint:#F8E1E7}
+ html[lang="en"] .ml{font-family:"DM Sans",sans-serif}
+ html[lang="en"] .ml h1,html[lang="en"] .ml-panel h2,html[lang="en"] .ml-stage h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700}
+ .ml h1{font-size:38px;line-height:1.18;margin:10px 0 8px;color:#4A2632;letter-spacing:-.02em}
+ .ml .ml-intro{font-size:15px;color:var(--ml-muted);margin:0 0 20px;line-height:1.7}
+ .ml-tabs,.ml-lessons{display:flex;gap:9px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--ml-accent) transparent;padding:4px 3px 11px;margin:0 0 12px;max-width:100%;min-width:0}
+ .ml-tabs button,.ml-lessons button{flex:0 0 auto;scroll-snap-align:start;min-height:46px;background:#fff;border:1px solid #e6d9dd;color:#4A2632;padding:9px 14px;line-height:1.4;border-radius:999px;box-shadow:none}
+ .ml-tabs button{border-color:color-mix(in srgb,var(--tab-color) 65%,white);white-space:nowrap;display:flex;align-items:center;gap:8px}
+ .ml-tabs button:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--tab-color);flex:none}
+ .ml-tabs button[aria-pressed="true"]{background:color-mix(in srgb,var(--tab-color) 22%,white);border-color:var(--tab-color);font-weight:700}
+ .ml-lessons button{flex:0 0 min(250px,82%);white-space:normal;text-align:start;min-height:86px;border-radius:18px;border-inline-start:4px solid var(--ml-accent);padding:12px 15px}
+ .ml-lessons button[aria-pressed="true"]{background:var(--ml-tint);border-color:var(--ml-accent);box-shadow:0 3px 12px #4A263211}
+ .ml-lessons b,.ml-lessons small{display:block}.ml-lessons b{font-size:17px;line-height:1.35;color:#4A2632}.ml-lessons small{font-size:12px;color:var(--ml-muted);margin-top:5px;line-height:1.35}
+ .ml-panel{background:#fff;border:1px solid var(--ml-line);border-top:5px solid var(--ml-accent);border-radius:22px;padding:20px;box-shadow:0 12px 35px #4A26320d;min-width:0}
+ .ml-panel h2{font-size:24px;color:var(--ml-dark);margin:0 0 4px;line-height:1.3}.ml-panel h2:after{display:none}
+ .ml-ref{font-size:13px;color:var(--ml-muted);margin:0 0 12px;line-height:1.5}.ml-pattern{font-size:13px;color:var(--ml-dark);margin:5px 0 15px;line-height:1.5}
+ .ml-focus{display:flex;gap:5px;background:var(--ml-tint);padding:4px;border-radius:14px;margin:14px 0 20px}.ml-focus button{flex:1;background:transparent;border:0;border-radius:11px;color:var(--ml-ink);font:inherit;font-size:13px;min-height:44px;padding:8px 4px}
+ .ml-focus button[aria-pressed="true"]{color:var(--ml-dark);background:white;box-shadow:0 2px 7px #4a263214;font-weight:700}
+ .ml-visual{aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:18px;background:var(--ml-accent);display:grid;place-items:center;touch-action:pan-y;user-select:none;isolation:isolate}
+ .ml-visual[data-photo="true"]{background:#243a2b}
+ .ml-visual img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+ .ml-visual .ml-stage-number{font:700 clamp(68px,17vw,130px)/.9 "DM Sans",sans-serif;letter-spacing:-.08em;color:rgba(255,255,255,.92);margin:0}
+ .ml-visual .ml-placeholder{display:grid;place-items:center;gap:11px;min-width:0;padding:16px;text-align:center;position:relative}
+ .ml-visual .ml-placeholder span{font-size:clamp(14px,3.7vw,20px);font-weight:600;line-height:1.35;color:#fff;text-shadow:0 1px 4px #0007}
+ .ml-visual[data-photo="false"]:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,#0002,transparent 55%,#0002);pointer-events:none}
+ .ml-photo-badge{position:absolute;inset-block-end:9px;inset-inline-start:10px;background:#241c23c9;color:#fff;border-radius:10px;padding:4px 10px;font-size:12px}
+ .ml-credit{font-size:11px;line-height:1.5;margin:7px 0 0;color:var(--ml-muted);overflow-wrap:anywhere}
+ .ml-credit a{color:var(--ml-dark);text-decoration:underline}
+ .ml-stage{margin:20px 0 18px;min-height:124px}.ml-count{font-size:13px;color:var(--ml-dark);font-weight:700}
+ .ml-stage h3{font-size:26px;line-height:1.35;margin:7px 0 8px;color:#4A2632}
+ .ml-stage p{font-size:16px;margin:0;line-height:1.8}
+ .ml-progress{margin:0 0 16px}.ml-steps{display:flex;gap:5px;margin:0 0 5px;direction:inherit}
+ .ml-steps button{flex:1 1 0;min-width:0;padding:0;border:0;border-radius:0;height:30px;min-height:30px;background:transparent;box-shadow:none;display:grid;align-items:center}
+ .ml-steps button:before{content:"";display:block;width:100%;height:6px;background:var(--ml-tint);border:1px solid var(--ml-line);border-radius:999px}
+ .ml-steps button[data-done="true"]:before{background:var(--ml-accent);border-color:var(--ml-accent)}
+ .ml-steps button[aria-current="step"]:before{height:9px;background:var(--ml-accent);border-color:var(--ml-dark)}
+ .ml input[type=range]{--ml-fill:0%;--ml-dir:to right;appearance:none;-webkit-appearance:none;display:block;width:100%;height:32px;min-height:32px;padding:0;margin:0;background:transparent;border:0;box-shadow:none;accent-color:var(--ml-accent)}
+ .ml input[type=range][dir="rtl"]{--ml-dir:to left}
+ .ml input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:10px;background:linear-gradient(var(--ml-dir),var(--ml-accent) 0 var(--ml-fill),var(--ml-tint) var(--ml-fill) 100%)}
+ .ml input[type=range]::-moz-range-track{height:5px;border-radius:10px;background:linear-gradient(var(--ml-dir),var(--ml-accent) 0 var(--ml-fill),var(--ml-tint) var(--ml-fill) 100%)}
+ .ml input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:19px;height:19px;border-radius:50%;background:#fff;border:3px solid var(--ml-accent);margin-top:-7px;box-shadow:0 2px 6px #0002}
+ .ml input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ml-accent);box-shadow:0 2px 6px #0002}
+ .ml-swipe-hint{font-size:12px;color:var(--ml-muted);margin:5px 0 0;text-align:center}
+ .ml-controls{display:flex;gap:10px;margin-top:14px;padding-top:16px;border-top:1px solid var(--ml-line)}
+ .ml-controls button{flex:1;min-height:48px;border:1px solid var(--ml-accent);border-radius:14px;background:#fff;color:var(--ml-dark);font-weight:600;padding:10px}
+ .ml-controls button:last-child{background:var(--ml-dark);color:white;border-color:var(--ml-dark)}.ml-controls button:disabled{opacity:.4;cursor:default}
+ .ml-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px;align-items:start}
+ .ml-detail{min-width:0;background:white;border:1px solid var(--ml-line);border-radius:22px;padding:0;box-shadow:0 8px 22px #4A263209;overflow-wrap:anywhere}
+ .ml-detail summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;min-height:56px;padding:15px 18px;color:var(--ml-dark);font-size:17px;font-weight:700;border-inline-start:4px solid var(--ml-accent);border-radius:21px}
+ .ml-detail summary::-webkit-details-marker{display:none}.ml-detail summary:after{content:"+";font:500 22px/1 "DM Sans",sans-serif;color:var(--ml-dark)}.ml-detail[open] summary:after{content:"−"}
+ .ml-detail[open] summary{border-radius:21px 21px 0 0;border-bottom:1px solid var(--ml-line)}
+ .ml-detail-body{padding:16px 18px 20px}.ml-detail p,.ml-detail ol{margin:0;font-size:16px;line-height:1.8}.ml-detail ol{padding-inline-start:22px}.ml-detail li+li{margin-top:7px}
+ .ml-detail a{color:var(--ml-dark);text-decoration:underline;font-size:14px;display:inline-block;margin-top:8px}
+ .ml-video a{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px;background:var(--ml-tint);border-radius:14px;color:var(--ml-ink);text-decoration:none;overflow-wrap:anywhere;margin:0}.ml-video a+a{margin-top:10px}
+ .ml-play{background:var(--ml-dark);color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:0 0 36px}
+ .ml-video small,.ml-video b{display:block}.ml-video b{font-size:14px}.ml-video small{font-size:12px;color:var(--ml-muted);margin-top:4px}
+ .ml button:focus-visible,.ml input:focus-visible,.ml-card:focus-visible,.ml-detail a:focus-visible,.ml-detail summary:focus-visible{outline:3px solid #4F86B4;outline-offset:3px}
+ .ml-foot{font-size:12px;color:var(--ml-muted);line-height:1.7;margin:18px 0 0}
+ @media(max-width:600px){.ml-guide{grid-template-columns:1fr;gap:12px}.ml-panel{padding:16px}.ml h1{font-size:34px}.ml-stage{min-height:132px}.ml-lessons button{flex-basis:79%}}
+ @media(prefers-reduced-motion:no-preference){.ml-visual{transition:background-color .2s}.ml-tabs button,.ml-lessons button,.ml-controls button{transition:background .16s,border-color .16s}}
 </style>
 </head>
 <body>
@@ -469,6 +503,7 @@ function render(){
  if(!isC&&h.indexOf('class="ent"')<0)h+=langBtn();
  i18nBusy=true;app.innerHTML=h;i18nBusy=false;if(en)i18nApply(app);
  try{initScrolly()}catch(e){}
+ if(mlIsRoute())mlRevealSelected();
 }
 function headerHTML(t,sub){return '<header><div class="sig" dir="ltr">Jewel Plays</div><h1>'+esc(t)+'</h1>'+(sub?'<p class="lead">'+esc(sub)+'</p>':'')+'</header>'}
 
@@ -575,35 +610,83 @@ volleyContact:['التلامس','قابلي الكرة أمام الجسم قب�
 volleyRecover:['العودة','أعيدي المضرب أمامكِ واستعدّي للكرة التالية.','Recovery','Return the racket to the front and prepare for the next ball.']
 };
 Object.assign(ML_WORDS,{"openLoad":["التحميل على القدم الخارجية","حمّلي على الرجل جهة الضربة مع ثني الركبة ودوران الكتفين.","Outside-leg load","Bend the outside knee and coil the shoulders over the hitting-side leg."],"neutralStep":["الخطوة للأمام","اتخذي خطوة بالقدم المقابلة للمضرب باتجاه الكرة مع بقاء مسافة مريحة.","Neutral step","Step toward the ball with the opposite foot while keeping comfortable spacing."],"topBrush":["مسار صاعد","ابدئي أسفل ارتفاع الكرة وحرّكي المضرب للأمام والأعلى بوجه مستقر، لا بالرسغ وحده.","Low-to-high path","Swing forward and upward from below the ball with a stable face; avoid wrist-only action."],"backTwo":["دوران باليدين","لفّي الكتفين واليدين معًا، واتركي اليد غير المسيطرة تساعد في دفع المضرب.","Two-hand turn","Turn shoulders and both hands together; let the non-dominant hand help drive the racket."],"backOne":["تحضير بيد واحدة","اسندي رقبة المضرب باليد الأخرى أثناء الدوران ثم حرّريها عند بدء الضربة.","One-hand preparation","Support the throat with the other hand during the turn, then release for the swing."],"sliceHigh":["تحضير السلايس","ارفعي رأس المضرب قبل الكرة ولفّي الكتفين، مع وجه مضرب مفتوح قليلًا.","High slice preparation","Set the racket above the ball, turn shoulders and keep the face slightly open."],"sliceThrough":["قص للأمام","حرّكي المضرب من أعلى إلى أسفل وأمام، دون تقطيع عمودي حاد.","Forward slice","Swing from higher to lower and forward; avoid a steep chopping motion."],"defend":["كرة دفاعية عميقة","عند التأخر اختاري ارتفاعًا وهدفًا آمنًا في عمق الملعب بدل المغامرة بالقوة.","Defensive target","When late, aim high and deep to a safe target rather than forcing pace."],"serveDrop":["نزول المضرب","دعي رأس المضرب ينزل خلف الجسم طبيعيًا مع بدء الدفع للأعلى؛ لا تجبري الكتف.","Racket drop","Let the racket head drop naturally behind the body as the legs drive; do not force the shoulder."],"flatContact":["تلامس مسطّح نسبيًا","امتدي للأعلى والأمام، واضربي باتجاه الهدف بدوران طبيعي للساعد؛ بعض الدوران يبقى.","Relatively flat contact","Extend up and forward; drive toward the target with natural forearm rotation. Some spin remains."],"sliceServeContact":["دوران جانبي","استخدمي مسارًا مائلًا حول جانب الكرة مع الامتداد، لا تلفّي الرسغ بقوة.","Sidespin contact","Use an angled brushing path around the side of the ball while extending; avoid forced wrist twist."],"kickToss":["رمية الكِك","اجعلي الرمية أقل تقدّمًا من المسطّح ومريحة فوق الرأس؛ لا ترمي بعيدًا خلفكِ.","Kick toss","Toss less forward than for a flat serve, comfortably overhead; avoid throwing far behind."],"kickBrush":["دوران علوي","اصعدي بالمضرب خلال الكرة وإلى الجانب مع دوران طبيعي للجسم؛ لا تقوّسي الظهر عمدًا.","Topspin & side brush","Brush upward and across the ball with natural body rotation; do not deliberately arch your back."],"fVolley":["تهيئة الفولي الأمامي","لفّي الكتف قليلًا نحو جهة اليد المسيطرة وأبقي رأس المضرب أمامكِ.","Forehand volley setup","Turn slightly toward the dominant side while keeping the racket head in front."],"bVolley":["تهيئة الفولي الخلفي","لفّي الكتفين للجهة الخلفية واسندي المضرب باليد الأخرى حتى التحضير.","Backhand volley setup","Turn toward the backhand side and support the racket with the other hand during preparation."],"halfContact":["بعد الارتداد مباشرة","انخفضي من الركبتين والتقطي الكرة بعد ارتدادها مباشرة بوجه ثابت وحركة قصيرة.","Just after the bounce","Bend the knees and meet the ball immediately after its bounce with a steady face and short action."],"smashPrep":["تحضير فوق الرأس","لفّي الجسم جانبيًا وارفعي اليد الحرة لتقدير الكرة، ثم تحرّكي بخطوات آمنة.","Overhead preparation","Turn side-on, raise the free hand to judge the ball and move with safe steps."],"smashHit":["التلامس المرتفع","امتدي نحو الكرة أمام الرأس عند نقطة مريحة واضربي بتوازن، لا بالقوة وحدها.","High contact","Reach for the ball comfortably in front of the head and strike in balance, not with force alone."],"returnRead":["قراءة الإرسال","تابعي الرمية والمضرب واتركي مساحة للاستجابة حسب سرعة الإرسال.","Read the serve","Watch the toss and racket; allow room to react according to serve speed."],"returnBlock":["استقبال قصير","مع الإرسال السريع اختصري مرجحة المضرب واستفيدي من سرعة الكرة نحو هدف آمن.","Compact return","Against a fast serve, shorten the swing and redirect pace toward a safe target."],"splitLand":["الهبوط المرن","ابدئي القفزة قبل تلامس الخصم واهبطي حول لحظة التلامس لتدفعي نحو الكرة.","Reactive landing","Start the hop just before opponent contact and land around contact to push toward the ball."],"recoverAngle":["موقع التغطية","عودي إلى موقع يغطي الزوايا المحتملة للرد؛ ليس منتصف الخط دائمًا.","Recovery position","Recover toward a position covering likely reply angles, not always the middle mark."],"crossStep":["خطوة التقاطع","للمسافة الطويلة استخدمي خطوة تقاطع ثم خطوات جانبية قصيرة قرب موقع الاستعداد.","Crossover recovery","Use crossover steps for longer distances, then short shuffles near your ready position."]});
-var ML_CATS=[['fore','فور هاند','Forehand'],['back','باك هاند','Backhand'],['serve','إرسال','Serve'],['volley','فولي','Volley'],['feet','الاستقبال والتحركات','Return & footwork']];
-var mlCat='fore',mlLesson=0,mlFrame=0,mlMode='stroke';
+var ML_CATS=[['fore','فور هاند','Forehand','#C4744A'],['back','باك هاند','Backhand','#4F86B4'],['serve','إرسال','Serve','#6E9A4E'],['volley','فولي','Volley','#3F7B55'],['feet','الاستقبال والتحركات','Return & footwork','#C25E77']];
+var ML_REFS={
+ open:['Jasmine Paolini','جازمين باوليني','course'],
+ run:['Coco Gauff','كوكو غوف','course'],
+ openBack:['Aryna Sabalenka','أرينا سابالينكا','course'],
+ defensive:['Qinwen Zheng','تشينوين تشينغ','course'],
+ short:['Coco Gauff','كوكو غوف','course'],
+ slice:['Qinwen Zheng','تشينوين تشينغ','course'],
+ serveBasic:['Leylah Fernandez','ليلى فرنانديز','match'],
+ serveSplit:['Leylah Fernandez','ليلى فرنانديز','match'],
+ foreVolley:['Coco Gauff','كوكو غوف','match']
+};
+var ML_PATTERN={
+ 'Mogul':['خطوات للتوازن والعودة: راقبي التحميل على القدم الخارجية ثم الانتقال.','Mogul: observe the outside-leg load and balanced recovery.'],
+ 'Jab Step':['خطوة بداية قصيرة وسريعة لتوجيه الدفع نحو الكرة.','Jab step: a quick initial step to direct the push.'],
+ 'Drop Step':['افتحي القدم للخلف والجانب لتبدئي التحرك الدفاعي.','Drop step: open the foot back and to the side to initiate defensive movement.'],
+ 'Step Down / Short Ball':['خطوة للأمام نحو الكرة القصيرة مع ضبط المسافة.','Step down / short ball: step forward and manage spacing.'],
+ 'Serve & Split':['الهبوط بعد الإرسال ثم العودة لوقفة الاستعداد.','Serve & split: land after the serve, then reset.']
+};
+var ML_PHOTO_MAP={serveBasic:[1,2,3,4,5,6,7,8],serveSplit:[1,2,3,5,6,7,8]};
+var ML_SOURCE='https://commons.wikimedia.org/wiki/File:Jessica_Pegula_vs._Leylah_Fernandez_(2026_US_Open)_-_07.webm';
+var ML_LICENSE='https://creativecommons.org/licenses/by-sa/4.0/';
+var mlCat='fore',mlLesson=0,mlFrame=0,mlMode='stroke',mlSwipe=null,mlDetails={};
 function mlText(ar,en){return LANG==='en'?en:ar}
-function mlAvailable(){return ML_LESSONS.map(function(d,i){return {d:d,i:i}}).filter(function(x){return x.d.group===mlCat}).sort(function(a,b){return mlCat==='serve'?(a.d.id==='serveBasic'?-1:b.d.id==='serveBasic'?1:0):0})}
-function mlBtn(value,label,cur,cls){return '<button type="button" data-ml="'+esc(value)+'" class="'+(cls||'')+'" aria-pressed="'+(cur?'true':'false')+'">'+esc(label)+'</button>'}
+function mlIsRoute(){return route()==='v-motion'||route()==='motion'}
+function mlMember(){return !!(ME&&GEN)}
+function mlAvailable(){return ML_LESSONS.map(function(d,i){return {d:d,i:i}}).filter(function(x){return x.d.group===mlCat})}
+function mlRef(d){var r=ML_REFS[d.id];return r?(r[2]==='course'?mlText('مرجع الدورة: ','Course reference: '):mlText('مثال مباراة: ','Match example: '))+r[LANG==='en'?0:1]:mlText('شرح: ','Lesson: ')+ML_VIDEOS[d.video][0]}
+function mlBtn(value,label,cur){return '<button type="button" data-ml="'+esc(value)+'" aria-pressed="'+(cur?'true':'false')+'">'+esc(label)+'</button>'}
+function mlRevealSelected(){
+ ['.ml-tabs','.ml-lessons'].forEach(function(q){var rail=app.querySelector(q),b=rail&&rail.querySelector('[aria-pressed="true"]');if(!b)return;var a=rail.getBoundingClientRect(),z=b.getBoundingClientRect();if(z.left<a.left)rail.scrollLeft+=z.left-a.left;else if(z.right>a.right)rail.scrollLeft+=z.right-a.right});
+}
+function mlKeys(){var d=ML_LESSONS[mlLesson];return mlMode==='feet'?d.feet:d.stages}
+function mlFill(len){return len>1?mlFrame/(len-1)*100:0}
+function mlVisualHTML(d,w){var n=ML_PHOTO_MAP[d.id]&&ML_PHOTO_MAP[d.id][mlFrame],title=w[LANG==='en'?2:0],num=String(mlFrame+1).padStart(2,'0');
+ return '<div class="ml-visual" data-photo="'+!!n+'" aria-label="'+esc(title)+'">'+(n?'<img draggable="false" src="assets/motion/serve-'+n+'.webp" alt="'+esc(mlText('ليلى فرنانديز — ','Leylah Fernandez — ')+title)+'"><span class="ml-photo-badge">'+mlText('لقطة حقيقية','Match still')+' · '+num+'</span>':'<div class="ml-placeholder"><b class="ml-stage-number" aria-hidden="true">'+num+'</b><span>'+esc(title)+'</span></div>')+'</div>'+(n?'<p class="ml-credit">'+mlText('ليلى فرنانديز × جيسيكا بيغولا، أمريكا المفتوحة 2026. تصوير: ','Leylah Fernandez vs Jessica Pegula, US Open 2026. Video: ')+'Oleg Yunakov · <a href="'+ML_SOURCE+'" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="'+ML_LICENSE+'" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · '+mlText('إطار مستخرج ومقصوص','Extracted and cropped frame')+'</p>':'')}
+function mlDetail(id,title,body,initial){var open=Object.prototype.hasOwnProperty.call(mlDetails,id)?mlDetails[id]:initial;
+ return '<details class="ml-detail'+(id==='video'?' ml-video':'')+'" data-ml-detail="'+id+'"'+(open?' open':'')+'><summary>'+esc(title)+'</summary><div class="ml-detail-body">'+body+'</div></details>'}
 function mlHTML(){
- var d=ML_LESSONS[mlLesson],en=LANG==='en',keys=mlMode==='feet'?d.feet:d.stages,word=ML_WORDS[keys[mlFrame]],label=function(k){return ML_WORDS[k][en?2:0]},out='';
- out+='<section class="ml" data-noi18n><h1>'+mlText('مختبر الحركة','Motion Lab')+'</h1><p class="ml-intro">'+mlText('تعلّمي ٢٢ مهارة في التنس خطوة بخطوة: المسكة، مراحل الضربة، الأخطاء، التمرين والفيديو.','Explore 22 tennis skills step by step: grip, stroke stages, mistakes, drill and video.')+'</p>';
- out+='<div class="ml-tabs" role="group" aria-label="'+mlText('المهارات','Skills')+'">'+ML_CATS.map(function(c){return mlBtn('cat:'+c[0],c[en?2:1],mlCat===c[0])}).join('')+'</div>';
- out+='<div class="ml-lessons" role="group" aria-label="'+mlText('الدروس','Lessons')+'">'+mlAvailable().map(function(x){return mlBtn('lesson:'+x.i,x.d[en?'en':'ar']+(x.d.pattern?' · '+x.d.pattern:''),mlLesson===x.i)}).join('')+'</div>';
- out+='<div class="ml-panel"><h2>'+esc(d[en?'en':'ar'])+'</h2>';
+ var d=ML_LESSONS[mlLesson],en=LANG==='en',keys=mlKeys(),word=ML_WORDS[keys[mlFrame]],label=function(k){return ML_WORDS[k][en?2:0]},out='',desktop=typeof matchMedia==='function'&&matchMedia('(min-width: 601px)').matches;
+ out+='<section class="ml" data-group="'+mlCat+'" data-noi18n><h1>'+mlText('مختبر الحركة','Motion Lab')+'</h1><p class="ml-intro">'+mlText('٢٢ مهارة في التنس، من المسكة الأولى إلى الحركة داخل الملعب.','22 tennis skills, from the first grip to movement on court.')+'</p>';
+ out+='<div class="ml-tabs" role="group" aria-label="'+mlText('المهارات','Skills')+'">'+ML_CATS.map(function(c){return '<button type="button" data-ml="cat:'+c[0]+'" style="--tab-color:'+c[3]+'" aria-pressed="'+(mlCat===c[0])+'">'+esc(c[en?2:1])+'</button>'}).join('')+'</div>';
+ out+='<div class="ml-lessons" role="group" aria-label="'+mlText('الدروس','Lessons')+'">'+mlAvailable().map(function(x){return '<button type="button" data-ml="lesson:'+x.i+'" aria-pressed="'+(mlLesson===x.i)+'"><b>'+esc(x.d[en?'en':'ar'])+'</b><small>'+esc(mlRef(x.d))+'</small></button>'}).join('')+'</div>';
+ out+='<div class="ml-panel"><h2>'+esc(d[en?'en':'ar'])+'</h2><p class="ml-ref">'+esc(mlRef(d))+'</p>'+(d.pattern&&ML_PATTERN[d.pattern]?'<p class="ml-pattern"><b>'+esc(d.pattern)+'</b> · '+esc(ML_PATTERN[d.pattern][en?1:0])+'</p>':'');
  out+='<div class="ml-focus" role="group" aria-label="'+mlText('محور التركيز','Focus')+'">'+mlBtn('mode:stroke',mlText('المضرب والجسم','Racket & body'),mlMode==='stroke')+mlBtn('mode:feet',mlText('حركة القدمين','Footwork'),mlMode==='feet')+'</div>';
- out+='<div class="ml-stage" aria-live="polite"><span class="ml-count">'+mlText('المرحلة ','Stage ')+(mlFrame+1)+' / '+keys.length+'</span><h3>'+esc(word[en?2:0])+'</h3><p>'+esc(word[en?3:1])+'</p></div>';
- out+='<input type="range" data-ml-range="1" min="0" max="'+(keys.length-1)+'" value="'+mlFrame+'" aria-label="'+mlText('مرحلة الحركة','Motion stage')+'" aria-valuetext="'+esc(label(keys[mlFrame]))+'"><div class="ml-steps" role="group" aria-label="'+mlText('تسلسل الحركة','Motion sequence')+'">'+keys.map(function(k,i){return '<button type="button" data-ml="stage:'+i+'"'+(i===mlFrame?' aria-current="step"':'')+'>'+ (i+1)+' · '+esc(label(k))+'</button>'}).join('')+'</div>';
- out+='<div class="ml-controls"><button type="button" data-ml="stage:'+(mlFrame-1)+'"'+(mlFrame===0?' disabled':'')+'>'+mlText('السابق','Previous')+'</button><button type="button" data-ml="stage:'+(mlFrame+1)+'"'+(mlFrame===keys.length-1?' disabled':'')+'>'+mlText('التالي','Next')+'</button></div></div>';
+ out+='<div class="ml-theater">'+mlVisualHTML(d,word)+'</div><div class="ml-stage" aria-live="polite"><span class="ml-count">'+mlText('المرحلة ','Stage ')+(mlFrame+1)+' / '+keys.length+'</span><h3>'+esc(word[en?2:0])+'</h3><p>'+esc(word[en?3:1])+'</p></div>';
+ out+='<div class="ml-progress"><div class="ml-steps" role="group" aria-label="'+mlText('تسلسل الحركة','Motion sequence')+'">'+keys.map(function(k,i){return '<button type="button" data-ml="stage:'+i+'" aria-label="'+esc((i+1)+' · '+label(k))+'" data-done="'+(i<mlFrame)+'"'+(i===mlFrame?' aria-current="step"':'')+'></button>'}).join('')+'</div><input type="range" dir="'+(en?'ltr':'rtl')+'" data-ml-range="1" min="0" max="'+(keys.length-1)+'" value="'+mlFrame+'" style="--ml-fill:'+mlFill(keys.length)+'%" aria-label="'+mlText('مرحلة الحركة','Motion stage')+'" aria-valuetext="'+esc(label(keys[mlFrame]))+'"><p class="ml-swipe-hint">'+mlText('اسحبي على المسرح أو حرّكي المؤشر بين المراحل.','Swipe the stage or drag the slider to explore.')+'</p></div>';
+ out+='<div class="ml-controls"><button type="button" data-ml="stage:'+(mlFrame-1)+'"'+(mlFrame===0?' disabled':'')+'>'+mlText('→ السابق','← Previous')+'</button><button type="button" data-ml="stage:'+(mlFrame+1)+'"'+(mlFrame===keys.length-1?' disabled':'')+'>'+mlText('التالي ←','Next →')+'</button></div></div>';
  var v=ML_VIDEOS[d.video],ex=d.example&&ML_VIDEOS[d.example],li=en?1:0;
- out+='<div class="ml-guide"><section class="ml-detail"><h3>'+mlText('المسكة','Grip')+'</h3><p>'+esc(d.grip[li])+'</p><a href="#v-grips">'+mlText('دليل المسكات','Grip guide')+'</a></section><section class="ml-detail"><h3>'+mlText('٣ أخطاء شائعة','3 common mistakes')+'</h3><ol>'+d.errors[li].map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ol></section><section class="ml-detail ml-practice"><h3>'+mlText('جرّبي هذا التمرين','Try this drill')+'</h3><p>'+esc(d.drill[li])+'</p></section></div>';
- out+='<section class="ml-video"><h3>'+mlText('شاهدي الشرح','Watch the lesson')+'</h3><a href="'+esc(v[1])+'" target="_blank" rel="noopener noreferrer"><span class="ml-play" aria-hidden="true">▶</span><span><b>'+esc(v[en?3:2])+'</b><small>'+esc(v[0])+' · '+mlText('بالإنجليزية · المصدر الأصلي','English · original publisher')+'</small></span></a>'+(ex?'<a href="'+esc(ex[1])+'" target="_blank" rel="noopener noreferrer"><span class="ml-play" aria-hidden="true">▶</span><span><b>'+esc(ex[en?3:2])+'</b><small>'+esc(ex[0])+' · '+mlText('مثال حقيقي من مباراة','Real match example')+'</small></span></a>':'')+'</section>';
- out+='<p class="ml-foot">'+mlText('المراحل إرشادات تدريبية عامة وليست قياسًا لعدد خطوات القدمين في المباراة. ابدئي ببطء وبمساحة آمنة؛ الفيديوهات تفتح عند أصحابها الأصليين.','Stages are general coaching cues, not a fixed footstep count in a match. Start slowly with safe space; videos open with their original publishers.')+'</p></section>';return out
+ function videoLink(x,example){return '<a href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer"><span class="ml-play" aria-hidden="true">▶</span><span><b>'+esc(x[en?3:2])+'</b><small>'+esc(x[0])+' · '+(example?mlText('مثال مباراة','Match example'):mlText('شرح بالإنجليزية · المصدر الأصلي','English · original publisher'))+'</small></span></a>'}
+ out+='<div class="ml-guide">'+mlDetail('grip',mlText('المسكة','Grip'),'<p>'+esc(d.grip[li])+'</p><a href="'+(mlMember()?'#grips':'#v-grips')+'">'+mlText('دليل المسكات','Grip guide')+'</a>',true)+mlDetail('errors',mlText('٣ أخطاء شائعة','3 common mistakes'),'<ol>'+d.errors[li].map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ol>',desktop)+mlDetail('practice',mlText('جرّبي هذا التمرين','Try this drill'),'<p>'+esc(d.drill[li])+'</p>',desktop)+mlDetail('video',mlText('شاهدي الشرح','Watch the lesson'),videoLink(v,false)+(ex?videoLink(ex,true):''),desktop)+'</div>';
+ out+='<p class="ml-foot">'+mlText('المراحل إرشادات تدريبية عامة وليست عدد خطوات ثابتًا في المباراة. اللوحات الرقمية ليست صورًا للاعبات، والفيديوهات تفتح عند أصحابها الأصليين.','Stages are general coaching cues, not a fixed step count in a match. Numbered panels are not player photographs; videos open with their original publishers.')+'</p></section>';return out
+}
+function mlSyncStage(){
+ var panel=app.querySelector('.ml-panel');if(!panel)return;
+ var d=ML_LESSONS[mlLesson],keys=mlKeys(),w=ML_WORDS[keys[mlFrame]],en=LANG==='en',r=panel.querySelector('[data-ml-range]');
+ panel.querySelector('.ml-theater').innerHTML=mlVisualHTML(d,w);
+ panel.querySelector('.ml-count').textContent=mlText('المرحلة ','Stage ')+(mlFrame+1)+' / '+keys.length;
+ panel.querySelector('.ml-stage h3').textContent=w[en?2:0];panel.querySelector('.ml-stage p').textContent=w[en?3:1];
+ r.value=mlFrame;r.setAttribute('aria-valuetext',w[en?2:0]);r.style.setProperty('--ml-fill',mlFill(keys.length)+'%');
+ panel.querySelectorAll('.ml-steps button').forEach(function(b,j){b.dataset.done=String(j<mlFrame);if(j===mlFrame)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ var c=panel.querySelectorAll('.ml-controls button');c[0].dataset.ml='stage:'+(mlFrame-1);c[0].disabled=mlFrame===0;c[1].dataset.ml='stage:'+(mlFrame+1);c[1].disabled=mlFrame===keys.length-1;
 }
 function mlUpdate(value){
- var p=value.split(':'),i=Number(p[1]);
+ var p=value.split(':'),i=Number(p[1]),old=app.querySelector('.ml');if(!old)return;
+ if(p[0]==='stage'&&Number.isInteger(i)){mlFrame=Math.max(0,Math.min(mlKeys().length-1,i));mlSyncStage();return}
+ var prevCat=mlCat;
  if(p[0]==='cat'&&ML_CATS.some(function(c){return c[0]===p[1]})){mlCat=p[1];mlMode='stroke';mlLesson=mlAvailable()[0].i;mlFrame=0}
  else if(p[0]==='lesson'&&mlAvailable().some(function(x){return x.i===i})){mlLesson=i;mlFrame=0}
- else if(p[0]==='mode'){mlMode=p[1]==='feet'?'feet':'stroke'}
- else if(p[0]==='stage'&&Number.isInteger(i)){var d=ML_LESSONS[mlLesson],len=(mlMode==='feet'?d.feet:d.stages).length;mlFrame=Math.max(0,Math.min(len-1,i))}
+ else if(p[0]==='mode'&&(p[1]==='feet'||p[1]==='stroke')){mlMode=p[1];mlFrame=Math.min(mlFrame,mlKeys().length-1)}
  else return;
- var old=app.querySelector('.ml');if(!old)return;var focus=document.activeElement,sel=focus&&focus.getAttribute('data-ml');var range=focus&&focus.hasAttribute('data-ml-range');old.outerHTML=mlHTML();
- if(range){var r=app.querySelector('[data-ml-range]');if(r)r.focus({preventScroll:true})}else if(sel){var b=Array.from(app.querySelectorAll('[data-ml]')).find(function(x){return x.dataset.ml===sel&&!x.disabled});if(b)b.focus({preventScroll:true})}
+ old.querySelectorAll('[data-ml-detail]').forEach(function(x){mlDetails[x.dataset.mlDetail]=x.open});
+ var tabs=old.querySelector('.ml-tabs'),lessons=old.querySelector('.ml-lessons'),tabPos=tabs.scrollLeft,lessonPos=lessons.scrollLeft,focus=document.activeElement,sel=focus&&focus.getAttribute('data-ml');
+ old.outerHTML=mlHTML();
+ var newTabs=app.querySelector('.ml-tabs'),newLessons=app.querySelector('.ml-lessons');newTabs.scrollLeft=tabPos;newLessons.scrollLeft=prevCat===mlCat?lessonPos:0;
+ if(sel){var b=Array.from(app.querySelectorAll('[data-ml]')).find(function(x){return x.dataset.ml===sel&&!x.disabled});if(b)b.focus({preventScroll:true})}
+ mlRevealSelected();
 }
 
 function vFit(){var d=GYM[2];
@@ -736,9 +819,10 @@ function savePin(p1,p2){
 }
 var homeMsg='';
 function girlHTML(r){
+ if(r==='v-motion')r='motion';
  if(ME&&ME.tmp&&PUB.pin)return pinSetHTML();
  if(ME)sportPick=ME.sport||'tennis';
- var valid=r==='learn'||r==='dict'||r==='surf'||GIRL_VIEWS.some(function(v){return v[0]===r});if(!valid)r='home';
+ var valid=r==='motion'||r==='learn'||r==='dict'||r==='surf'||GIRL_VIEWS.some(function(v){return v[0]===r});if(!valid)r='home';
  if(ME.until&&ME.until<today())return headerHTML('أهلًا بكِ يا '+first(ME.name),'')+'<div class="card tint-blush" style="text-align:center"><h2>اكتملت باقتكِ 🤍</h2><p>أُغلقت المنصة بتاريخ '+esc(dShort(ME.until))+'. كم سعدتُ برفقتكِ في الملعب.. ويسعدني تجديد اشتراككِ متى رغبتِ، وسيعود ملفكِ ومستواكِ كما هما ✨</p><button class="ghost" data-act="logout">تسجيل الخروج</button></div>';
  if(!ME.paid){var ps='<header><div class="sig" dir="ltr">Jewel Plays</div></header><h2>أهلًا بكِ يا '+esc(first(ME.name))+' 🤍</h2><p class="lead">طاب يومكِ بكل خير.. سعدتُ بانضمامكِ</p>';
   ps+='<div class="card tint-blush"><h3>خطوة أخيرة لتفعيل منصتكِ ✨</h3><p>لتفعيل جميع الخدمات: حجوزاتكِ، ومستواكِ، وملف التدريب والجيم والتغذية، نرجو إتمام الدفع.</p>'+(ME.fee?'<p style="margin:0">مبلغ الباقة: <b>'+esc(ME.fee)+'</b></p>':'')+(ME.pkg?'<p class="muted">باقتكِ '+n(ME.pkg)+' حصص'+(ME.group&&ME.group.name?' · مجموعة '+esc(ME.group.name):'')+'</p>':'')+'</div>';
@@ -748,10 +832,10 @@ function girlHTML(r){
   if(!GEN.payStc&&!GEN.payBank)ps+='<p class="muted">نرجو التواصل معي في الخاص لإرسال بيانات الدفع 🤍</p>';
   ps+='<p class="ok" id="copyst" style="margin:6px 0 0"></p></div><div class="card tint-sage"><h3>بعد التحويل 🤍</h3><p>نأمل إرسال رسالة تأكيد الدفع عبر واتساب، مع صورة الإيصال، وستُفعَّل منصتكِ بإذن الله فور التأكيد.</p><button data-act="paymsg">أرسلي تأكيد الدفع</button><div id="paymsgbox" style="margin-top:10px"></div></div>';
   return ps+'<footer><button class="ghost sm" data-act="logout">تسجيل الخروج</button></footer>'}
- var TAB={home:'home',bookings:'bookings',gym:'gym',learn:'learn',rules:'learn',grips:'learn',gear:'learn',courts:'learn',dict:'learn',surf:'learn'},cur=TAB[r]||'home',SUBL={rules:1,grips:1,gear:1,courts:1,dict:1,surf:1};
- var h='<header><div class="sig" dir="ltr">Jewel Plays</div></header>'+(SUBL[r]?'<a class="backl" href="#learn">→ تعلّمي</a>':'');
+ var TAB={home:'home',bookings:'bookings',gym:'gym',learn:'learn',rules:'learn',grips:'learn',gear:'learn',courts:'learn',dict:'learn',surf:'learn',motion:'learn'},cur=TAB[r]||'home',SUBL={rules:1,grips:1,gear:1,courts:1,dict:1,surf:1,motion:1};
+ var h='<header><div class="sig" dir="ltr">Jewel Plays</div></header>'+(r==='motion'?'<a class="backl" href="#learn" data-noi18n>'+mlText('→ تعلّمي','← Learn')+'</a>':SUBL[r]?'<a class="backl" href="#learn">→ تعلّمي</a>':'');
  h+=bnavHTML(cur);
- h+=({learn:gLearn,home:gHome,bookings:gBookings,level:gLevel,plan:gPlan,train:gTrain,gym:gGym,food:gFood,rules:gRules,grips:gGrips,gear:gGear,videos:gVideos,tips:gTips,courts:gCourts,dict:gDict,surf:gSurf,reviews:gReviews,slots:gSlots})[r]();
+ h+=({learn:gLearn,motion:mlHTML,home:gHome,bookings:gBookings,level:gLevel,plan:gPlan,train:gTrain,gym:gGym,food:gFood,rules:gRules,grips:gGrips,gear:gGear,videos:gVideos,tips:gTips,courts:gCourts,dict:gDict,surf:gSurf,reviews:gReviews,slots:gSlots})[r]();
  return h+'<footer>المعلومات هنا عامة ومبسّطة.. ويسعدني سؤالكِ في الخاص متى شئتِ 🤍<br><button class="ghost sm" data-act="logout" style="margin-top:8px">تسجيل الخروج</button></footer>';
 }
 var BN_IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',bookings:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',gym:'<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>',learn:'<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>'};
@@ -762,7 +846,7 @@ var DSP=null;function gDict(){var sp=DSP||(sportPick==='badminton'?'badminton':'
  return h+'<div class="dict">'+L.map(function(x){return '<div class="dterm"><div class="dtop"><b class="dar" dir="rtl">'+(en?esc(x[1]):esc(x[0]))+'</b><i class="den" dir="'+(en?'rtl':'ltr')+'">'+(en?esc(x[0]):esc(x[1]))+'</i></div><p data-noi18n="1">'+esc(en?x[3]:x[2])+'</p>'+(x[4]?'<small class="dtip" data-noi18n="1">'+esc(en?x[5]:x[4])+'</small>':'')+'</div>'}).join('')+'</div>';
 }
 function gLearn(){var L=[['rules','القوانين','كيف تُحسب النقاط، وFault ولا Let؟ بالسحب مثل الستوري','📖'],['grips','المسكات','كيف تمسكين المضرب في كل ضربة','✋'],['dict','المعجم','مصطلحات التنس والريشة بالعربي والإنجليزي','🔤'],['gear','المعدات','الكرة والمضرب المناسبان لكِ','🎾'],['surf','أنواع الملاعب','الترابي والعشبي والصلب: ما الفرق؟','🟫'],['courts','الملاعب','ملاعب الرياض ومواقعها','📍']];
- return '<h2>تعلّمي</h2><p class="lead">كل ما تحتاجينه عن اللعبة، في مكانٍ واحد</p><div class="llist">'+L.map(function(x){return '<a class="lrow" href="#'+x[0]+'"><em>'+x[3]+'</em><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div><i>‹</i></a>'}).join('')+'</div>'}
+ return '<h2>تعلّمي</h2><p class="lead">كل ما تحتاجينه عن اللعبة، في مكانٍ واحد</p><a class="ml-card" href="#motion" data-noi18n><div><strong>'+mlText('مختبر الحركة','Motion Lab')+'</strong><small>'+mlText('٢٢ مهارة · المسكات والضربات وحركة القدمين','22 skills · grips, strokes and footwork')+'</small></div><span class="ml-arrow" aria-hidden="true">'+mlText('‹','›')+'</span></a><div class="llist">'+L.map(function(x){return '<a class="lrow" href="#'+x[0]+'"><em>'+x[3]+'</em><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div><i>‹</i></a>'}).join('')+'</div>'}
 function nextSession(){var t=today(),s=sortS((ME.group&&ME.group.sessions)||[]).filter(function(x){return !x.done&&!x.x&&x.date&&x.date>=t});return s[0]}
 function daysTo(ds){var t=today().split('-'),d=ds.split('-');var x=(new Date(+d[0],+d[1]-1,+d[2])-new Date(+t[0],+t[1]-1,+t[2]))/864e5;return Math.round(x)}
 function gHome(){
@@ -1151,19 +1235,24 @@ app.addEventListener('change',function(e){var el=e.target;
  if(el.dataset.path&&COACH){setP(el.dataset.path,el.type==='checkbox'?el.checked:el.value);persist();if(/group$/.test(el.dataset.path))render()}
  if(el.dataset.gymimg&&el.files&&el.files[0]&&isCoach&&COACH){var id=el.dataset.gymimg,f=el.files[0],path=id+'-'+Date.now()+'.'+((f.name.split('.').pop()||'png').toLowerCase());coachMsg='جارٍ رفع الصورة…';render();sb.storage.from('gym').upload(path,f,{upsert:true,contentType:f.type}).then(function(r){if(r.error)throw r.error;var u=sb.storage.from('gym').getPublicUrl(path).data.publicUrl;COACH.content.gymImg=COACH.content.gymImg||{};COACH.content.gymImg[id]=u;persist();coachMsg='';render()}).catch(function(){coachMsg='تعذّر رفع الصورة، جرّبي صورة أصغر';render()})}
  if(el.dataset.act==='tick'){var d={};try{d=JSON.parse(ls(el.dataset.key)||'{}')||{}}catch(x){}d[el.dataset.i]=el.checked;ls(el.dataset.key,JSON.stringify(d))}});
-// Keep the range element mounted during scrubbing so touch and keyboard input remain continuous.
+// Continuous range input and stage swipes, in both approved routes.
 app.addEventListener('input',function(e){
- if(route()!=='v-motion'||!e.target.hasAttribute('data-ml-range'))return;
- var d=ML_LESSONS[mlLesson],keys=mlMode==='feet'?d.feet:d.stages,i=Number(e.target.value),panel=app.querySelector('.ml-panel');
- if(!panel||!Number.isInteger(i)||i<0||i>=keys.length)return;
- mlFrame=i;var w=ML_WORDS[keys[i]],en=LANG==='en';
- panel.querySelector('.ml-count').textContent=mlText('المرحلة ','Stage ')+(i+1)+' / '+keys.length;
- panel.querySelector('.ml-stage h3').textContent=w[en?2:0];panel.querySelector('.ml-stage p').textContent=w[en?3:1];e.target.setAttribute('aria-valuetext',w[en?2:0]);
- panel.querySelectorAll('.ml-steps button').forEach(function(b,j){if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
- var c=panel.querySelectorAll('.ml-controls button');c[0].dataset.ml='stage:'+(i-1);c[0].disabled=i===0;c[1].dataset.ml='stage:'+(i+1);c[1].disabled=i===keys.length-1;
+ if(!mlIsRoute()||!e.target.hasAttribute('data-ml-range'))return;
+ var i=Number(e.target.value);if(Number.isInteger(i))mlUpdate('stage:'+i);
 });
+app.addEventListener('pointerdown',function(e){
+ if(!mlIsRoute()||!e.target.closest('.ml-visual')||(e.pointerType==='mouse'&&e.button!==0))return;
+ mlSwipe={x:e.clientX,y:e.clientY,id:e.pointerId};
+ try{e.target.closest('.ml-visual').setPointerCapture(e.pointerId)}catch(_){}
+});
+app.addEventListener('pointerup',function(e){
+ if(!mlSwipe||e.pointerId!==mlSwipe.id)return;var dx=e.clientX-mlSwipe.x,dy=e.clientY-mlSwipe.y;mlSwipe=null;
+ if(!mlIsRoute()||Math.abs(dx)<38||Math.abs(dx)<Math.abs(dy)*1.3)return;
+ var next=LANG==='en'?dx<0:dx>0;mlUpdate('stage:'+(mlFrame+(next?1:-1)));
+});
+app.addEventListener('pointercancel',function(){mlSwipe=null});
 app.addEventListener('click',function(e){
- var ml=e.target.closest('[data-ml]');if(ml&&route()==='v-motion'){mlUpdate(ml.dataset.ml);return}
+ var ml=e.target.closest('[data-ml]');if(ml&&mlIsRoute()){mlUpdate(ml.dataset.ml);return}
  var el=e.target.closest('[data-act]');if(!el)return;var a=el.dataset.act;
  if(a==='copy'){var pre=document.getElementById(el.dataset.src),st=document.getElementById(el.dataset.src+'-st');var txt=pre.textContent;
   var selAll=function(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);st.textContent='حدّدتُها لكِ، يمكنكِ نسخها الآن'};
