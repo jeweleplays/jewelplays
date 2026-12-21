@@ -241,10 +241,13 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .backl{display:inline-block;margin:4px 0 8px;color:var(--head);font-weight:600;text-decoration:none;font-size:14px}
 .llist{display:flex;flex-direction:column;gap:10px}.lrow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid #F0E2E6;border-radius:18px;padding:14px;text-decoration:none;color:var(--fg);box-shadow:0 2px 10px rgba(94,52,65,.05);min-height:44px}.lrow em{font-style:normal;font-size:26px;width:46px;height:46px;border-radius:14px;background:var(--blush);display:flex;align-items:center;justify-content:center;flex:0 0 auto}.lrow div{flex:1;min-width:0;display:flex;flex-direction:column}.lrow b{font-size:16px}.lrow span{font-size:13px;color:var(--muted)}.lrow i{font-style:normal;font-size:22px;color:var(--muted)}
 </style>
+<link rel="stylesheet" href="courts-directory.css">
 </head>
 <body>
 <main class="wrap" id="app"></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="courts-data.js"></script>
+<script src="courts-directory.js"></script>
 <script id="jp-js">
 (function(){
 document.documentElement.dir='rtl';document.documentElement.lang='ar';
@@ -554,7 +557,7 @@ function initScrolly(){
     sc.querySelector('.score').textContent=r.sc}}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)act(e.target)})},{rootMargin:'-45% 0px -45% 0px'});
   steps.forEach(function(st){io.observe(st)});act(steps[0])})}
-function vCourts(){var C=PUB.pubCourts||[];var h='<h2>ملاعب الرياض</h2><p class="lead">قد تتغير الأوقات والأسعار، فنأمل التواصل مع الملعب للتأكد قبل الذهاب 📍</p>';
+function vCourts(){if(window.JewelCourts&&window.JEWEL_COURTS)return window.JewelCourts.render(PUB.pubCourts||[]);var C=PUB.pubCourts||[];var h='<h2>ملاعب الرياض</h2><p class="lead">قد تتغير الأوقات والأسعار، فنأمل التواصل مع الملعب للتأكد قبل الذهاب 📍</p>';
  if(!C.length)return h+'<div class="card tint-sand">نُجهّز قائمة الملاعب، وستكون هنا قريبًا بإذن الله 📍</div>';
  return h+C.map(function(c){var u=safeUrl(c.link);return '<div class="card"><div class="row" style="justify-content:space-between"><h3>'+esc(c.name)+'</h3>'+(c.kind?'<span class="chip tennis">'+esc(c.kind)+'</span>':'')+'</div>'+[['📍',c.area],['🕐',c.hours],['💰',c.price]].filter(function(x){return x[1]}).map(function(x){return '<p class="muted" style="margin:4px 0">'+x[0]+' '+esc(x[1])+'</p>'}).join('')+(u?'<a class="btn sm ghost" href="'+esc(u)+'" target="_blank" rel="noopener">الموقع على الخريطة</a>':'')+'</div>'}).join('')}
 function visitorHTML(r){
@@ -866,7 +869,7 @@ function gVideos(){
 }
 function gTips(){var T=GEN.tips||[];var h='<h2>نصائح</h2>';if(!T.length)return h+'<div class="card tint-sand">نُجهّز النصائح، وستكون هنا قريبًا بإذن الله ✨</div>';return h+T.map(function(t,i){return '<div class="card'+(i%2?'':' tint-blush')+'"><p style="margin:0">'+esc(t.text)+'</p></div>'}).join('')}
 function mapLinks(str){return String(str||'').split('|').map(function(seg){var m=seg.match(/https:\/\/\S+/);if(!m)return null;return [seg.replace(m[0],'').replace(/[:：]/g,'').trim(),m[0]]}).filter(Boolean)}
-function gCourts(){
+function gCourts(){if(window.JewelCourts&&window.JEWEL_COURTS)return window.JewelCourts.render(GEN.courts||[]);
  var C=GEN.courts||[];var h='<h2>ملاعب الرياض</h2><p class="lead">قد تتغير الأوقات والأسعار، فنأمل التواصل مع الملعب للتأكد قبل الذهاب 📍</p>';
  if(!C.length)return h+'<div class="card tint-sand">نُجهّز قائمة الملاعب، وستكون هنا قريبًا بإذن الله 📍</div>';
  return h+C.map(function(c){var u=safeUrl(c.link);return '<div class="card"><div class="row" style="justify-content:space-between"><h3>'+esc(c.name)+'</h3>'+(c.kind?'<span class="chip tennis">'+esc(c.kind)+'</span>':'')+'</div>'+[['📍',c.area],['🕐',c.hours],['💰',c.price]].filter(function(x){return x[1]}).map(function(x){return '<p class="muted" style="margin:4px 0">'+x[0]+' '+esc(x[1])+'</p>'}).join('')+(c.checked?'<p class="muted">آخر تحقق: '+esc(dShort(c.checked))+'</p>':'')+'<div class="row" style="margin-top:6px">'+mapLinks(c.maps).map(function(m){return '<a class="btn sm" style="font-size:13px;padding:3px 14px" target="_blank" rel="noopener" href="'+esc(m[1])+'">📍 '+esc(m[0]||'الموقع على الخريطة')+'</a>'}).join('')+(u?'<a class="btn ghost" style="font-size:13px;padding:3px 14px" target="_blank" rel="noopener" href="'+esc(u)+'">الموقع الإلكتروني</a>':'')+'</div></div>'}).join('');
