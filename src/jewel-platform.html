@@ -1,6 +1,6 @@
 <title>منصة Jewel Plays</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=El+Messiri:wght@500;600;700&family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap">
 <style id="jp-style">
 :root{--bg:#FFFAFB;--card:#FFFFFF;--blush:#FBEAEE;--taif:#F6D3DB;--rose:#EDB4C2;--sand:#F3E2CF;--camel:#E6D0B6;--sage:#E1E6CF;--sageD:#C3CBA4;--line:#F1DCE2;--fg:#5E3441;--muted:#9A6F7B;--head:#A35A6E;--btn:#F2BCC8;--btnfg:#5E3441;--ok:#6E8A55;--warn:#B5687C;color-scheme:light}
 *{box-sizing:border-box}
@@ -256,6 +256,151 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  .ml-controls button:last-child{background:var(--ml-deep);color:white;border-color:var(--ml-deep)}
  .ml button:focus-visible,.ml input:focus-visible,.ml-card:focus-visible{outline:3px solid #4F86B4;outline-offset:3px}
  .ml-foot{font-size:13px;color:var(--ml-muted);line-height:1.6;margin:14px 0 0}
+
+/* ===== Jewel Plays · Luxury Club skin (Claude) ===== */
+:root{--bg:#FBF6F1;--card:#FFFFFF;--blush:#F6E9EC;--taif:#F1DCE2;--rose:#D9A5B3;--line:#EADFD6;--fg:#3D2A30;--muted:#86707A;--head:#8E3A52;--btn:#8E3A52;--btnfg:#FFFFFF;
+ --lx-ink:#2E1F25;--lx-rose:#8E3A52;--lx-pink:#C25E77;--lx-cream:#FBF6F1;--lx-paper:#FFFFFF;--lx-sand:#F3EBE2;--lx-line:#E7DBD1;
+ --lx-clay:#C4744A;--lx-grass:#6E9A4E;--lx-blue:#4F86B4;--lx-green:#3F7B55}
+body{background:var(--lx-cream)}
+h1,h2,.vh,.ent-q{font-family:'El Messiri','IBM Plex Sans Arabic',serif;letter-spacing:0}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] .vh{font-family:'Cormorant Garamond',Georgia,serif}
+button,.btn{background:var(--lx-rose);border-color:var(--lx-rose);color:#fff}
+button.ghost,.btn.ghost{background:transparent;color:var(--lx-rose);border-color:var(--lx-line)}
+.card{border-color:var(--lx-line);border-radius:18px;box-shadow:0 1px 0 rgba(46,31,37,.03)}
+.lx{width:min(1120px,calc(100vw - 32px));margin-inline:calc(50% - min(560px,calc(50vw - 16px)));color:var(--lx-ink)}
+.lx *{box-sizing:border-box}
+.lx a{color:inherit}
+.lx-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--lx-line)}
+.lx-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--lx-rose)}
+.lx-brand svg{width:30px;height:30px}
+.lx-brand span{font-family:'Pinyon Script',cursive;font-size:28px;line-height:1}
+.lx-bar .lx-in{font-size:14px;font-weight:600;text-decoration:none;color:var(--lx-rose);border:1px solid var(--lx-line);border-radius:999px;padding:7px 16px;background:var(--lx-paper)}
+.lx-kicker{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--lx-pink);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.lx-kicker::before{content:"";width:22px;height:1.5px;background:currentColor;display:inline-block}
+.lx-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(36px,7vw,96px)}
+.lx-hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.18;font-weight:600;color:var(--lx-ink);margin:0 0 16px}
+.lx-hero h1 em{font-style:normal;color:var(--lx-rose)}
+.lx-hero p{font-size:clamp(16px,1.5vw,19px);color:var(--lx-muted,#6E5A62);max-width:34em;margin:0 0 26px}
+.lx-cta{display:flex;flex-wrap:wrap;gap:10px}
+.lx-btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;border-radius:999px;padding:13px 24px;line-height:1.3;border:1px solid var(--lx-rose);background:var(--lx-rose);color:#fff!important;transition:transform .2s ease,box-shadow .2s ease}
+.lx-btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(142,58,82,.22)}
+.lx-btn.alt{background:transparent;color:var(--lx-rose)!important;border-color:var(--lx-line)}
+.lx-btn svg{width:18px;height:18px}
+.lx-visual{position:relative;aspect-ratio:4/5;border-radius:28px;background:var(--lx-blue);overflow:hidden;box-shadow:0 30px 60px -30px rgba(46,31,37,.45)}
+.lx-visual svg.lx-court{position:absolute;inset:8%;width:84%;height:84%}
+.lx-visual .lx-gem{position:absolute;inset-inline-end:22px;top:22px;width:54px;height:54px;color:#fff;opacity:.95}
+.lx-visual .lx-tag{position:absolute;inset-inline-start:22px;bottom:22px;background:rgba(255,255,255,.94);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--lx-ink);display:flex;gap:8px;align-items:center}
+.lx-visual .lx-tag i{width:9px;height:9px;border-radius:50%;background:var(--lx-blue);display:inline-block}
+.lx-sec{padding-block:clamp(36px,6vw,80px);border-top:1px solid var(--lx-line)}
+.lx-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(18px,3vw,32px);flex-wrap:wrap}
+.lx-head h2{font-size:clamp(26px,3.4vw,42px);line-height:1.25;margin:0;color:var(--lx-ink);font-weight:600}
+.lx-head p{margin:6px 0 0;color:#6E5A62;max-width:36em}
+.lx-sports{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,22px)}
+.lx-sport{display:block;text-decoration:none;border-radius:24px;overflow:hidden;background:var(--lx-paper);border:1px solid var(--lx-line);transition:transform .25s ease,box-shadow .25s ease}
+.lx-sport:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(46,31,37,.5)}
+.lx-sport .pic{aspect-ratio:16/10;display:grid;place-items:center;position:relative}
+.lx-sport .pic svg{width:74%;height:auto}
+.lx-sport .tx{padding:18px 20px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lx-sport b{font-family:'El Messiri','IBM Plex Sans Arabic',serif;font-size:clamp(20px,2.2vw,26px);font-weight:600;display:block}
+.lx-sport small{color:#86707A;font-size:14px}
+.lx-arrow{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--lx-line);display:grid;place-items:center;color:var(--lx-rose)}
+.lx-arrow svg{width:16px;height:16px}
+html[dir=ltr] .lx-arrow svg,html[dir=ltr] .lx-btn .flip{transform:scaleX(-1)}
+.lx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
+.lx-tile{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--lx-paper);border:1px solid var(--lx-line);border-radius:20px;padding:20px 18px 18px;min-height:168px;transition:border-color .2s ease,transform .2s ease}
+.lx-tile:hover{border-color:var(--c,var(--lx-rose));transform:translateY(-2px)}
+.lx-tile .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--c,var(--lx-rose));background:color-mix(in srgb,var(--c,#8E3A52) 11%,#fff);margin-bottom:8px}
+.lx-tile .ic svg{width:24px;height:24px}
+.lx-tile b{font-size:17px;font-weight:600;color:var(--lx-ink)}
+.lx-tile span{font-size:13.5px;color:#86707A;line-height:1.6}
+.lx-tile::after{content:"";position:absolute;inset-inline-start:18px;top:20px;width:6px;height:6px;border-radius:50%;background:var(--c,var(--lx-rose))}
+.lx-feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,56px);align-items:center;background:var(--lx-ink);color:#F6EDE7;border-radius:28px;padding:clamp(24px,5vw,56px);text-decoration:none}
+.lx-feature h3{font-family:'El Messiri','IBM Plex Sans Arabic',serif;font-size:clamp(24px,3vw,36px);font-weight:600;margin:0 0 10px;color:#fff}
+.lx-feature p{color:#D8C7C0;margin:0 0 18px}
+.lx-feature .lx-kicker{color:#E7A9BA}
+.lx-feature .chips{display:flex;flex-wrap:wrap;gap:8px}
+.lx-feature .chips span{font-size:13px;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;display:inline-flex;align-items:center;gap:7px}
+.lx-feature .chips i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.lx-feature svg.lx-path{width:100%;height:auto}
+.lx-coach{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,48px);align-items:center}
+.lx-coach .mark{width:clamp(110px,14vw,170px);aspect-ratio:1;border-radius:50%;background:var(--lx-sand);display:grid;place-items:center;color:var(--lx-rose)}
+.lx-coach .mark svg{width:52%;height:52%}
+.lx-coach h2{font-size:clamp(26px,3.4vw,42px);margin:0 0 8px;color:var(--lx-ink)}
+.lx-creds{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.lx-creds b{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;color:var(--lx-rose);font-weight:600;line-height:1}
+.lx-creds span{font-size:14.5px;color:#5E4A52}
+.lx-perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.lx-perks .ic{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:var(--lx-sand);display:grid;place-items:center;color:var(--lx-rose)}
+.lx-perks .ic svg{width:20px;height:20px}
+.lx-perks b{display:block;font-size:15.5px;color:var(--lx-ink)}
+.lx-perks span{font-size:13.5px;color:#86707A}
+.lx-prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lx-price{background:var(--lx-paper);border:1px solid var(--lx-line);border-radius:20px;padding:20px 16px;text-align:center}
+.lx-price.best{border-color:var(--lx-rose);box-shadow:inset 0 0 0 1px var(--lx-rose)}
+.lx-price small{display:block;color:#86707A;font-size:13.5px}
+.lx-price b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(34px,4vw,46px);color:var(--lx-ink);font-weight:600;line-height:1.15;margin:6px 0 2px}
+.lx-note{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;color:#6E5A62;font-size:14px;margin:16px 0 20px}
+.lx-note span{display:inline-flex;align-items:center;gap:7px}.lx-note i{width:6px;height:6px;border-radius:50%;background:var(--lx-pink);display:inline-block}
+.lx-steps{counter-reset:s;list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lx-steps li{counter-increment:s;border-top:1px solid var(--lx-line);padding-top:12px;font-size:14px;color:#5E4A52}
+.lx-steps li::before{content:counter(s,arabic-indic);display:block;font-family:'El Messiri',serif;font-size:22px;color:var(--lx-rose);margin-bottom:4px}
+html[lang=en] .lx-steps li::before{content:counter(s)}
+.lx-faq details{border-bottom:1px solid var(--lx-line);padding:16px 2px}
+.lx-faq summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;color:var(--lx-ink)}
+.lx-faq summary::-webkit-details-marker{display:none}
+.lx-faq summary::after{content:"+";color:var(--lx-rose);font-size:22px;line-height:1}
+.lx-faq details[open] summary::after{content:"–"}
+.lx-faq p{margin:10px 0 0;color:#6E5A62}
+.lx-foot{border-top:1px solid var(--lx-line);padding-block:28px 90px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#86707A;font-size:13.5px}
+.lx-foot .lx-brand span{font-size:24px}
+/* entry */
+.lx-entry{min-height:calc(100svh - 120px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(24px,5vw,64px)}
+.lx-entry .wm{font-family:'Pinyon Script',cursive;font-size:clamp(58px,8vw,104px);line-height:1;color:var(--lx-rose);margin:8px 0 2px}
+.lx-entry .by{font-family:'DM Sans',sans-serif;letter-spacing:.24em;font-size:12px;text-transform:uppercase;color:#86707A;margin-bottom:26px}
+.lx-entry .gem{width:58px;height:58px;color:var(--lx-rose)}
+.lx-entry .q{font-family:'El Messiri','IBM Plex Sans Arabic',serif;font-size:clamp(22px,2.4vw,28px);font-weight:600;margin:0 0 16px;color:var(--lx-ink)}
+.lx-door{display:flex;align-items:center;gap:16px;text-decoration:none;background:var(--lx-paper);border:1px solid var(--lx-line);border-radius:22px;padding:18px 20px;margin-bottom:12px;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.lx-door:hover{border-color:var(--lx-rose);transform:translateY(-2px);box-shadow:0 18px 34px -26px rgba(46,31,37,.5)}
+.lx-door .ic{flex:0 0 auto;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--c)}
+.lx-door .ic svg{width:26px;height:26px}
+.lx-door div{flex:1;min-width:0}
+.lx-door b{display:block;font-size:19px;font-weight:600;color:var(--lx-ink)}
+.lx-door span{font-size:14px;color:#86707A}
+.lx-lang{display:inline-flex;border:1px solid var(--lx-line);border-radius:999px;padding:3px;background:var(--lx-paper);margin-bottom:22px}
+.lx-lang button{background:transparent;border:0;color:#86707A;padding:5px 16px;font-size:13.5px}
+.lx-lang button[aria-pressed=true]{background:var(--lx-rose);color:#fff}
+.lx-entry .chips{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:13.5px;color:#86707A}
+.lx-entry .chips span{display:inline-flex;gap:7px;align-items:center}.lx-entry .chips i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.lx-entry .wa{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:14.5px;font-weight:600;color:var(--lx-rose);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.lx-entry .wa svg{width:16px;height:16px}
+.lx-entry .visual{aspect-ratio:1;border-radius:32px;background:var(--lx-clay);position:relative;overflow:hidden;box-shadow:0 30px 60px -30px rgba(46,31,37,.45)}
+.lx-entry .visual svg.lx-court{position:absolute;inset:10%;width:80%;height:80%}
+.lx-entry .visual .seg4{position:absolute;inset-inline:0;bottom:0;height:10px;display:grid;grid-template-columns:repeat(4,1fr)}
+.lx-entry .visual .lx-gem{position:absolute;inset-inline-end:24px;top:24px;width:56px;height:56px;color:#fff}
+.lx .lx-feature{color:#F6EDE7}
+.lx h2::after,.lx h1::after{display:none}
+.lx-sport .pic{overflow:hidden}.lx-sport .pic svg{width:auto;height:84%;max-width:90%}
+.lx-perks>div{background:var(--lx-paper);border:1px solid var(--lx-line);border-radius:18px;padding:18px;display:flex;gap:12px;align-items:flex-start}
+.lx-perks>div>div{background:none;border:0;padding:0;display:block}
+.lx-creds>div{border-top:1px solid var(--lx-line);padding-top:12px;display:flex;gap:12px;align-items:baseline}
+.vz .lx-bar{padding-inline-end:56px}
+.lx-entry .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.lx-entry .top .lx-lang{margin:0}
+.ent.lx{max-width:none;text-align:start;padding:0}
+.vzh>.backl{display:none}
+@media (max-width:860px){
+ .lx-hero,.lx-entry,.lx-feature,.lx-coach{grid-template-columns:1fr}
+ .lx-entry{min-height:0;gap:22px}.lx-entry .visual{order:-1;aspect-ratio:16/10;border-radius:24px}
+ .lx-visual{aspect-ratio:16/11;order:-1}
+ .lx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lx-perks{grid-template-columns:1fr}.lx-prices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lx-steps{grid-template-columns:1fr 1fr}.lx-creds{grid-template-columns:1fr}
+ .lx-coach .mark{width:96px}
+}
+@media (max-width:420px){.lx-sports{grid-template-columns:1fr}.lx-tile{min-height:150px;padding:16px 14px}.lx-tile b{font-size:15.5px}}
+@media (prefers-reduced-motion:reduce){.lx *{transition:none!important}}
+.lx [data-r]{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.lx [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.lx [data-r]{opacity:1;transform:none}}
 </style>
 <main class="wrap" id="app"></main>
 <script type="application/json" id="jp-state">{"v":1,"wa":"","salt":"4H+JFYGb36GpU8MPVxmpRg==","iter":150000,"gen":{"iv":"y6DBeOUGbAfb12vv","ct":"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"},"users":{"42170e80597044521a2c859a3fbedf35":{"iv":"uYl5V6gKokKXovlc","ct":"UaDNoif+FYVrPuiC8nfKlBRHjuNB8RAkDyNn3SpEOmmkKlE5fmRMK78QobXZ1pxHGBn0NkZD4ZH3bcBqDdC72VtdfxJNE24EgElNW3U9BJVSSe781bfkT/tEQQGEBE/jZHiaADrwUNr4QsQ0ATjtBfiS4PCoW7R6nPj9d2ozyT9cBrHmNI7B1X3K3R29XfiHitWyU5YrZRkwjEAIcrM23l5uE0HquOwQOzxVP+MDU2yopwmoduQj8RqiamWGtYJAAoxaZ4yc+bj6Q9Buh5k6pFy+Z2pkosViZYpSHvOCpUXDJ75gEsT06Z6Gv/FynYtsRRPfocHRoUugTRlhxrw/7R5S5kFZh4ZBWerH+y2CK6VPuGGKiJ+rtE5DP8k3LOI5lHt7q5UWk6NFTVw/8ZPnqWkEgST3vE7fLNkK5M+YY5ASZmQkwnozl936VG7ii/05D7Dta18D4uPtETfXREtTkUEHJ0PEnmPCARiczL4hLH/2hwRVulKxwchk5t6u5efqc3j0TowpriuS25FYFhDyDiepDzZ+6XmZgSlrip/kJoEJRHTaqgiI+/E1YHLbCrv8Mq+s8RO1om3zpApODfidHsrE1q14wIfzppQlHo+2F399cf1sjC9rLq9+XGuOE9k04yx8h3DnQYTXuFRoY6hSohnCNzh4HxkxnUS/Y79tRwSb6Rz+IVFifoSeeYxEPEpmtOp5WUiy9/1sX/f42ciqF9KSNlFQjEEcbBTGf38dzE7nOCmT0iSBDLwG5ECWDNsKUWDZ1MB3mRfte8dXKCQgG1C+nKhkcCSR+39nktQSl2IhSDaOoOoR/v4ZEPsrKfWXnOBpAhfnqDAgP2V0C3zLOx5F1GdLJDgmK6TfsKiZ33Zyrf9V9QxyGg7dsn4DGkaLRFcnv/a/zS++JHzeohrsf0MbyymwGgQPsjgMahyUT3zroORPnvUMEmg55xqnd18VItT2AJpVtMKVpg6LrGdWofg8QU+WMJyeBZqyD/iSDD13wUJIp5LXrmMjvyXrR9UI6YYideitj238TaICKufryRTW02tJ8IfSshzAbYA2E9vRUkFytEFIEAxzl9kusZEE7KCAv5LoK+IaWmx0uLmrNYeHSpdj46MsbrS07lhFEL15WM7TTjqusRriPui/NbH3GNxzjp7SxyZP5AD9m+p9VLAdeKD3BgZ4HUofFyErcdhsQUxsWFpF9yid1wdC/CObqCV8rDI4aJTEK0kL0MD7aDnt9NOs9OQ7Ik/e+GDxGgH3Cza1+xgxEmWigCBvUr7glAu9/zI2mRje44JSmBkXXZccGOpZ6IrkEEK5TPRiTcpujSyPyhMdwqR/0Q7lOXSUegoz9Y8nNQXM4533AVlC+1Z6r4FV7UlcKzL3UuMsoNNCSHHMg5ax4G+9sehnPjv2wOFceohvQ07lTCHNTD+amiht04F7qvVPE0zRArfqMdbMSoTDZEhyyPTCGYHfWq2o1tUCE9HB48b3lkT1x3AIjRu8WzXQRi8+jmmLBj6bEG4CGYay4AEkLB1hrfipO4FKIR/PLTNzKEBzDm2fk3db+yA="},"4d562fde0358392f44549c85d8ee1c06":{"iv":"R55ErgOmEyrGMMQT","ct":"vMWf101yz+hlNWJYKnDG8SaG9AGIHslMBHOTbDNbaRVOdjZR0QNPOwX4oGsbP+1bgzayiZg7CT69xiuWgBSuYZfe5bc4ZN0r4MKiKxSpUBt/XMiixfqFeWsNmSzDN5LyrZm24Xm41y9IOCvgIoilKJCiljQ2lXKFNdcRRuiMrOxD1jXOdui/Beig/xij4uuo4DMhPChPNtqBeGDeCQB2A2dFTb5prCBK/qR+AhxBMUApfGTyz2Cff82xNAjw9b5mZEuFqaHxe3jxk1JBmIsyKUg7efOGg1X3SfE6dctTMivz7giZbDIZNycQkLUFs1SEMmB8KrB1cacQFJAuZ7M/5kYyKZMS1U2bWPn7uD9+b4QC5LEoRnV23Yrm9UJUeB6kFbc2GKBJnKVMw+Q2KzwQF7dzFPgLzsmqKMUYR/OlL+9C+ZjWRLGK3bD/i5mRpfSuNB1Wf2i25dzDL9vmIWEJ4vy5yf1aKr8iz+DVNJngHnBLCR+NWB+Q1i5pJ5qXt/834yOIhrZrHuH0a5yT7Afr7QEbO1CEGN4DyInV9C1GU7cHo83iubFnig=="}},"at":"2026-12-07T01:41:46.100Z"}</script>
@@ -420,6 +565,8 @@ var i18nBusy=false;try{new MutationObserver(function(ms){if(LANG!=='en'||i18nBus
 function setLang(l){LANG=l==='en'?'en':'ar';try{localStorage.setItem('jp-lang',LANG)}catch(e){}render()}
 function langBtn(){return '<button class="langb" data-act="lang" aria-label="Language">'+(LANG==='en'?'عربي':'EN')+'</button>'}
 
+function lxReveal(){var els=[].slice.call(document.querySelectorAll('.lx [data-r]:not(.in)'));if(!els.length)return;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
+ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e,k){e.style.transitionDelay=(k%4)*60+'ms';io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500)}
 function render(){
  var r=route(),h='';
  if(r==='coach'&&isCoach){h=coachHTML()}
@@ -430,9 +577,10 @@ function render(){
  else h=entryHTML();
  if(isCoach)h+='<a class="btn fab" href="'+(r==='coach'?'#home':'#coach')+'">'+(r==='coach'?'عرض المنصة':'لوحة المدرّبة')+'</a>';
  var isC=(r==='coach');var en=LANG==='en'&&!isC;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
- if(!isC&&h.indexOf('class="ent"')<0)h+=langBtn();
+ if(!isC&&h.indexOf('class="ent')<0)h+=langBtn();
  i18nBusy=true;app.innerHTML=h;i18nBusy=false;if(en)i18nApply(app);
  try{initScrolly()}catch(e){}
+ try{lxReveal()}catch(e){}
 }
 function headerHTML(t,sub){return '<header><div class="sig" dir="ltr">Jewel Plays</div><h1>'+esc(t)+'</h1>'+(sub?'<p class="lead">'+esc(sub)+'</p>':'')+'</header>'}
 
@@ -462,11 +610,42 @@ function courtScene(cls){
  +'<path d="M362 200c16-10 34-8 46 4-14-2-30 0-42 4z"/><path d="M362 200c-4-16-18-26-36-26 12 6 22 14 30 28z"/><path d="M362 200c-14-8-32-6-42 6 14-4 28-4 40 0z"/></g>'
  +'</svg>';
 }
+
+var LX_I={
+ gem:'<g fill="none" stroke="currentColor" stroke-linejoin="miter"><path d="M50 4L72 22V78L50 96L28 78V22Z" stroke-width="2.6"/><path d="M38 24H62V76H38Z" stroke-width="1.9"/><path d="M50 4L38 24M50 4L62 24M72 22L62 24M28 22L38 24M72 78L62 76M28 78L38 76M50 96L38 76M50 96L62 76" stroke-width="1.9"/><path d="M38 36H62M38 64H62M50 36V64" stroke-width="1.5"/><path d="M28 50H72" stroke-width="2.6"/></g>',
+ gemS:'<g fill="none" stroke="currentColor"><path d="M50 4L72 22V78L50 96L28 78V22Z" stroke-width="5"/><path d="M38 24H62V76H38Z" stroke-width="4.2"/><path d="M28 50H72" stroke-width="5"/></g>',
+ dict:'<path d="M5 4h9a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H5z"/><path d="M5 4v14"/><path d="M8 8h6M8 11h5"/>',
+ rules:'<path d="M7 3h10v18H7z"/><path d="M10 7h4M10 10h4M10 13h2"/><path d="M15 17l1.5 1.5L19 16"/>',
+ grips:'<path d="M10 3h4l1 9h-6z"/><path d="M9 12h6v7a3 3 0 0 1-6 0z"/><path d="M9 15h6"/>',
+ gear:'<ellipse cx="9" cy="8" rx="5" ry="6"/><path d="M12 12.5L19 21"/><circle cx="18" cy="6" r="2.5"/>',
+ surf:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 12h16M8 3v18M16 3v18M8 7.5h8M8 16.5h8"/>',
+ courts:'<path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><path d="M9.5 7.5h5v5h-5zM12 7.5v5"/>',
+ motion:'<path d="M3 17c3-6 6-6 9-2s6 3 9-4"/><circle cx="21" cy="11" r="1.4"/>',
+ fit:'<path d="M2.5 12h2M19.5 12h2M5 8.5v7M19 8.5v7M7.5 6.5v11M16.5 6.5v11M7.5 12h9"/>',
+ notes:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 13h6M9 16h4"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+ ball:'<circle cx="12" cy="12" r="8.5"/><path d="M5.5 6.5c3 2 3 9 0 11M18.5 6.5c-3 2-3 9 0 11"/>',
+ arrow:'<path d="M15 5l-7 7 7 7"/>'};
+function lxI(k,cls){var v=LX_I[k]||'';var big=(k==='gem'||k==='gemS');return '<svg class="'+(cls||'')+'" viewBox="'+(big?'0 0 100 100':'0 0 24 24')+'" '+(big?'':'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ')+'aria-hidden="true">'+v+'</svg>'}
+function T(ar,en){return LANG==='en'?en:ar}
+function lxCourt(kind){
+ if(kind==='bad')return '<svg class="lx-court" viewBox="0 0 120 264" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="4" width="112" height="256"/><path d="M12 4v256M108 4v256M4 18h112M4 246h112M4 100h112M4 164h112M60 4v96M60 164v96"/></g><path d="M0 132h120" stroke="#fff" stroke-width="3"/></svg>';
+ return '<svg class="lx-court" viewBox="0 0 120 252" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="4" width="112" height="244"/><path d="M18 4v244M102 4v244M18 66h84M18 186h84M60 66v120M60 4v5M60 243v5"/></g><path d="M0 126h120" stroke="#fff" stroke-width="3"/><g transform="translate(84 92)"><circle r="6" fill="#E3EE6A"/><path d="M-5.5-2Q0 1.5 5.5-2M-5.5 2.6Q0-.9 5.5 2.6" stroke="#fff" stroke-width="1" fill="none"/></g></svg>';
+}
+function lxBar(){return '<div class="lx-bar"><a href="#" class="lx-brand" dir="ltr" data-noi18n>'+lxI('gemS')+'<span>Jewel Plays</span></a><a class="lx-in" href="#login" data-noi18n>'+T('منصتي','My platform')+'</a></div>'}
 function entryHTML(){
- return '<div class="ent"><div class="entb"><div class="jph"></div><div class="entt"><div class="sig" dir="ltr">Jewel Plays</div><div class="lby" dir="ltr">by Coach Jojo</div></div></div><div class="lsel"><button data-act="setlang" data-l="ar" aria-pressed="'+(LANG!=='en')+'">العربية</button><button data-act="setlang" data-l="en" aria-pressed="'+(LANG==='en')+'">English</button></div><p class="ent-q">أهلًا بكِ 🤍 من أين تبدئين؟</p>'
- +'<a class="ecard e1" href="#login"><span class="eic">🎾</span><div><b>منصتي</b><span>لمشتركاتي: مواعيدكِ وتمارينكِ وملاحظاتي لكِ</span></div><i>‹</i></a>'
- +'<a class="ecard e2" href="#v"><span class="eic">🌴</span><div><b>ملعب Jewel</b><span>تعلّمي اللعبة وتمرّني معي</span></div><i>‹</i></a>'
- +'<div class="entchips"><span>🎾 تنس</span><span>🏸 ريشة طائرة</span><span>💪 لياقة</span></div><p class="ent-f"><a href="'+coachWa('أهلًا كوتش الجوهرة 🤍 أرغب في الاستفسار عن التدريب الشخصي')+'" target="_blank" rel="noopener">تودّين تدريبًا شخصيًا؟ راسليني 💬</a></p></div>';
+ var wa=coachWa('أهلًا كوتش الجوهرة 🤍 أرغب في الاستفسار عن التدريب الشخصي');
+ return '<div class="ent lx" data-noi18n><section class="lx-entry"><div>'
+ +'<div class="top">'+lxI('gem','gem')+'<div class="lx-lang"><button data-act="setlang" data-l="ar" aria-pressed="'+(LANG!=='en')+'">العربية</button><button data-act="setlang" data-l="en" aria-pressed="'+(LANG==='en')+'">English</button></div></div>'
+ +'<div class="wm" dir="ltr">Jewel Plays</div><div class="by" dir="ltr">by Coach Jojo</div>'
+ +'<p class="q">'+T('أهلًا بكِ.. من أين تبدئين؟','Welcome. Where would you like to start?')+'</p>'
+ +'<a class="lx-door" href="#login" style="--c:var(--lx-rose)"><span class="ic">'+lxI('user')+'</span><div><b>'+T('منصتي','My platform')+'</b><span>'+T('لمشتركاتي: مواعيدكِ وتمارينكِ وملاحظاتي لكِ','For my players: your sessions, drills and notes')+'</span></div><span class="lx-arrow">'+lxI('arrow')+'</span></a>'
+ +'<a class="lx-door" href="#v" style="--c:var(--lx-green)"><span class="ic">'+lxI('ball')+'</span><div><b>'+T('ملعب Jewel','Jewel Court')+'</b><span>'+T('تعلّمي اللعبة وتمرّني معي','Learn the game and train with me')+'</span></div><span class="lx-arrow">'+lxI('arrow')+'</span></a>'
+ +'<div class="chips"><span><i style="background:var(--lx-blue)"></i>'+T('تنس','Tennis')+'</span><span><i style="background:var(--lx-grass)"></i>'+T('ريشة طائرة','Badminton')+'</span><span><i style="background:var(--lx-clay)"></i>'+T('لياقة','Fitness')+'</span></div>'
+ +'<a class="wa" href="'+wa+'" target="_blank" rel="noopener">'+lxI('chat')+T('تودّين تدريبًا شخصيًا؟ راسليني','Want private coaching? Message me')+'</a>'
+ +'</div><div class="visual">'+lxCourt('ten')+lxI('gem','lx-gem')+'<div class="seg4"><i style="background:var(--lx-pink)"></i><i style="background:var(--lx-grass)"></i><i style="background:var(--lx-blue)"></i><i style="background:var(--lx-green)"></i></div></div></section></div>';
 }
 var LICO={
  dict:['#F8E1E7','#A8405E','<path d="M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2h-7l-4 3v-3H5a2 2 0 01-2-2V8a2 2 0 012-2z"/><text x="8" y="14.6" font-size="6.4" font-weight="700" fill="currentColor" stroke="none" font-family="Georgia,serif">A</text><path d="M14.4 11.2q1.6-1 2.4.6M13.6 13.8h3.6" stroke-width="1.3"/>'],
@@ -486,18 +665,45 @@ function vTrainCard(){var book=coachWa('أهلًا كوتش الجوهرة 🤍\
  +'<p style="text-align:center;margin:14px 0 0"><a class="btn wab big" href="'+book+'" target="_blank" rel="noopener">💬 احجزي معي</a></p>'
  +'<details class="vhow"><summary>كيف أحجز؟</summary><ol><li>راسليني على واتساب بالرياضة والأوقات المناسبة لكِ</li><li>نتفق معًا على الموعد والملعب</li><li>أؤكّد حجزكِ بعد التحويل، ولا يُعدّ الطلب مؤكدًا قبل ذلك</li><li>تُفتح لكِ «منصتي» بمواعيدكِ وبرنامجكِ</li></ol></details></section>'}
 function vHome(){
- var h='<section class="vhero2"><div class="jph"></div><div class="vh2t"><span class="vkick">أهلًا بكِ 🤍</span><h1>ملعب Jewel</h1><p class="vtag"><span>تنس</span><span>ريشة طائرة</span><span>لياقة</span></p></div></section>'
- +'<p class="vlead">تعلّمي قوانين اللعبة، وطريقة المسك، واختيار أدواتكِ، وجرّبي تمارين لياقة.</p>';
- h+='<div class="vsports"><a class="vsp t" href="#v-rules" data-act="sport" data-sport="tennis"><span class="vph" aria-hidden="true"></span><span class="vtx"><b>التنس</b><span>ضربات وقوانين ومسكات</span></span></a>'
- +'<a class="vsp b" href="#v-rules" data-act="sport" data-sport="badminton"><span class="vph" aria-hidden="true"></span><span class="vtx"><b>الريشة الطائرة</b><span>سرعة وحركة ومتعة</span></span></a></div><div class="vgal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
- h+='<h2 class="vh">تعلّمي</h2><div class="vgrid">'+V_LEARN.map(function(x){return '<a class="vtile" href="#'+x[0]+'"><em>'+x[3]+'</em><b>'+x[1]+'</b><span>'+x[2]+'</span></a>'}).join('')+'</div>';
- h+='<a class="ml-card" href="#v-motion" data-noi18n><div><strong>'+mlText('مختبر الحركة','Motion Lab')+'</strong><small>'+mlText('فور هاند، باك هاند، فولي، إرسال وحركة القدمين','Forehand, backhand, volley, serve and footwork')+'</small></div><span class="ml-arrow" aria-hidden="true">'+mlText('‹','›')+'</span></a>';
- h+='<h2 class="vh">تمرّني</h2><a class="vfree" href="#v-fit"><span>🧘‍♀️</span><div><b>الإحماء + تمارين الجذع في البيت</b><small>فيديو إحماء وخمسة تمارين بلا أجهزة تقريبًا</small></div><i>‹</i></a>';
- h+='<section class="lme"><div class="lav">ج</div><div><h2>مدرّبتكِ: الجوهرة 🤍</h2><p>مدرّبة مستقلة، أحب أن أرى كل لاعبة تتقدّم بخطوات واضحة وتستمتع باللعب.</p><div class="lbadges"><span>🎾 ٤ شهادات دورات تدريب من الاتحاد الدولي للتنس ITF</span><span>🏸 حكم ريشة طائرة معتمدة من الاتحاد السعودي</span></div></div></section>';
- h+='<h2 class="vh">مع التدريب الشخصي ✨</h2><div class="vlock">'+[['💪','برنامج اللياقة الكامل','ستة أيام للساعد والكتف والجذع والرجلين'],['📝','ملاحظاتي لكِ بعد كل حصة','ما أتقنتِه، وما نعمل عليه في الحصة القادمة'],['📅','جدول حصصكِ','مواعيدكِ مع تذكيرٍ قبلها، وتقدّم باقتكِ']].map(function(x){return '<div><em>'+x[0]+'</em><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join('')+'</div>';
- h+=vTrainCard();
-
- h+='<h2 class="vh">أسئلة شائعة</h2><div class="vfaq"><details><summary>كيف أحجز أول حصة؟</summary><p>راسليني على واتساب بالرياضة والأوقات المناسبة لكِ، ونتفق معًا على الموعد والملعب.</p></details><details><summary>هل أقدر ألعب مع صديقاتي؟</summary><p>نعم، حتى ٤ لاعبات في الحصة، وكلما زاد العدد قلّ السعر على كل واحدة.</p></details><details><summary>كم مدة الحصة؟</summary><p>ساعة كاملة، والكرات عليّ، وأجرة الملعب على اللاعبات.</p></details><details><summary>متى يتأكد حجزي؟</summary><p>بعد التحويل، ولا يُعدّ الطلب مؤكدًا قبل ذلك.</p></details><details><summary>كم مدة صلاحية الباقة؟</summary><p>تُستكمل الحصص خلال ٣ أشهر من تاريخ الدفع.</p></details><details><summary>كيف أدخل «منصتي»؟</summary><p>بعد تأكيد حجزكِ تصلكِ رسالة فيها رابط المنصة، وتدخلين برقم جوالكِ.</p></details></div>';
+ var book=coachWa('أهلًا كوتش الجوهرة 🤍\nأرغب في حجز حصتي الأولى.\nالاسم: \nالرياضة (تنس / ريشة): \nعددنا: \nالأوقات المناسبة لي: ');
+ var L=[['v-dict','dict','--lx-pink','المعجم','Glossary','مصطلحات الملعب بالعربي والإنجليزي','Court words in Arabic and English'],
+  ['v-rules','rules','--lx-clay','القوانين','Rules','النقاط، وFault ولا Let؟','Scoring, faults and lets'],
+  ['v-grips','grips','--lx-grass','المسكات','Grips','كيف تمسكين المضرب في كل ضربة','How to hold the racket for each shot'],
+  ['v-gear','gear','--lx-blue','المعدات','Equipment','الكرة والمضرب المناسبان لكِ','The right ball and racket for you'],
+  ['v-surf','surf','--lx-green','أنواع الملاعب','Court surfaces','الترابي والعشبي والصلب: ما الفرق؟','Clay, grass and hard: the difference'],
+  ['v-courts','courts','--lx-pink','الملاعب','Courts','ملاعب الرياض ومواقعها','Courts in Riyadh and where they are'],
+  ['v-motion','motion','--lx-clay','مختبر الحركة','Motion Lab','الضربات خطوة بخطوة','Every stroke, step by step'],
+  ['v-fit','fit','--lx-grass','تمرّني','Train','إحماء وتمارين جذع في البيت','Warm-up and core work at home']];
+ var h='<div class="lx" data-noi18n>'
+ +'<section class="lx-hero"><div data-r><p class="lx-kicker">'+T('ملعب Jewel · الرياض','Jewel Court · Riyadh')+'</p>'
+ +'<h1>'+T('تعلّمي التنس والريشة<br><em>بثقةٍ وأناقة</em>','Learn tennis and badminton<br><em>with poise</em>')+'</h1>'
+ +'<p>'+T('دليلكِ الهادئ إلى الملعب: القوانين، والمسكات، والمعدات، وحركة كل ضربة.. ومتى شئتِ، حصصٌ خاصة مع الجوهرة.','A calm guide to the court: rules, grips, gear and how every stroke moves. And whenever you are ready, private lessons with Coach Jojo.')+'</p>'
+ +'<div class="lx-cta"><a class="lx-btn" href="'+book+'" target="_blank" rel="noopener">'+T('احجزي حصتكِ الأولى','Book your first lesson')+lxI('arrow','flip')+'</a><a class="lx-btn alt" href="#v-dict">'+T('ابدئي التعلّم','Start learning')+'</a></div></div>'
+ +'<div class="lx-visual" data-r>'+lxCourt('ten')+lxI('gem','lx-gem')+'<span class="lx-tag"><i></i>'+T('ملعب صلب · ٢٣٫٧٧ م','Hard court · 23.77 m')+'</span></div></section>'
+ +'<section class="lx-sec"><div class="lx-head"><div><p class="lx-kicker">'+T('اختاري لعبتكِ','Choose your sport')+'</p><h2>'+T('رياضتان، وملعبٌ واحد','Two sports, one court')+'</h2></div></div><div class="lx-sports">'
+ +'<a class="lx-sport" href="#v-rules" data-act="sport" data-sport="tennis" data-r><div class="pic" style="background:var(--lx-blue)">'+lxCourt('ten').replace('class="lx-court"','')+'</div><div class="tx"><div><b>'+T('التنس','Tennis')+'</b><small>'+T('ضربات وقوانين ومسكات','Strokes, rules and grips')+'</small></div><span class="lx-arrow">'+lxI('arrow')+'</span></div></a>'
+ +'<a class="lx-sport" href="#v-rules" data-act="sport" data-sport="badminton" data-r><div class="pic" style="background:var(--lx-grass)">'+lxCourt('bad').replace('class="lx-court"','')+'</div><div class="tx"><div><b>'+T('الريشة الطائرة','Badminton')+'</b><small>'+T('سرعة وحركة ومتعة','Speed, footwork and fun')+'</small></div><span class="lx-arrow">'+lxI('arrow')+'</span></div></a></div></section>'
+ +'<section class="lx-sec"><div class="lx-head"><div><p class="lx-kicker">'+T('دليل اللاعبة','The player’s guide')+'</p><h2>'+T('تعلّمي','Learn')+'</h2><p>'+T('ثمانية أبواب قصيرة، اقرئيها بالترتيب أو ابدئي بما يهمّكِ.','Eight short chapters. Read them in order or start where you like.')+'</p></div></div><div class="lx-grid">'
+ +L.map(function(x,k){return '<a class="lx-tile" href="#'+x[0]+'" style="--c:var('+x[2]+')" data-r><span class="ic">'+lxI(x[1])+'</span><b>'+T(x[3],x[4])+'</b><span>'+T(x[5],x[6])+'</span></a>'}).join('')+'</div></section>'
+ +'<section class="lx-sec"><a class="lx-feature" href="#v-motion" data-r><div><p class="lx-kicker">'+T('جديد','New')+'</p><h3>'+T('مختبر الحركة','Motion Lab')+'</h3><p>'+T('فورهاند، باكهاند، فولي، إرسال وحركة القدمين.. كل ضربة مقسّمة إلى مراحل واضحة.','Forehand, backhand, volley, serve and footwork, each stroke broken into clear stages.')+'</p>'
+ +'<div class="chips"><span><i style="background:var(--lx-clay)"></i>'+T('فورهاند','Forehand')+'</span><span><i style="background:var(--lx-blue)"></i>'+T('باكهاند','Backhand')+'</span><span><i style="background:var(--lx-grass)"></i>'+T('إرسال','Serve')+'</span><span><i style="background:var(--lx-green)"></i>'+T('فولي','Volley')+'</span></div></div>'
+ +'<svg class="lx-path" viewBox="0 0 320 160" aria-hidden="true"><path d="M10 130C60 130 70 40 120 60S180 140 230 90 290 30 310 30" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="4 6"/><g><circle cx="10" cy="130" r="7" fill="#C4744A"/><circle cx="120" cy="60" r="7" fill="#4F86B4"/><circle cx="230" cy="90" r="7" fill="#6E9A4E"/><circle cx="310" cy="30" r="7" fill="#3F7B55"/></g></svg></a></section>'
+ +'<section class="lx-sec"><div class="lx-coach" data-r><div class="mark">'+lxI('gem')+'</div><div><p class="lx-kicker">'+T('مدرّبتكِ','Your coach')+'</p><h2>'+T('أهلًا بكِ، أنا الجوهرة','Hello, I’m Aljawhara')+'</h2><p style="color:#6E5A62;margin:0">'+T('مدرّبة مستقلة، أحبّ أن أرى كل لاعبة تتقدّم بخطواتٍ واضحة وتستمتع باللعب.','An independent coach who loves watching every player grow with clear steps and real joy.')+'</p>'
+ +'<div class="lx-creds"><div><b>ITF</b><span>'+T('٤ شهادات دورات تدريب من الاتحاد الدولي للتنس','4 ITF coaching course certificates')+'</span></div><div><b>SBF</b><span>'+T('حكم ريشة طائرة معتمدة من الاتحاد السعودي','Certified badminton referee, Saudi federation')+'</span></div></div></div></div></section>'
+ +'<section class="lx-sec"><div class="lx-head"><div><p class="lx-kicker">'+T('التدريب الشخصي','Private coaching')+'</p><h2>'+T('أسعار الحصص','Lesson prices')+'</h2><p>'+T('خطة لمستواكِ، ومتابعة بعد كل حصة، ومنصتكِ الخاصة.','A plan for your level, notes after every lesson, and your own platform.')+'</p></div></div>'
+ +'<div class="lx-perks">'+[['fit','برنامج اللياقة الكامل','Full fitness programme','ستة أيام للساعد والكتف والجذع والرجلين','Six days for forearm, shoulder, core and legs'],['notes','ملاحظاتي لكِ بعد كل حصة','My notes after each lesson','ما أتقنتِه، وما نعمل عليه في الحصة القادمة','What you mastered and what comes next'],['cal','جدول حصصكِ','Your schedule','مواعيدكِ مع تذكيرٍ قبلها، وتقدّم باقتكِ','Your sessions, reminders and package progress']].map(function(x){return '<div data-r><span class="ic">'+lxI(x[0])+'</span><div><b>'+T(x[1],x[2])+'</b><span>'+T(x[3],x[4])+'</span></div></div>'}).join('')+'</div>'
+ +'<div class="lx-prices">'+[['لاعبة واحدة','1 player',150],['لاعبتان','2 players',200],['٣ لاعبات','3 players',250],['٤ لاعبات','4 players',300]].map(function(x,k){return '<div class="lx-price'+(k===3?' best':'')+'" data-r><small>'+T(x[0],x[1])+'</small><b>'+(LANG==='en'?x[2]:String(x[2]).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}))+'</b><small>'+T('ريال / ساعة','SAR / hour')+'</small></div>'}).join('')+'</div>'
+ +'<div class="lx-note"><span><i></i>'+T('الكرات عليّ','Balls are on me')+'</span><span><i></i>'+T('أجرة الملعب على اللاعبات','Court fee is shared by players')+'</span><span><i></i>'+T('الحصة ساعة كاملة','Each lesson is a full hour')+'</span></div>'
+ +'<p style="text-align:center;margin:0"><a class="lx-btn" href="'+book+'" target="_blank" rel="noopener">'+T('احجزي معي','Book with me')+lxI('arrow','flip')+'</a></p>'
+ +'<ol class="lx-steps">'+[['راسليني على واتساب بالرياضة والأوقات المناسبة لكِ','Message me on WhatsApp with your sport and times'],['نتفق معًا على الموعد والملعب','We agree on the time and court'],['أؤكّد حجزكِ بعد التحويل','I confirm after the transfer'],['تُفتح لكِ «منصتي» بمواعيدكِ وبرنامجكِ','Your platform opens with your plan']].map(function(x){return '<li>'+T(x[0],x[1])+'</li>'}).join('')+'</ol></section>'
+ +'<section class="lx-sec"><div class="lx-head"><div><p class="lx-kicker">'+T('قبل أن تبدئي','Before you start')+'</p><h2>'+T('أسئلة شائعة','Questions')+'</h2></div></div><div class="lx-faq">'
+ +[['كيف أحجز أول حصة؟','How do I book my first lesson?','راسليني على واتساب بالرياضة والأوقات المناسبة لكِ، ونتفق معًا على الموعد والملعب.','Message me on WhatsApp with your sport and times, and we agree on the time and court together.'],
+   ['هل أقدر ألعب مع صديقاتي؟','Can I play with friends?','نعم، حتى ٤ لاعبات في الحصة، وكلما زاد العدد قلّ السعر على كل واحدة.','Yes, up to 4 players per lesson, and the price per player drops as the group grows.'],
+   ['كم مدة الحصة؟','How long is a lesson?','ساعة كاملة، والكرات عليّ، وأجرة الملعب على اللاعبات.','A full hour. Balls are on me; the court fee is shared by players.'],
+   ['متى يتأكد حجزي؟','When is my booking confirmed?','بعد التحويل، ولا يُعدّ الطلب مؤكدًا قبل ذلك.','After the transfer; requests are not confirmed before that.'],
+   ['كم مدة صلاحية الباقة؟','How long is a package valid?','تُستكمل الحصص خلال ٣ أشهر من تاريخ الدفع.','Lessons are completed within 3 months of payment.'],
+   ['كيف أدخل «منصتي»؟','How do I enter my platform?','بعد تأكيد حجزكِ تصلكِ رسالة فيها رابط المنصة، وتدخلين برقم جوالكِ.','After your booking is confirmed you receive the link and sign in with your phone number.']].map(function(x){return '<details><summary>'+T(x[0],x[1])+'</summary><p>'+T(x[2],x[3])+'</p></details>'}).join('')+'</div></section>'
+ +'</div>';
  return h;
 }
 
@@ -633,11 +839,12 @@ function vCourts(){var C=PUB.pubCourts||[];var h='<h2>ملاعب الرياض</h
  if(!C.length)return h+'<div class="card tint-sand">نُجهّز قائمة الملاعب، وستكون هنا قريبًا بإذن الله 📍</div>';
  return h+C.map(function(c){var u=safeUrl(c.link);return '<div class="card"><div class="row" style="justify-content:space-between"><h3>'+esc(c.name)+'</h3>'+(c.kind?'<span class="chip tennis">'+esc(c.kind)+'</span>':'')+'</div>'+[['📍',c.area],['🕐',c.hours],['💰',c.price]].filter(function(x){return x[1]}).map(function(x){return '<p class="muted" style="margin:4px 0">'+x[0]+' '+esc(x[1])+'</p>'}).join('')+(u?'<a class="btn sm ghost" href="'+esc(u)+'" target="_blank" rel="noopener">الموقع على الخريطة</a>':'')+'</div>'}).join('')}
 function visitorHTML(r){
- var top='<div class="vtop"><a href="#" class="sig" dir="ltr">Jewel Plays</a><a class="vin-btn" href="#login">منصتي ←</a></div>';
+ var top='<div class="lx">'+lxBar()+'</div>';
  var sub={'v-dict':gDict,'v-rules':gRules,'v-grips':gGrips,'v-gear':gGear,'v-courts':vCourts,'v-surf':gSurf,'v-fit':vFit}[r];
  if(r==='v-motion')return '<div class="vz">'+top+'<a class="backl" href="#v">→ ملعب Jewel</a>'+mlHTML()+'<footer>Jewel Plays by Coach Jojo</footer></div>';
  var body=sub?('<a class="backl" href="#v">→ ملعب Jewel</a>'+sub()+vTrainCard()):vHome();
- return '<div class="vz">'+top+body+'<footer>Jewel Plays by Coach Jojo · المعلومات هنا عامة ومبسّطة 🤍</footer></div>';
+ var foot='<div class="lx" data-noi18n><div class="lx-foot"><a href="#" class="lx-brand" dir="ltr">'+lxI('gemS')+'<span>Jewel Plays</span></a><span>'+T('المعلومات هنا عامة ومبسّطة','General, simplified information')+' · by Coach Jojo</span></div></div>';
+ return '<div class="vz'+(sub?'':' vzh')+'">'+top+body+foot+'</div>';
 }
 function landingHTML(){
  var book=coachWa('أهلًا كوتش الجوهرة 🤍\nأرغب في حجز حصة تجربة.\nالاسم: \nالرياضة (تنس / ريشة): \nعددنا: \nالأوقات المناسبة لي: ');
@@ -1106,7 +1313,7 @@ function publish0(){
 function buildDoc(state){
  var SC='<'+'/script>',json=JSON.stringify(state).replace(/</g,'\\u003c');
  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>'+
- '<title>منصة Jewel Plays</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap">\n<style id="jp-style">'+STYLE+'</style>\n<main class="wrap" id="app"></main>\n<script type="application/json" id="jp-state">'+json+SC+'\n<script id="jp-js">'+JS+SC+'\n</body></html>';
+ '<title>منصة Jewel Plays</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=El+Messiri:wght@500;600;700&family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap">\n<style id="jp-style">'+STYLE+'</style>\n<main class="wrap" id="app"></main>\n<script type="application/json" id="jp-state">'+json+SC+'\n<script id="jp-js">'+JS+SC+'\n</body></html>';
 }
 
 /* ---------- events ---------- */
