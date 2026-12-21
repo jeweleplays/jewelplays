@@ -267,15 +267,13 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  .ml-focus{display:flex;gap:5px;background:var(--ml-tint);padding:4px;border-radius:14px;margin:14px 0 20px}.ml-focus button{flex:1;background:transparent;border:0;border-radius:11px;color:var(--ml-ink);font:inherit;font-size:13px;min-height:44px;padding:8px 4px}
  .ml-focus button[aria-pressed="true"]{color:var(--ml-dark);background:white;box-shadow:0 2px 7px #4a263214;font-weight:700}
  .ml-visual{aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:18px;background:var(--ml-accent);display:grid;place-items:center;touch-action:pan-y;user-select:none;isolation:isolate}
- .ml-visual[data-photo="true"]{background:#243a2b}
- .ml-visual img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
  .ml-visual .ml-stage-number{font:700 clamp(68px,17vw,130px)/.9 "DM Sans",sans-serif;letter-spacing:-.08em;color:rgba(255,255,255,.92);margin:0}
  .ml-visual .ml-placeholder{display:grid;place-items:center;gap:11px;min-width:0;padding:16px;text-align:center;position:relative}
  .ml-visual .ml-placeholder span{font-size:clamp(14px,3.7vw,20px);font-weight:600;line-height:1.35;color:#fff;text-shadow:0 1px 4px #0007}
  .ml-visual[data-photo="false"]:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,#0002,transparent 55%,#0002);pointer-events:none}
- .ml-photo-badge{position:absolute;inset-block-end:9px;inset-inline-start:10px;background:#241c23c9;color:#fff;border-radius:10px;padding:4px 10px;font-size:12px}
- .ml-credit{font-size:11px;line-height:1.5;margin:7px 0 0;color:var(--ml-muted);overflow-wrap:anywhere}
- .ml-credit a{color:var(--ml-dark);text-decoration:underline}
+ .ml-visual .ml-placeholder{gap:6px;padding:12px}
+ .ml-visual .ml-stage-number{font-size:clamp(40px,12vw,96px)}
+ .ml-visual .ml-coming{display:inline-block;background:var(--ml-tint);color:var(--ml-dark);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;line-height:1.4}
  .ml-stage{margin:20px 0 18px;min-height:124px}.ml-count{font-size:13px;color:var(--ml-dark);font-weight:700}
  .ml-stage h3{font-size:26px;line-height:1.35;margin:7px 0 8px;color:#4A2632}
  .ml-stage p{font-size:16px;margin:0;line-height:1.8}
@@ -629,9 +627,6 @@ var ML_PATTERN={
  'Step Down / Short Ball':['خطوة للأمام نحو الكرة القصيرة مع ضبط المسافة.','Step down / short ball: step forward and manage spacing.'],
  'Serve & Split':['الهبوط بعد الإرسال ثم العودة لوقفة الاستعداد.','Serve & split: land after the serve, then reset.']
 };
-var ML_PHOTO_MAP={serveBasic:[1,2,3,4,5,6,7,8],serveSplit:[1,2,3,5,6,7,8]};
-var ML_SOURCE='https://commons.wikimedia.org/wiki/File:Jessica_Pegula_vs._Leylah_Fernandez_(2026_US_Open)_-_07.webm';
-var ML_LICENSE='https://creativecommons.org/licenses/by-sa/4.0/';
 var mlCat='fore',mlLesson=0,mlFrame=0,mlMode='stroke',mlSwipe=null,mlDetails={};
 function mlText(ar,en){return LANG==='en'?en:ar}
 function mlIsRoute(){return route()==='v-motion'||route()==='motion'}
@@ -644,8 +639,8 @@ function mlRevealSelected(){
 }
 function mlKeys(){var d=ML_LESSONS[mlLesson];return mlMode==='feet'?d.feet:d.stages}
 function mlFill(len){return len>1?mlFrame/(len-1)*100:0}
-function mlVisualHTML(d,w){var n=ML_PHOTO_MAP[d.id]&&ML_PHOTO_MAP[d.id][mlFrame],title=w[LANG==='en'?2:0],num=String(mlFrame+1).padStart(2,'0');
- return '<div class="ml-visual" data-photo="'+!!n+'" aria-label="'+esc(title)+'">'+(n?'<img draggable="false" src="assets/motion/serve-'+n+'.webp" alt="'+esc(mlText('ليلى فرنانديز — ','Leylah Fernandez — ')+title)+'"><span class="ml-photo-badge">'+mlText('لقطة حقيقية','Match still')+' · '+num+'</span>':'<div class="ml-placeholder"><b class="ml-stage-number" aria-hidden="true">'+num+'</b><span>'+esc(title)+'</span></div>')+'</div>'+(n?'<p class="ml-credit">'+mlText('ليلى فرنانديز × جيسيكا بيغولا، أمريكا المفتوحة 2026. تصوير: ','Leylah Fernandez vs Jessica Pegula, US Open 2026. Video: ')+'Oleg Yunakov · <a href="'+ML_SOURCE+'" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="'+ML_LICENSE+'" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · '+mlText('إطار مستخرج ومقصوص','Extracted and cropped frame')+'</p>':'')}
+function mlVisualHTML(d,w){var title=w[LANG==='en'?2:0],num=String(mlFrame+1).padStart(2,'0'),soon=mlText('الرسم قادم قريبًا','Illustration coming soon');
+ return '<div class="ml-visual" data-photo="false" aria-label="'+esc(title+' · '+soon)+'"><div class="ml-placeholder"><b class="ml-stage-number" aria-hidden="true">'+num+'</b><span>'+esc(title)+'</span><small class="ml-coming">'+esc(soon)+'</small></div></div>'}
 function mlDetail(id,title,body,initial){var open=Object.prototype.hasOwnProperty.call(mlDetails,id)?mlDetails[id]:initial;
  return '<details class="ml-detail'+(id==='video'?' ml-video':'')+'" data-ml-detail="'+id+'"'+(open?' open':'')+'><summary>'+esc(title)+'</summary><div class="ml-detail-body">'+body+'</div></details>'}
 function mlHTML(){
@@ -661,7 +656,7 @@ function mlHTML(){
  var v=ML_VIDEOS[d.video],ex=d.example&&ML_VIDEOS[d.example],li=en?1:0;
  function videoLink(x,example){return '<a href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer"><span class="ml-play" aria-hidden="true">▶</span><span><b>'+esc(x[en?3:2])+'</b><small>'+esc(x[0])+' · '+(example?mlText('مثال مباراة','Match example'):mlText('شرح بالإنجليزية · المصدر الأصلي','English · original publisher'))+'</small></span></a>'}
  out+='<div class="ml-guide">'+mlDetail('grip',mlText('المسكة','Grip'),'<p>'+esc(d.grip[li])+'</p><a href="'+(mlMember()?'#grips':'#v-grips')+'">'+mlText('دليل المسكات','Grip guide')+'</a>',true)+mlDetail('errors',mlText('٣ أخطاء شائعة','3 common mistakes'),'<ol>'+d.errors[li].map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ol>',desktop)+mlDetail('practice',mlText('جرّبي هذا التمرين','Try this drill'),'<p>'+esc(d.drill[li])+'</p>',desktop)+mlDetail('video',mlText('شاهدي الشرح','Watch the lesson'),videoLink(v,false)+(ex?videoLink(ex,true):''),desktop)+'</div>';
- out+='<p class="ml-foot">'+mlText('المراحل إرشادات تدريبية عامة وليست عدد خطوات ثابتًا في المباراة. اللوحات الرقمية ليست صورًا للاعبات، والفيديوهات تفتح عند أصحابها الأصليين.','Stages are general coaching cues, not a fixed step count in a match. Numbered panels are not player photographs; videos open with their original publishers.')+'</p></section>';return out
+ out+='<p class="ml-foot">'+mlText('المراحل إرشادات تدريبية عامة وليست عدد خطوات ثابتًا في المباراة. رسومات شخصية Jewel ستُضاف بعد اعتمادها، والفيديوهات تفتح عند أصحابها الأصليين.','Stages are general coaching cues, not a fixed step count in a match. Jewel character illustrations will be added after approval; videos open with their original publishers.')+'</p></section>';return out
 }
 function mlSyncStage(){
  var panel=app.querySelector('.ml-panel');if(!panel)return;
