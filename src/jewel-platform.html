@@ -524,6 +524,27 @@ html[lang=en] #app h1,html[lang=en] #app h2{font-family:'Cormorant Garamond',Geo
 #app .hero{background:var(--lx-ink)!important;color:#F6EDE7!important;border-radius:22px}
 #app .hero *{color:inherit}
 #app .hero .hero-k{color:#E7A9BA!important}
+
+.mx{position:relative;margin:6px 0 26px}
+.mx-stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:12px;padding-block:12px}
+.mx-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mx-k{font-family:'El Messiri','IBM Plex Sans Arabic',serif;font-weight:600;font-size:clamp(18px,2.4vw,24px);color:#2E1F25}
+.mx-score{background:#2E1F25;color:#fff;border-radius:12px;padding:6px 14px;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;letter-spacing:.04em;direction:ltr}
+.mx-score b{font-weight:600}
+.mx-stage{position:relative;border-radius:24px;overflow:hidden;background:var(--mx);transition:background-color .5s ease;aspect-ratio:1/1;max-height:58svh;width:100%;margin-inline:auto;box-shadow:0 24px 48px -30px rgba(46,31,37,.55)}
+.mx-img{position:absolute;inset:0;background-size:300% 200%;background-repeat:no-repeat}
+.mx-dots{position:absolute;inset-inline:14px;bottom:12px;display:flex;gap:5px}
+.mx-dots i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.35)}
+.mx-dots i.on{background:#fff}
+.mx-cap{position:relative;min-height:124px;overflow:hidden}
+.mx-capin{position:absolute;inset:0;background:#fff;border:1px solid #E7DBD1;border-radius:18px;padding:14px 16px;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .45s ease}
+.mx-capin b{display:block;font-size:17px;color:#2E1F25;margin-bottom:4px}
+.mx-capin span{font-size:14.5px;color:#6E5A62;line-height:1.7}
+.mx-capin.mx-in{transform:translateY(100%);opacity:0}
+.mx-capin.mx-out{transform:translateY(-60%);opacity:0}
+.mx-hint{text-align:center;font-size:12.5px;color:#86707A;margin:0}
+@media (min-width:861px){.mx-stage{max-width:520px}}
+@media (prefers-reduced-motion:reduce){.mx-capin,.mx-stage{transition:none}}
 </style>
 <link rel="stylesheet" href="courts-directory.css">
 <main class="wrap" id="app"></main>
@@ -728,6 +749,7 @@ function render(){
  lxWordmarkStatus();
  try{initScrolly()}catch(e){}
  try{lxReveal()}catch(e){}
+ try{initMatch()}catch(e){}
  if(mlIsRoute())mlRevealSelected();
 }
 function headerHTML(t,sub){return '<header class="lxh"><a href="#" class="lx-brand" dir="ltr" data-noi18n>'+lxI('gemS')+'<span>Jewel Plays</span></a><h1>'+esc(t)+'</h1>'+(sub?'<p class="lead">'+esc(sub)+'</p>':'')+'</header>'}
@@ -933,12 +955,53 @@ function mlVisualHTML(d,w){var title=w[LANG==='en'?2:0],num=mlDigits(String(mlFr
  return '<div class="ml-visual" data-photo="false" aria-label="'+esc(title+' · '+soon)+'"><div class="ml-placeholder"><b class="ml-stage-number" aria-hidden="true">'+num+'</b><span>'+esc(title)+'</span><small class="ml-coming">'+esc(soon)+'</small></div></div>'}
 function mlDetail(id,title,body,initial){var open=Object.prototype.hasOwnProperty.call(mlDetails,id)?mlDetails[id]:initial;
  return '<details class="ml-detail'+(id==='video'?' ml-video':'')+'" data-ml-detail="'+id+'"'+(open?' open':'')+'><summary>'+esc(title)+'</summary><div class="ml-detail-body">'+body+'</div></details>'}
+
+/* ---------- نقطة كاملة مع جويل (match story) ---------- */
+var MX_STEPS=[
+ {b:'serve-flat',f:[0,1],c:'#6E9A4E',k:'serve',ar:['الإرسال: الاستعداد','قفي جانبيًا خلف الخط، والمسكة قارّية، وعيناكِ على مكان الرمية.'],en:['Serve: set up','Stand side-on behind the line, continental grip, eyes on the toss spot.']},
+ {b:'serve-kick',f:[2],c:'#6E9A4E',k:'serve',ar:['الإرسال: وضعية الكأس','ارمي الكرة أعلى قليلًا من مدى ذراعكِ، واثني ركبتيكِ لتخزّني القوة.'],en:['Serve: trophy position','Toss a little above your reach and bend your knees to load.']},
+ {b:'serve-flat',f:[3,4],c:'#6E9A4E',k:'serve',ar:['الإرسال: الضربة','اصعدي إلى الكرة واضربيها في أعلى نقطة، ثم انزلي داخل الملعب.'],en:['Serve: contact','Reach up, hit at the highest point, then land inside the court.']},
+ {b:'serve-split-step',f:[3,4,5],c:'#C25E77',k:'move',ar:['الخطوة الانقسامية','قفزة صغيرة لحظة ضرب المنافسة للكرة، فتكونين جاهزة لأي اتجاه.'],en:['Split step','A small hop as your opponent hits, ready for any direction.']},
+ {b:'forehand-topspin',f:[1,2,3,4],c:'#C4744A',k:'fh',ar:['الفورهاند من الخط الخلفي','دوّري كتفيكِ مبكرًا، واضربي أمام جسمكِ من الأسفل إلى الأعلى.'],en:['Baseline forehand','Turn your shoulders early and swing low to high in front of you.']},
+ {b:'recovery-ready',f:[1,2],c:'#C25E77',k:'move',ar:['العودة إلى الوسط','بعد كل ضربة ارجعي بخطوات جانبية إلى منتصف الخط.'],en:['Recover to the middle','After every shot, side-step back to the centre.']},
+ {b:'backhand-defensive',f:[1,3,4],c:'#4F86B4',k:'bh',ar:['باكهاند دفاعي','الكرة بعيدة: انطلقي، وانزلي بجسمكِ، وأعيديها عالية وعميقة.'],en:['Defensive backhand','Wide ball: push off, get low, send it back high and deep.']},
+ {b:'backhand-short-ball',f:[1,3,4],c:'#4F86B4',k:'bh',ar:['كرة قصيرة؟ تقدّمي','الكرة قصيرة: تقدّمي واضربيها وأنتِ ماشية نحو الشبكة.'],en:['Short ball? Move in','Short ball: step in and hit it on the way to the net.']},
+ {b:'forehand-volley',f:[2,3,4],c:'#3F7B55',k:'volley',ar:['الفولي عند الشبكة','ضربة قصيرة بلا أرجحة: المضرب أمامكِ، وادفعي الكرة بخطوة للأمام.'],en:['Volley at the net','No backswing: racket in front, punch the ball with a step forward.']},
+ {b:'smash',f:[1,2,3,4],c:'#3F7B55',k:'smash',ar:['السماش','كرة عالية: أشيري إليها بيدكِ، ثم اضربيها من فوق رأسكِ بقوة.'],en:['Smash','High ball: point at it, then hit it hard above your head.']},
+ {b:'split-step',f:[0],c:'#8E3A52',k:'win',ar:['النقطة لكِ!','هذه نقطة كاملة، ولكل ضربة فيها درس في المختبر تحت.'],en:['Your point!','That was a full point. Every shot in it has its own lesson below.']}];
+var MX_FR=[];MX_STEPS.forEach(function(st,i){st.f.forEach(function(f){MX_FR.push({s:i,b:st.b,f:f})})});
+function mxPos(f){return (f%3)*50+'% '+(Math.floor(f/3)*100)+'%'}
+function matchHTML(){var en=LANG==='en',st=MX_STEPS[0];
+ return '<section class="mx" data-noi18n style="height:'+(MX_FR.length*38+60)+'vh"><div class="mx-stick">'
+ +'<div class="mx-top"><span class="mx-k">'+mlText('نقطة كاملة مع جويل','A full point with Jewel')+'</span><span class="mx-score" aria-live="polite"><b class="mx-s1">0</b> – <b class="mx-s2">0</b></span></div>'
+ +'<div class="mx-stage" style="--mx:'+st.c+'"><div class="mx-img" style="background-image:url(assets/motion/'+st.b+'-board.webp);background-position:'+mxPos(st.f[0])+'"></div>'
+ +'<div class="mx-dots">'+MX_STEPS.map(function(x,i){return '<i style="--d:'+x.c+'"'+(i===0?' class="on"':'')+'></i>'}).join('')+'</div></div>'
+ +'<div class="mx-cap"><div class="mx-capin"><b>'+esc(en?st.en[0]:st.ar[0])+'</b><span>'+esc(en?st.en[1]:st.ar[1])+'</span></div></div>'
+ +'<p class="mx-hint">'+mlText('اسحبي للأسفل لتلعبي النقطة','Scroll to play the point')+'</p></div></section>';
+}
+var mxLast=-1,mxRaf=0;
+function mxUpdate(){mxRaf=0;var sec=document.querySelector('.mx');if(!sec)return;var r=sec.getBoundingClientRect(),vh=innerHeight,tot=r.height-vh;if(tot<=0)return;
+ var p=Math.min(1,Math.max(0,-r.top/tot)),i=Math.min(MX_FR.length-1,Math.floor(p*MX_FR.length));if(i===mxLast)return;
+ var prev=mxLast>=0?MX_FR[mxLast].s:-1;mxLast=i;var fr=MX_FR[i],st=MX_STEPS[fr.s],en=LANG==='en';
+ var stage=sec.querySelector('.mx-stage'),img=sec.querySelector('.mx-img');stage.style.setProperty('--mx',st.c);
+ img.style.backgroundImage='url(assets/motion/'+fr.b+'-board.webp)';img.style.backgroundPosition=mxPos(fr.f);
+ [].forEach.call(sec.querySelectorAll('.mx-dots i'),function(d,k){d.classList.toggle('on',k<=fr.s)});
+ sec.querySelector('.mx-s1').textContent=fr.s===MX_STEPS.length-1?(en?'15':'١٥'):(en?'0':'٠');
+ if(prev!==fr.s){var cap=sec.querySelector('.mx-cap'),old=cap.querySelector('.mx-capin'),nw=document.createElement('div');nw.className='mx-capin mx-in';
+  var b=document.createElement('b');b.textContent=en?st.en[0]:st.ar[0];var sp=document.createElement('span');sp.textContent=en?st.en[1]:st.ar[1];nw.appendChild(b);nw.appendChild(sp);
+  if(old){old.classList.add('mx-out');setTimeout(function(){if(old.parentNode)old.parentNode.removeChild(old)},420)}cap.appendChild(nw);requestAnimationFrame(function(){requestAnimationFrame(function(){nw.classList.remove('mx-in')})})}
+}
+function initMatch(){mxLast=-1;if(!document.querySelector('.mx'))return;
+ MX_STEPS.forEach(function(st){var im=new Image();im.src='assets/motion/'+st.b+'-board.webp'});
+ if(!window.__mxBound){window.__mxBound=1;addEventListener('scroll',function(){if(!mxRaf)mxRaf=requestAnimationFrame(mxUpdate)},{passive:true});addEventListener('resize',function(){mxLast=-1;mxUpdate()})}
+ [].forEach.call(document.querySelectorAll('.mx .mx-s1,.mx .mx-s2'),function(sc){sc.textContent=LANG==='en'?'0':'٠'});mxUpdate()}
 function mlHTML(){
  var d=ML_LESSONS[mlLesson],en=LANG==='en',keys=mlKeys(),word=ML_WORDS[keys[mlFrame]],label=function(k){return ML_WORDS[k][en?2:0]},out='',desktop=typeof matchMedia==='function'&&matchMedia('(min-width: 601px)').matches;
  out+='<section class="ml" data-group="'+mlCat+'" data-noi18n><h1>'+mlText('مختبر الحركة','Motion Lab')+'</h1><p class="ml-intro">'+mlText('٢٢ مهارة في التنس، من المسكة الأولى إلى الحركة داخل الملعب.','22 tennis skills, from the first grip to movement on court.')+'</p>';
+ out+=matchHTML();
  out+='<div class="ml-tabs" role="group" aria-label="'+mlText('المهارات','Skills')+'">'+ML_CATS.map(function(c){return '<button type="button" data-ml="cat:'+c[0]+'" style="--tab-color:'+c[3]+'" aria-pressed="'+(mlCat===c[0])+'">'+esc(c[en?2:1])+'</button>'}).join('')+'</div>';
  out+='<div class="ml-lessons" role="group" aria-label="'+mlText('الدروس','Lessons')+'">'+mlAvailable().map(function(x){return '<button type="button" data-ml="lesson:'+x.i+'" aria-pressed="'+(mlLesson===x.i)+'"><b>'+esc(mlDigits(x.d[en?'en':'ar']))+'</b><small>'+esc(mlDigits(mlRef(x.d)))+'</small></button>'}).join('')+'</div>';
- out+='<div class="ml-panel"><h2>'+esc(mlDigits(d[en?'en':'ar']))+'</h2><p class="ml-ref">'+esc(mlDigits(mlRef(d)))+'</p>'+(d.pattern&&ML_PATTERN[d.pattern]?'<p class="ml-pattern"><b>'+esc(d.pattern)+'</b> · '+esc(mlDigits(ML_PATTERN[d.pattern][en?1:0]))+'</p>':'');
+ out+='<div class="ml-panel"><h2>'+esc(mlDigits(d[en?'en':'ar']))+'</h2><p class="ml-ref">'+esc(mlDigits(mlRef(d)))+'</p>'+(d.pattern&&ML_PATTERN[d.pattern]?'<p class="ml-pattern">'+esc(mlDigits(ML_PATTERN[d.pattern][en?1:0]))+'</p>':'');
  out+='<div class="ml-focus" role="group" aria-label="'+mlText('محور التركيز','Focus')+'">'+mlBtn('mode:stroke',mlText('المضرب والجسم','Racket & body'),mlMode==='stroke')+mlBtn('mode:feet',mlText('حركة القدمين','Footwork'),mlMode==='feet')+'</div>';
  out+='<div class="ml-theater">'+mlVisualHTML(d,word)+'</div><div class="ml-stage" aria-live="polite"><span class="ml-count">'+mlText('المرحلة ','Stage ')+mlDigits(mlFrame+1)+' / '+mlDigits(keys.length)+'</span><h3>'+esc(mlDigits(word[en?2:0]))+'</h3><p>'+esc(mlDigits(word[en?3:1]))+'</p></div>';
  out+='<div class="ml-progress"><div class="ml-steps" role="group" aria-label="'+mlText('تسلسل الحركة','Motion sequence')+'">'+keys.map(function(k,i){return '<button type="button" data-ml="stage:'+i+'" aria-label="'+esc(mlDigits(i+1)+' · '+mlDigits(label(k)))+'" data-done="'+(i<mlFrame)+'"'+(i===mlFrame?' aria-current="step"':'')+'></button>'}).join('')+'</div><input type="range" dir="'+(en?'ltr':'rtl')+'" data-ml-range="1" min="0" max="'+(keys.length-1)+'" value="'+mlFrame+'" style="--ml-fill:'+mlFill(keys.length)+'%" aria-label="'+mlText('مرحلة الحركة','Motion stage')+'" aria-valuetext="'+esc(mlDigits(label(keys[mlFrame])))+'"><p class="ml-swipe-hint">'+mlText('اسحبي على المسرح أو حرّكي المؤشر بين المراحل.','Swipe the stage or drag the slider to explore.')+'</p></div>';
