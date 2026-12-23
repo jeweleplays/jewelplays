@@ -41,10 +41,10 @@ function cardPhoto(c){
 const row=(label,value,cl='jc-line')=>'<p class="'+cl+'"><b>'+esc(label)+':</b> '+esc(value)+'</p>';
 function compareButton(c){const selected=compare.has(c.id);return '<button type="button" class="jc-compare-btn" data-jc-compare="'+esc(c.id)+'" aria-pressed="'+selected+'">'+esc(selected?t('✓ أزيل من المقارنة','✓ Remove from comparison'):t('+ أضيفيه للمقارنة','+ Add to comparison'))+'</button>';}
 function card(c){
- const ratingSource=val(c,'ratingSource','المصدر غير محدد','Source not specified'),stars=c.rating!=null?'<span class="jc-rating" title="'+esc(ratingSource)+'">★ '+fmt(c.rating)+'</span>':'';
+ const ratingSource=val(c,'ratingSource','المصدر غير محدد','Source not specified'),stars=c.rating!=null?'<span class="jc-rating" title="'+esc(ratingSource)+'"><svg class="jc-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>'+fmt(c.rating)+'</span>':'';
  const social=c.social&&(lang==='en'?c.en?.social:c.social);
  return '<article class="jc-card">'+cardPhoto(c)+'<div class="jc-inner"><div class="jc-title"><div><h3>'+esc(title(c))+'</h3>'+(lang==='ar'&&c.english?'<div dir="ltr" class="jc-en">'+esc(c.english)+'</div>':'')+'</div>'+stars+'</div>'+
- '<p class="jc-line">📍 '+esc(val(c,'area','الرياض','Riyadh'))+'</p><div class="jc-chips">'+(c.sports||[]).map(s=>'<span class="jc-chip">'+esc(word(s))+'</span>').join('')+(c.kind?'<span class="jc-chip sage">'+esc(val(c,'kind'))+'</span>':'')+'</div>'+
+ '<p class="jc-line"><svg class="jc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>'+esc(val(c,'area','الرياض','Riyadh'))+'</p><div class="jc-chips">'+(c.sports||[]).map(s=>'<span class="jc-chip">'+esc(word(s))+'</span>').join('')+(c.kind?'<span class="jc-chip sage">'+esc(val(c,'kind'))+'</span>':'')+'</div>'+
  '<div class="jc-price">'+esc(val(c,'price','السعر غير منشور','Price not published'))+'</div>'+(c.priceNote?'<div class="jc-note">'+esc(val(c,'priceNote','',''))+'</div>':'')+
  row(t('الخصوصية','Privacy'),val(c,'privacy','تحتاج تأكيدًا','Confirm before booking'))+
  '<p class="jc-note">'+esc(t('تقييم الزوار: ','Visitor rating: ')+(c.rating!=null?fmt(c.rating)+' / '+fmt(5)+' · '+fmt(c.reviews)+t(' مراجعة · ',' reviews · ')+ratingSource:t('غير موثق','Not documented')))+'</p>'+
