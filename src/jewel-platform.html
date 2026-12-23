@@ -526,25 +526,36 @@ html[lang=en] #app h1,html[lang=en] #app h2{font-family:'Cormorant Garamond',Geo
 #app .hero .hero-k{color:#E7A9BA!important}
 
 .mx{position:relative;margin:6px 0 26px}
-.mx-stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:12px;padding-block:12px}
-.mx-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.mx-k{font-family:'El Messiri','IBM Plex Sans Arabic',serif;font-weight:600;font-size:clamp(18px,2.4vw,24px);color:#2E1F25}
-.mx-score{background:#2E1F25;color:#fff;border-radius:12px;padding:6px 14px;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;letter-spacing:.04em;direction:ltr}
-.mx-score b{font-weight:600}
-.mx-stage{position:relative;border-radius:24px;overflow:hidden;background:var(--mx);transition:background-color .5s ease;aspect-ratio:1/1;max-height:58svh;width:100%;margin-inline:auto;box-shadow:0 24px 48px -30px rgba(46,31,37,.55)}
-.mx-img{position:absolute;inset:0;background-size:300% 200%;background-repeat:no-repeat}
-.mx-dots{position:absolute;inset-inline:14px;bottom:12px;display:flex;gap:5px}
-.mx-dots i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.35)}
+.mx-stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-block:12px}
+.mx-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.mx-k{display:block;font-family:'El Messiri','IBM Plex Sans Arabic',serif;font-weight:600;font-size:clamp(20px,2.6vw,28px);color:#2E1F25;line-height:1.3}
+.mx-sub{display:block;font-size:13px;color:#86707A}
+.mx-score{display:inline-flex;align-items:center;gap:8px;background:#2E1F25;color:#fff;border-radius:14px;padding:7px 14px;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;direction:ltr;transition:background-color .4s ease,transform .4s cubic-bezier(.16,1,.3,1)}
+.mx-score small{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:.18em;opacity:.7}
+.mx-score i{font-style:normal;opacity:.5}
+.mx-score.mx-won{background:#8E3A52;transform:scale(1.08)}
+.mx-stage{position:relative;border-radius:24px;overflow:hidden;background:var(--mx);transition:background-color .5s ease;aspect-ratio:16/9;width:100%;max-height:62svh;margin-inline:auto;box-shadow:0 26px 50px -30px rgba(46,31,37,.6);isolation:isolate}
+.mx-l{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}
+.mx-l.mx-on{opacity:1}
+.mx-l>div{position:absolute;background-repeat:no-repeat}
+.mx-full>div{inset:0;background-size:cover;background-position:center}
+.mx-panel>div{top:0;bottom:0;left:50%;aspect-ratio:1/1;height:100%;transform:translateX(-50%);background-size:300% 200%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);clip-path:inset(.6% .6% .6% .6%)}
+.mx-panel::after{content:"";position:absolute;inset-inline:0;top:88.3%;height:.7%;background:rgba(255,255,255,.92);z-index:-1}
+.mx-panel>div{z-index:1}
+.mx-map{position:absolute;top:12px;inset-inline-start:12px;width:clamp(34px,6vw,52px);height:auto;z-index:3;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.mx-dot{transition:cx .6s cubic-bezier(.16,1,.3,1),cy .6s cubic-bezier(.16,1,.3,1)}
+.mx-tag{position:absolute;top:14px;inset-inline-end:14px;z-index:3;background:rgba(255,255,255,.94);color:#2E1F25;font-weight:600;font-size:13px;border-radius:999px;padding:5px 12px}
+.mx-dots{position:absolute;inset-inline:14px;bottom:12px;display:flex;gap:5px;z-index:3}
+.mx-dots i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.35);transition:background-color .3s ease}
 .mx-dots i.on{background:#fff}
-.mx-cap{position:relative;min-height:124px;overflow:hidden}
-.mx-capin{position:absolute;inset:0;background:#fff;border:1px solid #E7DBD1;border-radius:18px;padding:14px 16px;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .45s ease}
+.mx-cap{position:relative;min-height:112px;overflow:hidden}
+.mx-capin{position:absolute;inset:0;background:#fff;border:1px solid #E7DBD1;border-inline-start:4px solid var(--mx);border-radius:18px;padding:14px 16px;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .45s ease}
 .mx-capin b{display:block;font-size:17px;color:#2E1F25;margin-bottom:4px}
 .mx-capin span{font-size:14.5px;color:#6E5A62;line-height:1.7}
 .mx-capin.mx-in{transform:translateY(100%);opacity:0}
 .mx-capin.mx-out{transform:translateY(-60%);opacity:0}
-.mx-hint{text-align:center;font-size:12.5px;color:#86707A;margin:0}
-@media (min-width:861px){.mx-stage{max-width:520px}}
-@media (prefers-reduced-motion:reduce){.mx-capin,.mx-stage{transition:none}}
+@media (min-width:861px){.mx-stage{max-width:760px}.mx-cap{max-width:760px;width:100%;margin-inline:auto}.mx-top{max-width:760px;width:100%;margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){.mx-capin,.mx-stage,.mx-l,.mx-dot,.mx-score{transition:none}}
 /* Visitor rules academy: scoped styles, no subscriber changes. */
 .jr{--jr-pink:#C25E77;--jr-deep:#713649;--jr-muted:#805b69;--jr-line:#efdae1;color:#4a2632}.jr h2,.jr h3{color:var(--jr-deep)}.jr-hero{display:grid;grid-template-columns:1fr minmax(100px,44%);gap:12px;align-items:center;background:linear-gradient(140deg,#fbe9ee,#f4cdd8);padding:20px;border-radius:22px;overflow:hidden;margin:12px 0}.jr-hero h2{font-size:clamp(24px,4vw,38px);line-height:1.3;margin:6px 0}.jr-hero p{font-size:15px;margin:0 0 10px}.jr-tag{font:600 12px/1.4 'DM Sans',sans-serif;letter-spacing:.03em;color:var(--jr-deep);background:#fff8fb;padding:4px 10px;border-radius:20px;display:inline-block}.jr-sign{display:flex;align-items:center;gap:5px;color:var(--jr-deep);direction:ltr;width:max-content;max-width:100%;line-height:1}.jr-sign svg{width:24px;height:36px;flex:none}.jr-sign span{display:flex;flex-direction:column;align-items:center}.jr-sign b{font:400 25px/1 'Pinyon Script',cursive;white-space:nowrap}.jr-sign small{font:500 9px/1.5 'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase}.jr-hero .jr-map{transform:rotate(-4deg);transition:transform 200ms ease}.jr-hero:hover .jr-map{transform:rotate(0)}.jr-minilabels{display:flex;justify-content:center;gap:3px;flex-wrap:wrap;direction:ltr}.jr-minilabels button{font:500 11px 'DM Sans',sans-serif;background:#fff9fb;border:1px solid #fff;color:var(--jr-deep);padding:4px 6px;border-radius:8px;min-height:32px}.jr-source{font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;color:var(--jr-muted);margin:10px 0 20px}.jr a{color:var(--jr-deep);text-underline-offset:3px}.jr-card{border:1px solid var(--jr-line);background:#fff;border-radius:20px;padding:16px;margin:12px 0}.jr-maphead{display:flex;justify-content:space-between;align-items:flex-start;gap:7px}.jr-maphead h3{font-size:20px;margin:0}.jr-maphead p{font-size:13px;color:var(--jr-muted);margin:2px 0}.jr-map{display:block;width:100%;height:auto;max-height:250px}.jr-mapbox{background:#faeff2;border-radius:16px;margin:12px 0;padding:5px}.jr-line{fill:none;stroke:white;stroke-width:2;stroke-linecap:round;transition:stroke .2s,stroke-width .2s}.jr-line.sel{stroke:#f9e381;stroke-width:4}.jr-label{font:600 10px 'DM Sans',sans-serif;fill:#713649}.jr-guide{stroke:#713649;stroke-width:1;fill:none}.jr-terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.jr button{font-family:inherit;cursor:pointer}.jr-terms button{border:1px solid var(--jr-line);background:#fff;color:var(--jr-deep);border-radius:10px;padding:8px 3px;line-height:1.3;min-height:48px;min-width:0}.jr-terms button[aria-pressed=true],.jr-filter[aria-pressed=true]{background:#f8e1e7;border-color:#C25E77;color:#713649}.jr-terms button b{display:block;direction:ltr;font:600 12px/1.3 'DM Sans',sans-serif}.jr-terms button small{display:block;margin-top:3px;font-size:12px}.jr-info{background:#fcf3f6;border-radius:12px;padding:12px;margin-top:10px}.jr-info p{margin:4px 0;color:var(--jr-muted);font-size:14px}.jr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.jr-stats div{background:#fffafb;border:1px solid var(--jr-line);border-radius:10px;padding:9px 2px;text-align:center}.jr-stats b{display:block;font:600 17px 'DM Sans',sans-serif;direction:ltr}.jr-stats small{font-size:12px;color:var(--jr-muted)}.jr-tools{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.jr-filter{border:1px solid var(--jr-line);background:#fff;color:#713649;border-radius:999px;padding:7px 12px;font-size:14px;min-height:40px}.jr-search{display:block;width:100%;border:1px solid var(--jr-line);border-radius:12px;background:#fff;padding:10px 12px;margin:8px 0 12px;color:#4a2632;font-size:16px}.jr-progress{background:#f0dfe5;height:6px;border-radius:20px;overflow:hidden}.jr-progress i{display:block;height:100%;background:var(--jr-pink);width:0;transition:width .3s}.jr-list{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.jr-rule{background:#fff;border:1px solid var(--jr-line);border-radius:18px;overflow:hidden}.jr-rule[hidden]{display:none!important}.jr-rule summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px;list-style:none;min-height:92px}.jr-rule summary::-webkit-details-marker{display:none}.jr-rule summary:after{content:'+';margin-inline-start:auto;color:var(--jr-pink);font-size:23px}.jr-rule[open] summary:after{content:'−'}.jr-icon{width:46px;height:46px;flex:none;display:grid;place-items:center;background:#f8e1e7;border-radius:12px;color:#713649}.jr-icon svg{width:27px;height:27px}.jr-rule h3{font-size:16px;margin:2px 0;line-height:1.4}.jr-rule small{font-size:12px;color:var(--jr-muted)}.jr-en{display:block;direction:ltr;text-align:start;font:500 12px 'DM Sans',sans-serif;color:var(--jr-muted)}.jr-body{padding:0 13px 13px}.jr-body p{font-size:15px;margin:9px 0}.jr-scene{background:#f8e9ed;border-radius:10px;position:relative;overflow:hidden}.jr-scene svg{display:block;width:100%;height:auto;max-height:130px}.jr-replay{background:#fff;border:1px solid var(--jr-line);color:var(--jr-deep);border-radius:12px;font-size:12px;padding:5px 9px;margin:5px;min-height:32px}.jr-motion{transform-box:fill-box;transform-origin:center;animation:jrFlight 1.6s ease forwards}.jr-scene[data-motion="2"] .jr-motion{animation-name:jrPulse}.jr-scene[data-motion="3"] .jr-motion{animation-name:jrShift}.jr-scene[data-motion="4"] .jr-motion{animation-name:jrPulse}@keyframes jrFlight{from{transform:translate(-125px,45px)}to{transform:translate(0,0)}}@keyframes jrShift{from{transform:translate(0,-40px)}to{transform:translate(0,0)}}@keyframes jrPulse{0%{opacity:.2;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}.jr-quiz{background:#fcf5f7;border-radius:12px;padding:10px}.jr-quiz strong{font-size:13px}.jr-quiz p{margin:3px 0 7px}.jr-answer,.jr-save{border:1px solid var(--jr-line);background:white;border-radius:9px;color:var(--jr-deep);padding:7px 9px;font-size:14px;margin:2px;min-height:40px}.jr-answer.ok{background:#e1f0e4;border-color:#7eaa87;color:#245539}.jr-answer.no{background:#fae1e7;border-color:#ce889a}.jr-feedback{font-size:13px;margin:7px 0 0;color:#326a46}.jr-ref{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:13px;margin-top:8px;flex-wrap:wrap}.jr-foot{font-size:13px;color:var(--jr-muted);margin:15px 0}.jr-legacy .scourt{max-height:155px;width:100%}.jr-legacy .sstick{max-height:200px}.jr button:focus-visible,.jr summary:focus-visible,.jr input:focus-visible{outline:2px solid #C25E77;outline-offset:2px}.jr-legend-note{font-size:13px;color:var(--jr-muted)}@media(max-width:600px){.jr-hero{padding:13px;gap:7px}.jr-hero h2{font-size:25px}.jr-hero p{font-size:14px}.jr-sign b{font-size:21px}.jr-maphead .jr-sign svg{width:19px}.jr-terms{grid-template-columns:repeat(2,minmax(0,1fr))}.jr-list{grid-template-columns:1fr}.jr-card{padding:12px}.jr-maphead h3{font-size:18px}.jr-stats b{font-size:15px}}@media(prefers-reduced-motion:reduce){.jr *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
@@ -960,45 +971,54 @@ function mlVisualHTML(d,w){var title=w[LANG==='en'?2:0],num=mlDigits(String(mlFr
 function mlDetail(id,title,body,initial){var open=Object.prototype.hasOwnProperty.call(mlDetails,id)?mlDetails[id]:initial;
  return '<details class="ml-detail'+(id==='video'?' ml-video':'')+'" data-ml-detail="'+id+'"'+(open?' open':'')+'><summary>'+esc(title)+'</summary><div class="ml-detail-body">'+body+'</div></details>'}
 
-/* ---------- نقطة كاملة مع جويل (match story) ---------- */
+/* ---------- نقطة كاملة مع جويل (match story v2) ---------- */
 var MX_STEPS=[
- {b:'serve-flat',f:[0,1],c:'#6E9A4E',k:'serve',ar:['الإرسال: الاستعداد','قفي جانبيًا خلف الخط، والمسكة قارّية، وعيناكِ على مكان الرمية.'],en:['Serve: set up','Stand side-on behind the line, continental grip, eyes on the toss spot.']},
- {b:'serve-kick',f:[2],c:'#6E9A4E',k:'serve',ar:['الإرسال: وضعية الكأس','ارمي الكرة أعلى قليلًا من مدى ذراعكِ، واثني ركبتيكِ لتخزّني القوة.'],en:['Serve: trophy position','Toss a little above your reach and bend your knees to load.']},
- {b:'serve-flat',f:[3,4],c:'#6E9A4E',k:'serve',ar:['الإرسال: الضربة','اصعدي إلى الكرة واضربيها في أعلى نقطة، ثم انزلي داخل الملعب.'],en:['Serve: contact','Reach up, hit at the highest point, then land inside the court.']},
- {b:'serve-split-step',f:[3,4,5],c:'#C25E77',k:'move',ar:['الخطوة الانقسامية','قفزة صغيرة لحظة ضرب المنافسة للكرة، فتكونين جاهزة لأي اتجاه.'],en:['Split step','A small hop as your opponent hits, ready for any direction.']},
- {b:'forehand-topspin',f:[1,2,3,4],c:'#C4744A',k:'fh',ar:['الفورهاند من الخط الخلفي','دوّري كتفيكِ مبكرًا، واضربي أمام جسمكِ من الأسفل إلى الأعلى.'],en:['Baseline forehand','Turn your shoulders early and swing low to high in front of you.']},
- {b:'recovery-ready',f:[1,2],c:'#C25E77',k:'move',ar:['العودة إلى الوسط','بعد كل ضربة ارجعي بخطوات جانبية إلى منتصف الخط.'],en:['Recover to the middle','After every shot, side-step back to the centre.']},
- {b:'backhand-defensive',f:[1,3,4],c:'#4F86B4',k:'bh',ar:['باكهاند دفاعي','الكرة بعيدة: انطلقي، وانزلي بجسمكِ، وأعيديها عالية وعميقة.'],en:['Defensive backhand','Wide ball: push off, get low, send it back high and deep.']},
- {b:'backhand-short-ball',f:[1,3,4],c:'#4F86B4',k:'bh',ar:['كرة قصيرة؟ تقدّمي','الكرة قصيرة: تقدّمي واضربيها وأنتِ ماشية نحو الشبكة.'],en:['Short ball? Move in','Short ball: step in and hit it on the way to the net.']},
- {b:'forehand-volley',f:[2,3,4],c:'#3F7B55',k:'volley',ar:['الفولي عند الشبكة','ضربة قصيرة بلا أرجحة: المضرب أمامكِ، وادفعي الكرة بخطوة للأمام.'],en:['Volley at the net','No backswing: racket in front, punch the ball with a step forward.']},
- {b:'smash',f:[1,2,3,4],c:'#3F7B55',k:'smash',ar:['السماش','كرة عالية: أشيري إليها بيدكِ، ثم اضربيها من فوق رأسكِ بقوة.'],en:['Smash','High ball: point at it, then hit it hard above your head.']},
- {b:'split-step',f:[0],c:'#8E3A52',k:'win',ar:['النقطة لكِ!','هذه نقطة كاملة، ولكل ضربة فيها درس في المختبر تحت.'],en:['Your point!','That was a full point. Every shot in it has its own lesson below.']}];
-var MX_FR=[];MX_STEPS.forEach(function(st,i){st.f.forEach(function(f){MX_FR.push({s:i,b:st.b,f:f})})});
-function mxPos(f){return (f%3)*50+'% '+(Math.floor(f/3)*100)+'%'}
-function matchHTML(){var en=LANG==='en',st=MX_STEPS[0];
- return '<section class="mx" data-noi18n style="height:'+(MX_FR.length*38+60)+'vh"><div class="mx-stick">'
- +'<div class="mx-top"><span class="mx-k">'+mlText('نقطة كاملة مع جويل','A full point with Jewel')+'</span><span class="mx-score" aria-live="polite"><b class="mx-s1">0</b> – <b class="mx-s2">0</b></span></div>'
- +'<div class="mx-stage" style="--mx:'+st.c+'"><div class="mx-img" style="background-image:url(assets/motion/'+st.b+'-board.webp);background-position:'+mxPos(st.f[0])+'"></div>'
- +'<div class="mx-dots">'+MX_STEPS.map(function(x,i){return '<i style="--d:'+x.c+'"'+(i===0?' class="on"':'')+'></i>'}).join('')+'</div></div>'
- +'<div class="mx-cap"><div class="mx-capin"><b>'+esc(en?st.en[0]:st.ar[0])+'</b><span>'+esc(en?st.en[1]:st.ar[1])+'</span></div></div>'
- +'<p class="mx-hint">'+mlText('اسحبي للأسفل لتلعبي النقطة','Scroll to play the point')+'</p></div></section>';
+ {sv:[1,2],c:'#6E9A4E',x:40,y:118,ar:['الإرسال: الاستعداد','قفي جانبيًا خلف الخط، والمسكة قارّية، وعيناكِ على مكان الرمية.'],en:['Serve: set up','Stand side-on behind the line, continental grip, eyes on the toss spot.']},
+ {sv:[3,4,5],c:'#6E9A4E',x:40,y:118,ar:['الإرسال: الرمية ووضعية الكأس','ارمي الكرة أعلى قليلًا من مدى ذراعكِ، واثني ركبتيكِ لتخزّني القوة.'],en:['Serve: toss and trophy','Toss a little above your reach and bend your knees to load.']},
+ {sv:[6,7,8],c:'#6E9A4E',x:40,y:116,ar:['الإرسال: الضربة','اصعدي إلى الكرة واضربيها في أعلى نقطة، ثم انزلي داخل الملعب.'],en:['Serve: contact','Reach up, hit at the highest point, then land inside the court.']},
+ {b:'split-step',f:[1,2,3],c:'#C25E77',x:34,y:113,ar:['الخطوة الانقسامية','قفزة صغيرة لحظة ضرب المنافسة للكرة، فتكونين جاهزة لأي اتجاه.'],en:['Split step','A small hop as your opponent hits, ready for any direction.']},
+ {b:'forehand-topspin',f:[1,2,3,4],c:'#C4744A',x:44,y:114,ar:['الفورهاند من الخط الخلفي','دوّري كتفيكِ مبكرًا، واضربي أمام جسمكِ من الأسفل إلى الأعلى.'],en:['Baseline forehand','Turn your shoulders early and swing low to high in front of you.']},
+ {b:'recovery-ready',f:[1,2],c:'#C25E77',x:30,y:114,ar:['العودة إلى الوسط','بعد كل ضربة ارجعي بخطوات جانبية إلى منتصف الخط.'],en:['Recover to the middle','After every shot, side-step back to the centre.']},
+ {b:'backhand-defensive',f:[1,3,4],c:'#4F86B4',x:9,y:112,ar:['باكهاند دفاعي','الكرة بعيدة: انطلقي، وانزلي بجسمكِ، وأعيديها عالية وعميقة.'],en:['Defensive backhand','Wide ball: push off, get low, send it back high and deep.']},
+ {b:'backhand-short-ball',f:[1,3,4],c:'#4F86B4',x:22,y:90,ar:['كرة قصيرة؟ تقدّمي','الكرة قصيرة: تقدّمي واضربيها وأنتِ ماشية نحو الشبكة.'],en:['Short ball? Move in','Short ball: step in and hit it on the way to the net.']},
+ {b:'forehand-volley',f:[2,3,4],c:'#3F7B55',x:34,y:70,ar:['الفولي عند الشبكة','ضربة قصيرة بلا أرجحة: المضرب أمامكِ، وادفعي الكرة بخطوة للأمام.'],en:['Volley at the net','No backswing: racket in front, punch the ball with a step forward.']},
+ {b:'smash',f:[1,2,3,4],c:'#3F7B55',x:30,y:72,ar:['السماش','كرة عالية: أشيري إليها بيدكِ، ثم اضربيها من فوق رأسكِ بقوة.'],en:['Smash','High ball: point at it, then hit it hard above your head.']},
+ {b:'split-step',f:[0],c:'#8E3A52',x:30,y:72,win:1,ar:['النقطة لكِ!','هذه نقطة كاملة، ولكل ضربة فيها درس في المختبر تحت.'],en:['Your point!','That was a full point. Every shot in it has its own lesson below.']}];
+var MX_BG={'split-step':'#AE5867','forehand-topspin':'#BF5E33','recovery-ready':'#AA5465','backhand-defensive':'#43749F','backhand-short-ball':'#43739F','forehand-volley':'#327049','smash':'#3E6E4A'};
+var MX_FR=[];MX_STEPS.forEach(function(st,i){(st.sv||st.f).forEach(function(f){MX_FR.push(st.sv?{s:i,sv:f}:{s:i,b:st.b,f:f})})});
+function mxLayer(fr){if(fr.sv)return {cls:'mx-l mx-full',bg:'',inner:'background-image:url(assets/motion/serve-'+fr.sv+'.webp)'};
+ return {cls:'mx-l mx-panel',bg:MX_BG[fr.b]||'#555',inner:'background-image:url(assets/motion/'+fr.b+'-board.webp);background-position:'+((fr.f%3)*50)+'% '+(Math.floor(fr.f/3)*100)+'%'}}
+function mxSetLayer(el,fr){var L=mxLayer(fr);el.className=L.cls;el.style.backgroundColor=L.bg;el.firstChild.setAttribute('style',L.inner)}
+function mxMap(st){return '<svg class="mx-map" viewBox="-4 -4 68 128" aria-hidden="true"><rect x="0" y="0" width="60" height="120" rx="2" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="1.6"/><path d="M7 0V120M53 0V120M7 27H53M7 93H53M30 27V93" stroke="rgba(255,255,255,.75)" stroke-width="1" fill="none"/><path d="M-3 60H63" stroke="#fff" stroke-width="2.4"/><circle class="mx-dot" cx="'+st.x+'" cy="'+st.y+'" r="5" fill="#E3EE6A" stroke="#2E1F25" stroke-width="1.2"/></svg>'}
+function mxNum(n){return String(n)}
+function matchHTML(){var en=LANG==='en',st=MX_STEPS[0],L=mxLayer(MX_FR[0]);
+ return '<section class="mx" data-noi18n style="height:'+(MX_FR.length*34+60)+'vh"><div class="mx-stick">'
+ +'<div class="mx-top"><div><span class="mx-k">'+mlText('نقطة كاملة مع جويل','A full point with Jewel')+'</span><span class="mx-sub">'+mlText('اسحبي للأسفل وشاهديها تلعب','Scroll and watch her play')+'</span></div><span class="mx-score" aria-live="polite"><small>JEWEL</small><b class="mx-s1">'+mxNum(0)+'</b><i>–</i><b class="mx-s2">'+mxNum(0)+'</b></span></div>'
+ +'<div class="mx-stage" style="--mx:'+st.c+'"><div class="'+L.cls+' mx-on"><div style="'+L.inner+'"></div></div><div class="mx-l"><div></div></div>'
+ +mxMap(st)+'<span class="mx-tag">'+esc(en?st.en[0]:st.ar[0])+'</span>'
+ +'<div class="mx-dots">'+MX_STEPS.map(function(x,i){return '<i'+(i===0?' class="on"':'')+'></i>'}).join('')+'</div></div>'
+ +'<div class="mx-cap"><div class="mx-capin" style="--mx:'+st.c+'"><b>'+esc(en?st.en[0]:st.ar[0])+'</b><span>'+esc(en?st.en[1]:st.ar[1])+'</span></div></div>'
+ +'</div></section>';
 }
 var mxLast=-1,mxRaf=0;
 function mxUpdate(){mxRaf=0;var sec=document.querySelector('.mx');if(!sec)return;var r=sec.getBoundingClientRect(),vh=innerHeight,tot=r.height-vh;if(tot<=0)return;
  var p=Math.min(1,Math.max(0,-r.top/tot)),i=Math.min(MX_FR.length-1,Math.floor(p*MX_FR.length));if(i===mxLast)return;
  var prev=mxLast>=0?MX_FR[mxLast].s:-1;mxLast=i;var fr=MX_FR[i],st=MX_STEPS[fr.s],en=LANG==='en';
- var stage=sec.querySelector('.mx-stage'),img=sec.querySelector('.mx-img');stage.style.setProperty('--mx',st.c);
- img.style.backgroundImage='url(assets/motion/'+fr.b+'-board.webp)';img.style.backgroundPosition=mxPos(fr.f);
+ var stage=sec.querySelector('.mx-stage'),ls=stage.querySelectorAll('.mx-l'),on=stage.querySelector('.mx-l.mx-on')||ls[0],off=on===ls[0]?ls[1]:ls[0];
+ stage.style.setProperty('--mx',st.c);mxSetLayer(off,fr);off.classList.add('mx-on');on.classList.remove('mx-on');
+ var dot=stage.querySelector('.mx-dot');dot.setAttribute('cx',st.x);dot.setAttribute('cy',st.y);
  [].forEach.call(sec.querySelectorAll('.mx-dots i'),function(d,k){d.classList.toggle('on',k<=fr.s)});
- sec.querySelector('.mx-s1').textContent=fr.s===MX_STEPS.length-1?(en?'15':'١٥'):(en?'0':'٠');
- if(prev!==fr.s){var cap=sec.querySelector('.mx-cap'),old=cap.querySelector('.mx-capin'),nw=document.createElement('div');nw.className='mx-capin mx-in';
+ var s1=sec.querySelector('.mx-s1'),won=!!st.win;s1.textContent=mxNum(won?15:0);sec.querySelector('.mx-score').classList.toggle('mx-won',won);
+ if(prev!==fr.s){stage.querySelector('.mx-tag').textContent=en?st.en[0]:st.ar[0];
+  var cap=sec.querySelector('.mx-cap'),old=cap.querySelector('.mx-capin:not(.mx-out)'),nw=document.createElement('div');nw.className='mx-capin mx-in';nw.style.setProperty('--mx',st.c);
   var b=document.createElement('b');b.textContent=en?st.en[0]:st.ar[0];var sp=document.createElement('span');sp.textContent=en?st.en[1]:st.ar[1];nw.appendChild(b);nw.appendChild(sp);
-  if(old){old.classList.add('mx-out');setTimeout(function(){if(old.parentNode)old.parentNode.removeChild(old)},420)}cap.appendChild(nw);requestAnimationFrame(function(){requestAnimationFrame(function(){nw.classList.remove('mx-in')})})}
+  if(old){old.classList.add('mx-out');setTimeout(function(){if(old.parentNode)old.parentNode.removeChild(old)},450)}cap.appendChild(nw);requestAnimationFrame(function(){requestAnimationFrame(function(){nw.classList.remove('mx-in')})})}
 }
 function initMatch(){mxLast=-1;if(!document.querySelector('.mx'))return;
- MX_STEPS.forEach(function(st){var im=new Image();im.src='assets/motion/'+st.b+'-board.webp'});
+ for(var k=1;k<=9;k++){var a=new Image();a.src='assets/motion/serve-'+k+'.webp'}
+ MX_STEPS.forEach(function(st){if(st.b){var im=new Image();im.src='assets/motion/'+st.b+'-board.webp'}});
  if(!window.__mxBound){window.__mxBound=1;addEventListener('scroll',function(){if(!mxRaf)mxRaf=requestAnimationFrame(mxUpdate)},{passive:true});addEventListener('resize',function(){mxLast=-1;mxUpdate()})}
- [].forEach.call(document.querySelectorAll('.mx .mx-s1,.mx .mx-s2'),function(sc){sc.textContent=LANG==='en'?'0':'٠'});mxUpdate()}
+ mxUpdate()}
 function mlHTML(){
  var d=ML_LESSONS[mlLesson],en=LANG==='en',keys=mlKeys(),word=ML_WORDS[keys[mlFrame]],label=function(k){return ML_WORDS[k][en?2:0]},out='',desktop=typeof matchMedia==='function'&&matchMedia('(min-width: 601px)').matches;
  out+='<section class="ml" data-group="'+mlCat+'" data-noi18n><h1>'+mlText('مختبر الحركة','Motion Lab')+'</h1><p class="ml-intro">'+mlText('٢٢ مهارة في التنس، من المسكة الأولى إلى الحركة داخل الملعب.','22 tennis skills, from the first grip to movement on court.')+'</p>';
