@@ -547,7 +547,7 @@ html[lang=en] #app h1,html[lang=en] #app h2{font-family:'Cormorant Garamond',Geo
 .mx-panel>div{top:0;bottom:0;left:50%;aspect-ratio:1/1;height:100%;transform:translateX(-50%);background-size:300% 200%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);clip-path:inset(.6% .6% .6% .6%)}
 .mx-panel::after{content:"";position:absolute;inset-inline:0;top:88.3%;height:.7%;background:rgba(255,255,255,.92);z-index:-1}
 .mx-panel>div{z-index:1}
-.mx-map{position:absolute;top:12px;inset-inline-start:12px;width:clamp(34px,6vw,52px);height:auto;z-index:3;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.mx-map{position:absolute;top:12px;inset-inline-start:12px;width:clamp(38px,6.5vw,58px);height:auto;z-index:3;background:rgba(46,31,37,.32);border-radius:8px;padding:4px;box-sizing:border-box;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
 .mx-dot{transition:cx .6s cubic-bezier(.16,1,.3,1),cy .6s cubic-bezier(.16,1,.3,1)}
 .mx-tag{position:absolute;top:14px;inset-inline-end:14px;z-index:3;background:rgba(255,255,255,.94);color:#2E1F25;font-weight:600;font-size:13px;border-radius:999px;padding:5px 12px}
 .mx-dots{position:absolute;inset-inline:14px;bottom:12px;display:flex;gap:5px;z-index:3}
@@ -1162,17 +1162,17 @@ var MX_STEPS=[
  {sv:[1,2],c:'#6E9A4E',x:40,y:118,ar:['الإرسال: الاستعداد','قفي جانبيًا خلف الخط، والمسكة قارّية، وعيناكِ على مكان الرمية.'],en:['Serve: set up','Stand side-on behind the line, continental grip, eyes on the toss spot.']},
  {sv:[3,4,5],c:'#6E9A4E',x:40,y:118,ar:['الإرسال: الرمية ووضعية الكأس','ارمي الكرة أعلى قليلًا من مدى ذراعكِ، واثني ركبتيكِ لتخزّني القوة.'],en:['Serve: toss and trophy','Toss a little above your reach and bend your knees to load.']},
  {sv:[6,7,8],c:'#6E9A4E',x:40,y:116,ar:['الإرسال: الضربة','اصعدي إلى الكرة واضربيها في أعلى نقطة، ثم انزلي داخل الملعب.'],en:['Serve: contact','Reach up, hit at the highest point, then land inside the court.']},
- {b:'split-step',f:[1,2,3],c:'#C25E77',x:34,y:113,ar:['الخطوة الانقسامية','قفزة صغيرة لحظة ضرب المنافسة للكرة، فتكونين جاهزة لأي اتجاه.'],en:['Split step','A small hop as your opponent hits, ready for any direction.']},
- {b:'forehand-topspin',f:[1,2,3,4],c:'#C4744A',x:44,y:114,ar:['الفورهاند من الخط الخلفي','دوّري كتفيكِ مبكرًا، واضربي أمام جسمكِ من الأسفل إلى الأعلى.'],en:['Baseline forehand','Turn your shoulders early and swing low to high in front of you.']},
- {b:'recovery-ready',f:[1,2],c:'#C25E77',x:30,y:114,ar:['العودة إلى الوسط','بعد كل ضربة ارجعي بخطوات جانبية إلى منتصف الخط.'],en:['Recover to the middle','After every shot, side-step back to the centre.']},
- {b:'backhand-defensive',f:[1,3,4],c:'#4F86B4',x:9,y:112,ar:['باكهاند دفاعي','الكرة بعيدة: انطلقي، وانزلي بجسمكِ، وأعيديها عالية وعميقة.'],en:['Defensive backhand','Wide ball: push off, get low, send it back high and deep.']},
- {b:'backhand-short-ball',f:[1,3,4],c:'#4F86B4',x:22,y:90,ar:['كرة قصيرة؟ تقدّمي','الكرة قصيرة: تقدّمي واضربيها وأنتِ ماشية نحو الشبكة.'],en:['Short ball? Move in','Short ball: step in and hit it on the way to the net.']},
- {b:'forehand-volley',f:[2,3,4],c:'#3F7B55',x:34,y:70,ar:['الفولي عند الشبكة','ضربة قصيرة بلا أرجحة: المضرب أمامكِ، وادفعي الكرة بخطوة للأمام.'],en:['Volley at the net','No backswing: racket in front, punch the ball with a step forward.']},
- {b:'smash',f:[1,2,3,4],c:'#3F7B55',x:30,y:72,ar:['السماش','كرة عالية: أشيري إليها بيدكِ، ثم اضربيها من فوق رأسكِ بقوة.'],en:['Smash','High ball: point at it, then hit it hard above your head.']},
- {b:'split-step',f:[0],c:'#8E3A52',x:30,y:72,win:1,ar:['النقطة لكِ!','هذه نقطة كاملة، ولكل ضربة فيها درس في المختبر تحت.'],en:['Your point!','That was a full point. Every shot in it has its own lesson below.']}];
+ {im:['split-1','split-2','split-3'],c:'#C25E77',x:34,y:113,ar:['الخطوة الانقسامية','قفزة صغيرة لحظة ضرب المنافسة للكرة، فتكونين جاهزة لأي اتجاه.'],en:['Split step','A small hop as your opponent hits, ready for any direction.']},
+ {im:['fh-1','fh-2','fh-3','fh-4'],c:'#C4744A',x:44,y:114,ar:['الفورهاند من الخط الخلفي','دوّري كتفيكِ مبكرًا، واضربي أمام جسمكِ من الأسفل إلى الأعلى.'],en:['Baseline forehand','Turn your shoulders early and swing low to high in front of you.']},
+ {im:['rec-1','rec-2'],c:'#C25E77',x:30,y:114,ar:['العودة إلى الوسط','بعد كل ضربة ارجعي بخطوات جانبية إلى منتصف الخط.'],en:['Recover to the middle','After every shot, side-step back to the centre.']},
+ {im:['bhd-1','bhd-2','bhd-3','bhd-4'],c:'#4F86B4',x:9,y:112,ar:['باكهاند دفاعي','الكرة بعيدة: انطلقي، وانزلي بجسمكِ، وأعيديها عالية وعميقة.'],en:['Defensive backhand','Wide ball: push off, get low, send it back high and deep.']},
+ {im:['app-1','app-2','app-3'],c:'#C4744A',x:22,y:90,ar:['كرة قصيرة؟ تقدّمي','الكرة قصيرة: تقدّمي واضربيها وأنتِ ماشية نحو الشبكة.'],en:['Short ball? Move in','Short ball: step in and hit it on the way to the net.']},
+ {im:['fhv-1','fhv-2','fhv-3'],c:'#3F7B55',x:34,y:70,ar:['الفولي عند الشبكة','ضربة قصيرة بلا أرجحة: المضرب أمامكِ، وادفعي الكرة بخطوة للأمام.'],en:['Volley at the net','No backswing: racket in front, punch the ball with a step forward.']},
+ {im:['smash-1','smash-2','smash-3','smash-4'],c:'#6E9A4E',x:30,y:72,ar:['السماش','كرة عالية: أشيري إليها بيدكِ، ثم اضربيها من فوق رأسكِ بقوة.'],en:['Smash','High ball: point at it, then hit it hard above your head.']},
+ {im:['win-1'],c:'#8E3A52',x:30,y:72,win:1,ar:['النقطة لكِ!','هذه نقطة كاملة، ولكل ضربة فيها درس في المختبر تحت.'],en:['Your point!','That was a full point. Every shot in it has its own lesson below.']}];
 var MX_BG={'split-step':'#AE5867','forehand-topspin':'#BF5E33','recovery-ready':'#AA5465','backhand-defensive':'#43749F','backhand-short-ball':'#43739F','forehand-volley':'#327049','smash':'#3E6E4A'};
-var MX_FR=[];MX_STEPS.forEach(function(st,i){(st.sv||st.f).forEach(function(f){MX_FR.push(st.sv?{s:i,sv:f}:{s:i,b:st.b,f:f})})});
-function mxLayer(fr){if(fr.sv)return {cls:'mx-l mx-full',bg:'',inner:'background-image:url(assets/motion/serve-'+fr.sv+'.webp)'};
+var MX_FR=[];MX_STEPS.forEach(function(st,i){(st.sv||st.im||st.f).forEach(function(f){MX_FR.push(st.sv?{s:i,sv:f}:st.im?{s:i,im:f}:{s:i,b:st.b,f:f})})});
+function mxLayer(fr){if(fr.sv||fr.im)return {cls:'mx-l mx-full',bg:'',inner:'background-image:url(assets/motion/'+(fr.im||('serve-'+fr.sv))+'.webp)'};
  return {cls:'mx-l mx-panel',bg:MX_BG[fr.b]||'#555',inner:'background-image:url(assets/motion/'+fr.b+'-board.webp);background-position:'+((fr.f%3)*50)+'% '+(Math.floor(fr.f/3)*100)+'%'}}
 function mxSetLayer(el,fr){var L=mxLayer(fr);el.className=L.cls;el.style.backgroundColor=L.bg;el.firstChild.setAttribute('style',L.inner)}
 function mxMap(st){return '<svg class="mx-map" viewBox="-4 -4 68 128" aria-hidden="true"><rect x="0" y="0" width="60" height="120" rx="2" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="1.6"/><path d="M7 0V120M53 0V120M7 27H53M7 93H53M30 27V93" stroke="rgba(255,255,255,.75)" stroke-width="1" fill="none"/><path d="M-3 60H63" stroke="#fff" stroke-width="2.4"/><circle class="mx-dot" cx="'+st.x+'" cy="'+st.y+'" r="5" fill="#E3EE6A" stroke="#2E1F25" stroke-width="1.2"/></svg>'}
