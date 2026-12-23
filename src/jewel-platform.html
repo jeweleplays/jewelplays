@@ -604,6 +604,63 @@ html[lang=en] #app h1,html[lang=en] #app h2{font-family:'Cormorant Garamond',Geo
 .pubbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;background:#FFF4E5;border:1px solid #F0C98F;border-radius:16px;padding:12px 14px;margin:0 0 14px}
 .pubbar p{margin:0;flex:1;min-width:200px;color:#5B3B12}
 #app .pubbar button{background:#8E3A52;color:#fff;border-color:#8E3A52}
+/* Jewel Signature Entrance — entry only */
+.lx-signature{--je-rose:#8E3A52;--je-pink:#C25E77;--je-cream:#FBF6F1;--je-line:#E7DBD1;--je-ink:#2E1F25;--je-muted:#806B72;background:var(--je-cream);color:var(--je-ink)}
+.lx-signature .lx-entry{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;max-width:760px;min-height:calc(100svh - 104px);margin:0 auto;padding:16px 12px 32px;text-align:center}
+.lx-signature .je-top{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:18px}
+.lx-signature .lx-lang{margin:0;border-color:var(--je-line)}
+.lx-signature .lx-lang button{font-family:'DM Sans','IBM Plex Sans Arabic',sans-serif;font-size:12px;padding:6px 14px}
+.lx-signature .je-skip{background:transparent;border:0;color:var(--je-rose);font-weight:500;font-size:13px;border-radius:6px;padding:8px 10px;min-height:44px}
+.lx-signature .je-skip[hidden]{display:none}
+.lx-signature .je-emblem{position:relative;height:154px;display:grid;place-items:center;isolation:isolate}
+.lx-signature .je-emblem:before,.lx-signature .je-emblem:after{content:"";height:1px;width:min(20%,102px);background:var(--je-line);position:absolute;top:50%;inset-inline-start:12%}
+.lx-signature .je-emblem:after{inset-inline-start:auto;inset-inline-end:12%}
+.lx-signature .je-mark{position:relative;width:128px;height:128px;color:var(--je-rose);display:grid;place-items:center}
+.lx-signature .je-mark>svg{display:block;width:128px;height:128px;overflow:visible}
+.lx-signature .je-ball{display:none;position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--je-pink);border:1px solid var(--je-cream);pointer-events:none}
+.lx-signature .wm{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(55px,6vw,72px);line-height:1.04;color:var(--je-rose);margin:4px 0 2px}
+.lx-signature .by{font-family:'DM Sans',sans-serif;letter-spacing:.25em;font-size:10px;font-weight:500;text-transform:uppercase;color:var(--je-muted);margin:0 0 25px}
+.lx-signature .q{font-family:'El Messiri','IBM Plex Sans Arabic',serif;font-size:clamp(23px,3vw,30px);line-height:1.45;font-weight:600;margin:0 0 5px;color:var(--je-ink)}
+.lx-signature .je-sub{font-size:14px;color:var(--je-muted);line-height:1.7;margin:0 0 23px}
+.lx-signature .je-doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:start}
+.lx-signature .je-door{position:relative;min-width:0;display:flex;align-items:center;gap:13px;padding:20px 18px;min-height:116px;border-radius:15px;border:1px solid var(--je-line);background:#fff;text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;color:var(--je-ink)}
+.lx-signature .je-door:hover{transform:translateY(-2px);border-color:var(--je-rose);box-shadow:0 8px 20px rgba(46,31,37,.07)}
+.lx-signature .je-door-primary{background:var(--je-rose);border-color:var(--je-rose);color:#fff}
+.lx-signature .je-door-primary:hover{border-color:var(--je-pink)}
+.lx-signature .je-door .je-icon{display:grid;place-items:center;flex:0 0 37px;width:37px;height:37px;border-radius:50%;border:1px solid var(--je-line);color:var(--je-rose)}
+.lx-signature .je-door-primary .je-icon{border-color:#ffffff65;color:#fff}
+.lx-signature .je-icon svg{width:19px;height:19px}
+.lx-signature .je-copy{flex:1;min-width:0}
+.lx-signature .je-copy b{display:block;font-family:'El Messiri','IBM Plex Sans Arabic',serif;font-size:21px;font-weight:600;line-height:1.3}
+.lx-signature .je-copy small{display:block;font-size:12.5px;line-height:1.65;margin-top:5px;color:var(--je-muted)}
+.lx-signature .je-door-primary .je-copy small{color:#fff}
+.lx-signature .je-arrow{display:grid;place-items:center;flex:0 0 20px;color:currentColor}
+.lx-signature .je-arrow svg{width:16px;height:16px}
+html[dir=ltr] .lx-signature .je-arrow svg{transform:scaleX(-1)}
+.lx-signature .je-foot{margin:23px 0 0;font-size:13px;color:var(--je-muted)}
+.lx-signature .je-foot a{color:var(--je-rose);font-weight:600;text-underline-offset:4px}
+.lx-signature a:focus-visible,.lx-signature button:focus-visible{outline:2px solid var(--je-pink);outline-offset:4px}
+.lx-signature.je-playing .je-mark{animation:je-zoom 2.5s cubic-bezier(.2,.65,.25,1) var(--je-delay,0ms) both}
+.lx-signature.je-playing .je-mark svg path{stroke-dasharray:300;animation-duration:2.5s;animation-timing-function:ease-out;animation-delay:var(--je-delay,0ms);animation-fill-mode:both}
+.lx-signature.je-playing .je-mark svg path:nth-child(1){animation-name:je-frame}
+.lx-signature.je-playing .je-mark svg path:nth-child(2){animation-name:je-court}
+.lx-signature.je-playing .je-mark svg path:nth-child(3){animation-name:je-facets}
+.lx-signature.je-playing .je-mark svg path:nth-child(4){animation-name:je-lines}
+.lx-signature.je-playing .je-mark svg path:nth-child(5){animation-name:je-net}
+.lx-signature.je-playing .je-ball{display:block;animation:je-ball 2.5s linear var(--je-delay,0ms) both}
+.lx-signature.je-playing .je-reveal{animation:je-reveal 2.5s ease-out var(--je-delay,0ms) both}
+.lx-signature.je-playing .je-reveal:focus-within{animation:none;opacity:1;transform:none}
+@keyframes je-frame{0%{stroke-dashoffset:300;opacity:0}3%{opacity:1}23%,100%{stroke-dashoffset:0;opacity:1}}
+@keyframes je-court{0%,13%{stroke-dashoffset:300;opacity:0}14%{opacity:1}33%,100%{stroke-dashoffset:0;opacity:1}}
+@keyframes je-facets{0%,24%{stroke-dashoffset:300;opacity:0}25%{opacity:1}41%,100%{stroke-dashoffset:0;opacity:1}}
+@keyframes je-lines{0%,31%{stroke-dashoffset:300;opacity:0}32%{opacity:1}45%,100%{stroke-dashoffset:0;opacity:1}}
+@keyframes je-net{0%,39%{stroke-dashoffset:300;opacity:0}40%{opacity:1}48%,100%{stroke-dashoffset:0;opacity:1}}
+@keyframes je-ball{0%,39%{opacity:0;transform:translateY(-42px)}44%{opacity:1;transform:translateY(-39px)}54%{opacity:1;transform:translateY(0)}60%{opacity:.8;transform:translateY(-13px)}67%,100%{opacity:0;transform:translateY(0)}}
+@keyframes je-zoom{0%,53%{transform:scale(.86)}72%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes je-reveal{0%,55%{opacity:0;transform:translateY(7px)}84%,100%{opacity:1;transform:none}}
+@media(max-width:680px){.lx-signature .lx-entry{min-height:0;padding:4px 4px 20px}.lx-signature .je-top{margin-bottom:5px}.lx-signature .je-emblem{height:138px}.lx-signature .je-mark,.lx-signature .je-mark>svg{width:112px;height:112px}.lx-signature .wm{font-size:59px}.lx-signature .by{margin-bottom:20px}.lx-signature .q{font-size:24px}.lx-signature .je-sub{margin-bottom:17px;font-size:13px}.lx-signature .je-doors{grid-template-columns:1fr;gap:10px}.lx-signature .je-door{padding:15px;min-height:88px}.lx-signature .je-copy b{font-size:19px}.lx-signature .je-foot{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.lx-signature.je-playing .je-mark,.lx-signature.je-playing .je-mark svg path,.lx-signature.je-playing .je-ball,.lx-signature.je-playing .je-reveal{animation:none!important;opacity:1;transform:none;stroke-dashoffset:0}.lx-signature.je-playing .je-ball,.lx-signature .je-skip{display:none!important}}
+
 </style>
 <link rel="stylesheet" href="courts-directory.css">
 <main class="wrap" id="app"></main>
@@ -868,16 +925,37 @@ function lxCourt(kind){
 }
 function lxBar(){return '<div class="lx-bar"><a href="#" class="lx-brand" dir="ltr" data-noi18n>'+lxI('gemS')+'<span>Jewel Plays</span></a><a class="lx-in" href="#login" data-noi18n>'+T('منصتي','My platform')+'</a></div>'}
 function entryHTML(){
- var wa=coachWa('أهلًا كوتش الجوهرة 🤍 أرغب في الاستفسار عن التدريب الشخصي');
- return '<div class="ent lx" data-noi18n><section class="lx-entry"><div>'
- +'<div class="top">'+lxI('gem','gem')+'<div class="lx-lang"><button data-act="setlang" data-l="ar" aria-pressed="'+(LANG!=='en')+'">العربية</button><button data-act="setlang" data-l="en" aria-pressed="'+(LANG==='en')+'">English</button></div></div>'
- +'<div class="wm" dir="ltr">Jewel Plays</div><div class="by" dir="ltr">by Coach Jojo<span class="lx-wordmark-load" role="status" aria-atomic="true"><svg viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path d="M2 19h26" fill="none" stroke="#e3cdd5" stroke-width="1.5" stroke-linecap="round"/><g class="bounce"><circle cx="15" cy="13.5" r="5" fill="#C25E77"/><path d="M11.5 10q3.5 3.5 0 7m7-7q-3.5 3.5 0 7" fill="none" stroke="#fff" stroke-width=".8"/></g></svg><span></span></span></div>'
- +'<p class="q">'+T('أهلًا بكِ.. من أين تبدئين؟','Welcome. Where would you like to start?')+'</p>'
- +'<a class="lx-door" href="#login" style="--c:var(--lx-rose)"><span class="ic">'+lxI('user')+'</span><div><b>'+T('منصتي','My platform')+'</b><span>'+T('لمشتركاتي: مواعيدكِ وتمارينكِ وملاحظاتي لكِ','For my players: your sessions, drills and notes')+'</span></div><span class="lx-arrow">'+lxI('arrow')+'</span></a>'
- +'<a class="lx-door" href="#v" style="--c:var(--lx-green)"><span class="ic">'+lxI('ball')+'</span><div><b>'+T('ملعب Jewel','Jewel Court')+'</b><span>'+T('تعلّمي اللعبة وتمرّني معي','Learn the game and train with me')+'</span></div><span class="lx-arrow">'+lxI('arrow')+'</span></a>'
- +'<div class="chips"><span><i style="background:var(--lx-blue)"></i>'+T('تنس','Tennis')+'</span><span><i style="background:var(--lx-grass)"></i>'+T('ريشة طائرة','Badminton')+'</span><span><i style="background:var(--lx-clay)"></i>'+T('لياقة','Fitness')+'</span></div>'
- +'<a class="wa" href="'+wa+'" target="_blank" rel="noopener">'+lxI('chat')+T('تودّين تدريبًا شخصيًا؟ راسليني','Want private coaching? Message me')+'</a>'
- +'</div><div class="visual">'+lxCourt('ten')+lxI('gem','lx-gem')+'<div class="seg4"><i style="background:var(--lx-pink)"></i><i style="background:var(--lx-grass)"></i><i style="background:var(--lx-blue)"></i><i style="background:var(--lx-green)"></i></div></div></section></div>';
+ var wa=coachWa(T('أهلًا كوتش الجوهرة، أرغب في الاستفسار عن التدريب الشخصي.','Hello Coach Jojo, I would like to ask about private coaching.'));
+ var now=Date.now(),key='jp-entry-signature-v1',seen=!!entryHTML.seen;
+ try{seen=seen||sessionStorage.getItem(key)==='1'}catch(e){}
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!seen){entryHTML.seen=true;try{sessionStorage.setItem(key,'1')}catch(e){}if(!reduce)entryHTML.start=now}
+ var elapsed=now-(entryHTML.start||0),play=!reduce&&elapsed>=0&&elapsed<2500;
+ // Keep the original animation timeline across asynchronous entry re-renders.
+ var paint=(entryHTML.paint||0)+1;entryHTML.paint=paint;
+ setTimeout(function(){
+  if(entryHTML.paint!==paint)return;
+  var root=app.querySelector('.lx-signature');if(!root)return;
+  var skip=root.querySelector('.je-skip'),first=root.querySelector('.je-door');
+  function finish(focus){entryHTML.start=0;root.classList.remove('je-playing');skip.hidden=true;if(focus&&first)first.focus({preventScroll:true})}
+  skip.addEventListener('click',function(){finish(true)});
+  root.querySelectorAll('.je-door,.je-foot a').forEach(function(a){a.addEventListener('click',function(){finish(false)})});
+  if(play)setTimeout(function(){if(entryHTML.paint===paint)finish(document.activeElement===skip)},Math.max(0,2500-(Date.now()-entryHTML.start)));
+ },0);
+ var logo='<svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-linejoin="miter">'
+ +'<path d="M50 4L72 22V78L50 96L28 78V22Z" stroke-width="2.6"/>'
+ +'<path d="M38 24H62V76H38Z" stroke-width="1.9"/>'
+ +'<path d="M50 4L38 24M50 4L62 24M72 22L62 24M28 22L38 24M72 78L62 76M28 78L38 76M50 96L38 76M50 96L62 76" stroke-width="1.9"/>'
+ +'<path d="M38 36H62M38 64H62M50 36V64" stroke-width="1.5"/>'
+ +'<path d="M28 50H72" stroke-width="2.6"/></g></svg>';
+ return '<div class="ent lx lx-signature'+(play?' je-playing':'')+'" style="--je-delay:'+(-Math.max(0,Math.min(elapsed,2500)))+'ms" data-noi18n><section class="lx-entry">'
+ +'<div class="je-top"><div class="lx-lang"><button type="button" data-act="setlang" data-l="ar" aria-pressed="'+(LANG!=='en')+'">العربية</button><button type="button" data-act="setlang" data-l="en" aria-pressed="'+(LANG==='en')+'">English</button></div><button type="button" class="je-skip"'+(play?'':' hidden')+'>'+T('تخطّي','Skip')+'</button></div>'
+ +'<div class="je-emblem" aria-hidden="true"><div class="je-mark">'+logo+'<span class="je-ball"></span></div></div>'
+ +'<div class="wm" dir="ltr">Jewel Plays</div><div class="by" dir="ltr">by Coach Jojo</div>'
+ +'<div class="je-reveal"><p class="q">'+T('أهلًا بكِ في ملعبكِ','Welcome to your court')+'</p><p class="je-sub">'+T('تجربة رياضية تُصمَّم حولكِ.','A training experience designed around you.')+'</p>'
+ +'<div class="je-doors"><a class="je-door je-door-primary" href="#login"><span class="je-icon">'+lxI('user')+'</span><div class="je-copy"><b>'+T('منصتي','My platform')+'</b><small>'+T('مواعيدكِ، تمارينكِ، ومتابعة تقدّمكِ.','Your sessions, drills and progress.')+'</small></div><span class="je-arrow">'+lxI('arrow')+'</span></a>'
+ +'<a class="je-door" href="#v"><span class="je-icon">'+lxI('ball')+'</span><div class="je-copy"><b>'+T('ملعب Jewel','Jewel Court')+'</b><small>'+T('تعلّمي اللعبة وتمرّني معي.','Learn the game and train with me.')+'</small></div><span class="je-arrow">'+lxI('arrow')+'</span></a></div>'
+ +'<p class="je-foot">'+T('تودّين تدريبًا شخصيًا؟','Looking for private coaching?')+' <a href="'+wa+'" target="_blank" rel="noopener">'+T('راسليني عبر واتساب','Message me on WhatsApp')+'</a></p></div></section></div>';
 }
 var LICO={
  dict:['#F8E1E7','#A8405E','<path d="M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2h-7l-4 3v-3H5a2 2 0 01-2-2V8a2 2 0 012-2z"/><text x="8" y="14.6" font-size="6.4" font-weight="700" fill="currentColor" stroke="none" font-family="Georgia,serif">A</text><path d="M14.4 11.2q1.6-1 2.4.6M13.6 13.8h3.6" stroke-width="1.3"/>'],
