@@ -21,7 +21,7 @@ TEN=[
 ("مربع الإرسال","Service box","المربع القُطري المقابل الذي يجب أن يسقط فيه الإرسال.","The diagonal box the serve must land in.","",""),
 ("الاستقبال","Return","ردّ إرسال المنافسة.","Hitting back your opponent's serve.","",""),
 ("وقفة الاستعداد","Ready position","الوقفة بين الضربات: ركبتان مثنيتان، والمضرب أمامكِ.","Your stance between shots: knees bent, racket in front.","في الحصة: نرجع لها بعد كل ضربة.","In class: we come back to it after every shot."),
-("الخطوة المنقسمة","Split step","قفزة صغيرة لحظة ضرب المنافسة للكرة، لتتحركي أسرع.","A small hop as your opponent hits, so you move faster.","في الحصة: «هوب» قبل كل ضربة منها.","In class: “hop” before each of her shots."),
+("قفزة التحضير","Split step","قفزة صغيرة لحظة ضرب المنافسة للكرة، لتتحركي أسرع.","A small hop as your opponent hits, so you move faster.","في الحصة: «هوب» قبل كل ضربة منها.","In class: “hop” before each of her shots."),
 ("إعادة","Let","إرسال يلمس الشبكة ثم يدخل، فيُعاد دون احتساب.","A serve that clips the net and lands in; it's replayed.","",""),
 ("خطأ القدم","Foot fault","لمس الخط الخلفي بالقدم قبل ضرب الإرسال.","Touching the baseline with your foot before hitting the serve.","",""),
 ]
