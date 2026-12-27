@@ -352,6 +352,40 @@ button.ghost,.btn.ghost{background:transparent;color:var(--lx-rose);border-color
 .lx-sport:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(46,31,37,.5)}
 .lx-sport .pic{aspect-ratio:16/10;display:grid;place-items:center;position:relative}
 .lx-sport .pic svg{width:74%;height:auto}
+.lx3d{aspect-ratio:4/5!important;min-height:420px;background:radial-gradient(120% 90% at 50% 0%,#8a3f58 0%,#5E2236 70%,#3b1624 100%)}
+.lx3-stage{position:absolute;inset:8% 4% 24%;perspective:900px;display:grid;place-items:center}
+.lx3-tilt{width:72%;transform:rotateX(52deg) rotateZ(-24deg);transform-style:preserve-3d;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.lx3d:hover .lx3-tilt{transform:rotateX(46deg) rotateZ(-18deg)}
+.lx3-svg{display:block;width:100%;height:auto}
+.lx3d .lx3-cap{position:absolute;inset-inline:16px;bottom:66px;margin:0;color:#fff!important;font-weight:600;font-size:clamp(13.5px,1.5vw,16px);line-height:1.45;background:rgba(46,22,32,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:14px;padding:8px 12px;text-align:start}
+.lx3-ui{position:absolute;inset-inline:16px;bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lx3-sp{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+#app .lx3d .lx3-sp button,.lx3d .lx3-sp button{background:transparent!important;color:#fff!important;border:0;border-radius:999px;padding:7px 14px;font-size:13.5px;min-height:36px;box-shadow:none}
+#app .lx3d .lx3-sp button[aria-pressed="true"],.lx3d .lx3-sp button[aria-pressed="true"]{background:#fff!important;color:#5E2236!important;font-weight:700}
+.lx3-sw{display:flex;gap:7px}
+#app .lx3d .lx3-sw button,.lx3d .lx3-sw button{width:26px;height:26px;min-height:0;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.5);background:var(--c)!important;box-shadow:none}
+#app .lx3d .lx3-sw button[aria-pressed="true"],.lx3d .lx3-sw button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+#app .lx3d .lx3-pp,.lx3d .lx3-pp{margin-inline-start:auto;width:36px;height:36px;min-height:0;border-radius:50%;padding:0;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-size:12px;box-shadow:none}
+.lx3d .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lx3d .lx-tag{top:22px;bottom:auto;inset-inline-start:22px}
+.lx-sx summary{list-style:none;cursor:pointer}.lx-sx summary::-webkit-details-marker{display:none}
+.lx-plus{font-size:24px;line-height:1;transition:transform .3s}.lx-sx[open] .lx-plus{transform:rotate(45deg)}
+.lx-sxb{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;padding:0 20px 20px;animation:lxin .35s ease}
+.lx-sxb ol{margin:6px 0 0;padding-inline-start:20px}.lx-sxb li{margin:3px 0}
+.lx-sf{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}.lx-sf li{display:flex;align-items:center;gap:8px;font-size:14px}.lx-sf i{width:12px;height:12px;border-radius:50%}
+.lx-sxc{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+@keyframes lxin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.lx-jy{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:14px}
+.lx-jy:before{content:"";position:absolute;inset-inline-start:23px;top:8px;bottom:8px;width:2px;background:var(--lx-line)}
+.lx-jy li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;padding:16px 18px 16px 0;border-radius:22px;transition:background .5s,transform .5s,opacity .5s;opacity:.55;transform:translateY(8px)}
+.lx-jy li.on{opacity:1;transform:none;background:var(--lx-paper)}
+.lx-jy .n{position:relative;z-index:1;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:#fff;border:2px solid var(--lx-line);color:#713649;font:700 20px 'El Messiri',serif;transition:background .5s,color .5s,border-color .5s}
+.lx-jy li.on .n{background:#713649;color:#fff;border-color:#713649}
+.lx-jy h3{margin:4px 0 4px;font-size:clamp(18px,2.2vw,22px)}.lx-jy p{margin:0;color:#6E5A62}
+.lx-jy a{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:#713649;font-weight:600;text-decoration:none}.lx-jy a svg{width:16px;height:16px}
+@media(max-width:760px){.lx-sxb{grid-template-columns:1fr}.lx3-tilt{width:64%}}
+@media (prefers-reduced-motion:reduce){.lx-jy li{opacity:1;transform:none}.lx3-tilt{transition:none}}
+
 .lx-sport .tx{padding:18px 20px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .lx-sport b{font-family:'El Messiri','IBM Plex Sans Arabic',serif;font-size:clamp(20px,2.2vw,26px);font-weight:600;display:block}
 .lx-sport small{color:#86707A;font-size:14px}
@@ -1092,7 +1126,49 @@ var V_LEARN=[['v-dict','المعجم','مصطلحات الملعب بالعرب�
 function vTrainCard(){var book=coachWa('أهلًا كوتش الجوهرة 🤍\nأرغب في التدريب الشخصي.\nالاسم: \nالرياضة (تنس / ريشة): \nعددنا: \nالأوقات المناسبة لي: ');
  return '<section class="lx-cta-band" data-noi18n><div><p class="lx-kicker">'+T('التدريب الشخصي','Private coaching')+'</p><h3>'+T('تودّين أن تتطوري أسرع؟','Want to improve faster?')+'</h3><p>'+T('خطة لمستواكِ، ومتابعة بعد كل حصة، ومنصتكِ الخاصة. من ١٥٠ ريالًا للساعة.','A plan for your level, notes after every lesson and your own platform. From 150 SAR an hour.')+'</p></div><a class="lx-btn" href="'+book+'" target="_blank" rel="noopener">'+T('احجزي معي','Book with me')+lxI('arrow','flip')+'</a></section>'}
 
-function vHome(){
+
+/* ---------- visitor hero 3D + journey (merged from Lovable study) ---------- */
+var LX3={sp:'tennis',surf:'clay',on:true,leg:0,t0:0,raf:0};
+var LX3_S={clay:['#C4744A','#8E4F31','ترابي','Clay'],grass:['#6E9A4E','#47703A','عشبي','Grass'],blue:['#4F86B4','#2F5F86','صلب أزرق','Blue hard'],green:['#3F7B55','#28553A','صلب أخضر','Green hard']};
+var LX3_P={tennis:{W:110,L:238,pts:[[78,252],[34,92],[82,196],[86,36],[30,206],[70,40],[78,252]],cap:[['إرسال من اليمين إلى المربع المقابل قطريًا','Serve from the right, across to the diagonal box'],['ردّ الإرسال قطريًا وعميقًا','A deep cross-court return'],['ضربة أمامية إلى الزاوية','A forehand into the corner'],['ردّ بالضربة الخلفية','A backhand reply'],['ضربة مستقيمة على طول الخط','Down the line'],['نقطة جديدة: إرسال من اليمين','New point: serve from the right']]},
+ badminton:{W:61,L:134,pts:[[40,128],[18,40],[44,118],[48,12],[14,110],[40,16],[40,128]],cap:[['إرسال قصير إلى المربع المقابل','A short serve to the diagonal court'],['ضربة عالية إلى الخلف','A high clear to the back'],['ضربة ساقطة قرب الشبكة','A drop shot near the net'],['ضربة ساحقة','A smash'],['ردّ دفاعي','A defensive lift'],['نقطة جديدة','New point']]}};
+function lx3Court(){var P=LX3_P[LX3.sp],W=P.W,L=P.L,c=W/2,S=LX3_S[LX3.sp==='tennis'?LX3.surf:'grass'],m=LX3.sp==='tennis'?22:14,h='';
+ h+='<rect x="'+(-m)+'" y="'+(-m)+'" width="'+(W+2*m)+'" height="'+(L+2*m)+'" rx="6" fill="'+S[1]+'"/><rect x="0" y="0" width="'+W+'" height="'+L+'" fill="'+S[0]+'"/><g fill="none" stroke="#fff" stroke-width="'+(LX3.sp==='tennis'?1.2:.8)+'"><rect x="0" y="0" width="'+W+'" height="'+L+'"/>';
+ if(LX3.sp==='tennis')h+='<path d="M14 0V'+L+'M96 0V'+L+'M14 55H96M14 183H96M'+c+' 55V183M'+c+' 0V3M'+c+' '+L+'V'+(L-3)+'"/>';
+ else h+='<path d="M4.6 0V'+L+'M56.4 0V'+L+'M0 47H'+W+'M0 87H'+W+'M0 7.6H'+W+'M0 126.4H'+W+'M'+c+' 0V47M'+c+' 87V'+L+'"/>';
+ h+='</g><line x1="-6" y1="'+(L/2)+'" x2="'+(W+6)+'" y2="'+(L/2)+'" stroke="#fff" stroke-width="2.6"/><line x1="-6" y1="'+(L/2)+'" x2="'+(W+6)+'" y2="'+(L/2)+'" stroke="#2E1F25" stroke-width="1" stroke-dasharray="1.6 1.6"/>';
+ h+='<path class="lx3-trail" d="" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1" stroke-dasharray="2.5 3"/><ellipse class="lx3-sh" rx="'+(LX3.sp==='tennis'?3.4:2.4)+'" ry="1.6" fill="rgba(0,0,0,.28)" cx="-99" cy="-99"/><circle class="lx3-b" r="'+(LX3.sp==='tennis'?3.6:2.6)+'" fill="'+(LX3.sp==='tennis'?'#E4F05A':'#fff')+'" stroke="#2E1F25" stroke-width=".5" cx="-99" cy="-99"/>';
+ return '<svg class="lx3-svg" viewBox="'+(-m)+' '+(-m)+' '+(W+2*m)+' '+(L+2*m)+'" aria-hidden="true">'+h+'</svg>'}
+function lx3HTML(){var en=LANG==='en';
+ return '<div class="lx3-stage"><div class="lx3-tilt">'+lx3Court()+'</div></div>'+lxI('gem','lx-gem')
+ +'<p class="lx3-cap" aria-live="polite">'+T(LX3_P[LX3.sp].cap[0][0],LX3_P[LX3.sp].cap[0][1])+'</p>'
+ +'<div class="lx3-ui"><div class="lx3-sp" role="group" aria-label="'+T('الرياضة','Sport')+'"><button type="button" data-lx3sp="tennis" aria-pressed="'+(LX3.sp==='tennis')+'">'+T('التنس','Tennis')+'</button><button type="button" data-lx3sp="badminton" aria-pressed="'+(LX3.sp==='badminton')+'">'+T('الريشة','Badminton')+'</button></div>'
+ +(LX3.sp==='tennis'?'<div class="lx3-sw" role="group" aria-label="'+T('أرضية الملعب','Court surface')+'">'+Object.keys(LX3_S).map(function(k){return '<button type="button" data-lx3s="'+k+'" aria-pressed="'+(LX3.surf===k)+'" title="'+T(LX3_S[k][2],LX3_S[k][3])+'" style="--c:'+LX3_S[k][0]+'"><span class="sr">'+T(LX3_S[k][2],LX3_S[k][3])+'</span></button>'}).join('')+'</div>':'')
+ +'<button type="button" class="lx3-pp" data-lx3pp aria-label="'+(LX3.on?T('إيقاف الحركة','Pause'):T('تشغيل الحركة','Play'))+'">'+(LX3.on?'❚❚':'▶')+'</button></div>'
+ +'<span class="lx-tag"><i></i>'+(LX3.sp==='tennis'?T('ملعب تنس · '+LX3_S[LX3.surf][2],'Tennis court · '+LX3_S[LX3.surf][3]):T('ملعب ريشة · صالة داخلية','Badminton court · indoor'))+'</span>'}
+function lx3Redraw(){var v=document.querySelector('.lx3d');if(v){v.innerHTML=lx3HTML();LX3.leg=0;LX3.t0=performance.now()}}
+function lx3Frame(t){LX3.raf=0;var v=document.querySelector('.lx3d');if(!v)return;var svg=v.querySelector('.lx3-svg');if(!svg)return;
+ var P=LX3_P[LX3.sp],D=1500,k=(t-LX3.t0)/D;if(k>=1){LX3.leg=(LX3.leg+1)%(P.pts.length-1);LX3.t0=t;k=0;var cp=v.querySelector('.lx3-cap');if(cp)cp.textContent=T(P.cap[LX3.leg][0],P.cap[LX3.leg][1])}
+ var a=P.pts[LX3.leg],b=P.pts[LX3.leg+1],e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,x=a[0]+(b[0]-a[0])*e,y=a[1]+(b[1]-a[1])*e,hgt=(LX3.sp==='tennis'?46:34)*4*e*(1-e);
+ var bl=svg.querySelector('.lx3-b'),sh=svg.querySelector('.lx3-sh'),tr=svg.querySelector('.lx3-trail');bl.setAttribute('cx',x);bl.setAttribute('cy',y-hgt);sh.setAttribute('cx',x);sh.setAttribute('cy',y);
+ tr.setAttribute('d','M'+a[0]+' '+a[1]+' Q'+((a[0]+b[0])/2)+' '+((a[1]+b[1])/2-(LX3.sp==='tennis'?92:68))+' '+b[0]+' '+b[1]);
+ if(LX3.on)LX3.raf=requestAnimationFrame(lx3Frame)}
+function lx3Start(){if(!document.querySelector('.lx3d'))return;LX3.t0=performance.now();if(matchMedia('(prefers-reduced-motion: reduce)').matches){LX3.on=false;lx3Redraw();lx3Frame(LX3.t0+600);return}if(!LX3.raf&&LX3.on)LX3.raf=requestAnimationFrame(lx3Frame);
+ var js=document.querySelectorAll('.lx-jy li');if(js.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)en.target.classList.add('on')})},{rootMargin:'0px 0px -35% 0px'});js.forEach(function(li){io.observe(li)})}else js.forEach(function(li){li.classList.add('on')})}
+if(!window.__lx3B){window.__lx3B=1;document.addEventListener('click',function(e){var b=e.target.closest('[data-lx3s],[data-lx3sp],[data-lx3pp]');if(!b||!b.closest('.lx3d'))return;e.preventDefault();
+ if(b.dataset.lx3s){LX3.surf=b.dataset.lx3s}else if(b.dataset.lx3sp){LX3.sp=b.dataset.lx3sp}else{LX3.on=!LX3.on}
+ cancelAnimationFrame(LX3.raf);LX3.raf=0;lx3Redraw();if(LX3.on)LX3.raf=requestAnimationFrame(lx3Frame);else lx3Frame(performance.now())})}
+function lxSportCard(sp,col,ct,name,sub,items,surfs){return '<details class="lx-sport lx-sx" data-r><summary><div class="pic" style="background:var('+col+')">'+lxCourt(ct).replace('class="lx-court"','')+'</div><div class="tx"><div><b>'+name+'</b><small>'+sub+'</small></div><span class="lx-arrow lx-plus" aria-hidden="true">+</span></div></summary>'
+ +'<div class="lx-sxb"><div><p class="lx-kicker">'+T('تتدرّبين على','You will train')+'</p><ol>'+items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div><div><p class="lx-kicker">'+T('الملاعب','Courts')+'</p><ul class="lx-sf">'+surfs.map(function(x){return '<li><i style="background:var('+x[0]+')"></i>'+x[1]+'</li>'}).join('')+'</ul></div>'
+ +'<div class="lx-sxc"><a class="lx-btn" href="#v-rules" data-act="sport" data-sport="'+sp+'">'+T('ابدئي بالقوانين','Start with the rules')+'</a><a class="lx-btn alt" href="#v-motion" data-act="sport" data-sport="'+sp+'">'+T('شاهدي الحركات','See the strokes')+'</a></div></div></details>'}
+function lxJourney(){var S=[['اكتشفي رياضتكِ','Discover your sport','التنس أو الريشة؟ لكلٍّ منهما إيقاعه وملعبه، فاختاري ما يشبهكِ.','Tennis or badminton? Each has its rhythm. Choose what suits you.','#v-surf','أنواع الملاعب','Court surfaces'],
+ ['اعرفي مستواكِ','Know your level','لا يوجد مستوى خاطئ. نبدأ باختبار في أول حصة، وتعرفين أين أنتِ بمعيارَي NTRP وWTN.','No level is wrong. A first-lesson test shows where you stand on NTRP and WTN.','#v-rules','مستويات اللعب','Playing levels'],
+ ['خطة على مقاسكِ','A plan made for you','كل حصة مرسومة على الملعب: أين تقفين، وأين تذهب الكرة، وما الهدف منها.','Every lesson is drawn on court: where you stand, where the ball goes, and why.','#v-motion','مختبر الحركة','Motion Lab'],
+ ['تعلّمي وجرّبي بيدكِ','Learn by doing','الضربات خطوة بخطوة، و«ملعب القرارات» لتعرفي متى تكون الكرة داخلًا أو خطأ.','Strokes step by step, and the Call Lab to learn when a ball is in or out.','#v-rules','ملعب القرارات','Call Lab'],
+ ['راقبي تقدّمكِ','Watch yourself grow','بعد كل حصة ملاحظة لكِ، وصفحة «رحلتي» تريكِ كيف تطوّرتِ من أول حصة.','A note after every lesson, and your journey page shows how far you have come.','#v-dict','المعجم','Glossary']];
+ return '<section class="lx-sec"><div class="lx-head"><div><p class="lx-kicker">'+T('رحلتكِ في Jewel','Your journey with Jewel')+'</p><h2>'+T('خمس محطات، من أول ضربة إلى ثقتكِ في الملعب','Five stops, from your first shot to real confidence')+'</h2></div></div><ol class="lx-jy">'
+ +S.map(function(x,i){return '<li><span class="n">'+T(n(i+1),String(i+1))+'</span><div><h3>'+T(x[0],x[1])+'</h3><p>'+T(x[2],x[3])+'</p><a href="'+x[4]+'">'+T(x[5],x[6])+' '+lxI('arrow','flip')+'</a></div></li>'}).join('')+'</ol></section>'}
+function vHome(){setTimeout(lx3Start,30);
  var book=coachWa('أهلًا كوتش الجوهرة 🤍\nأرغب في حجز حصتي الأولى.\nالاسم: \nالرياضة (تنس / ريشة): \nعددنا: \nالأوقات المناسبة لي: ');
  var L=[['v-dict','dict','--lx-pink','المعجم','Glossary','مصطلحات الملعب بالعربي والإنجليزي','Court words in Arabic and English'],
   ['v-rules','rules','--lx-clay','القوانين','Rules','النقاط، وFault ولا Let؟','Scoring, faults and lets'],
@@ -1107,10 +1183,11 @@ function vHome(){
  +'<h1>'+T('تعلّمي التنس والريشة<br><em>بثقةٍ وأناقة</em>','Learn tennis and badminton<br><em>with poise</em>')+'</h1>'
  +'<p>'+T('دليلكِ الهادئ إلى الملعب: القوانين، والمسكات، والمعدات، وحركة كل ضربة.. ومتى شئتِ، حصصٌ خاصة مع الجوهرة.','A calm guide to the court: rules, grips, gear and how every stroke moves. And whenever you are ready, private lessons with Coach Jojo.')+'</p>'
  +'<div class="lx-cta"><a class="lx-btn" href="'+book+'" target="_blank" rel="noopener">'+T('احجزي حصتكِ الأولى','Book your first lesson')+lxI('arrow','flip')+'</a><a class="lx-btn alt" href="#v-dict">'+T('ابدئي التعلّم','Start learning')+'</a></div></div>'
- +'<div class="lx-visual" data-r>'+lxCourt('ten')+lxI('gem','lx-gem')+'<span class="lx-tag"><i></i>'+T('ملعب صلب · ٢٣٫٧٧ م','Hard court · 23.77 m')+'</span></div></section>'
+ +'<div class="lx-visual lx3d" data-r>'+lx3HTML()+'</div></section>'
  +'<section class="lx-sec"><div class="lx-head"><div><p class="lx-kicker">'+T('اختاري لعبتكِ','Choose your sport')+'</p><h2>'+T('رياضتان، وملعبٌ واحد','Two sports, one court')+'</h2></div></div><div class="lx-sports">'
- +'<a class="lx-sport" href="#v-rules" data-act="sport" data-sport="tennis" data-r><div class="pic" style="background:var(--lx-blue)">'+lxCourt('ten').replace('class="lx-court"','')+'</div><div class="tx"><div><b>'+T('التنس','Tennis')+'</b><small>'+T('ضربات وقوانين ومسكات','Strokes, rules and grips')+'</small></div><span class="lx-arrow">'+lxI('arrow')+'</span></div></a>'
- +'<a class="lx-sport" href="#v-rules" data-act="sport" data-sport="badminton" data-r><div class="pic" style="background:var(--lx-grass)">'+lxCourt('bad').replace('class="lx-court"','')+'</div><div class="tx"><div><b>'+T('الريشة الطائرة','Badminton')+'</b><small>'+T('سرعة وحركة ومتعة','Speed, footwork and fun')+'</small></div><span class="lx-arrow">'+lxI('arrow')+'</span></div></a></div></section>'
+ +lxSportCard('tennis','--lx-blue','ten',T('التنس','Tennis'),T('ضربات وقوانين ومسكات','Strokes, rules and grips'),[T('الضربة الأمامية والخلفية','Forehand and backhand'),T('الإرسال والاستقبال','Serve and return'),T('الطائرة عند الشبكة','Volleys at the net')],[['--lx-clay',T('ترابي','Clay')],['--lx-grass',T('عشبي','Grass')],['--lx-blue',T('صلب أزرق','Blue hard')],['--lx-green',T('صلب أخضر','Green hard')]])
+ +lxSportCard('badminton','--lx-grass','bad',T('الريشة الطائرة','Badminton'),T('سرعة وحركة ومتعة','Speed, footwork and fun'),[T('الإرسال القصير والطويل','Short and long serve'),T('الضربات العالية والساقطة','Clears and drops'),T('حركة القدمين في الصالة','Court footwork')],[['--lx-grass',T('صالة داخلية','Indoor hall')]])+'</div></section>'
+ +lxJourney()
  +'<section class="lx-sec"><div class="lx-head"><div><p class="lx-kicker">'+T('دليل اللاعبة','The player’s guide')+'</p><h2>'+T('تعلّمي','Learn')+'</h2><p>'+T('ثمانية أبواب قصيرة، اقرئيها بالترتيب أو ابدئي بما يهمّكِ.','Eight short chapters. Read them in order or start where you like.')+'</p></div></div><div class="lx-grid">'
  +L.map(function(x,k){return '<a class="lx-tile" href="#'+x[0]+'" style="--c:var('+x[2]+')" data-r><span class="ic">'+lxI(x[1])+'</span><b>'+T(x[3],x[4])+'</b><span>'+T(x[5],x[6])+'</span></a>'}).join('')+'</div></section>'
  +'<section class="lx-sec"><a class="lx-feature" href="#v-motion" data-r><div><p class="lx-kicker">'+T('جديد','New')+'</p><h3>'+T('مختبر الحركة','Motion Lab')+'</h3><p>'+T('فورهاند، باكهاند، فولي، إرسال وحركة القدمين.. كل ضربة مقسّمة إلى مراحل واضحة.','Forehand, backhand, volley, serve and footwork, each stroke broken into clear stages.')+'</p>'
