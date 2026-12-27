@@ -384,9 +384,41 @@ button.ghost,.btn.ghost{background:transparent;color:var(--lx-rose);border-color
 .mc-big .m-ball{width:2.4vw;height:2.4vw;min-width:14px;min-height:14px}
 .mc-big .m-tools{position:fixed;z-index:91;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);margin:0}
 .mc-big .m-tools button:not([data-m-act="big"]):not([data-m-act="undo"]){display:none}
-.mc-big .m-call{position:fixed;z-index:91;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(92vw,700px);background:rgba(255,255,255,.92)}
+.mc-big .m-call{position:fixed;z-index:91;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:auto;max-width:min(70vw,560px);min-height:0;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.94);flex-wrap:nowrap}.mc-big .m-call>span,.mc-big .m-call>button{display:none}.mc-big .m-call>b{font-size:15px;flex-basis:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mc-big .m-brk{position:fixed;z-index:92;bottom:70px;left:50%;transform:translateX(-50%);width:min(92vw,600px)}
 @media(max-width:520px){.mc .m-pts button{min-height:72px;font-size:16px}}
+
+.m-bh{display:flex;justify-content:space-between;gap:8px;font:600 10.5px 'DM Sans',sans-serif;letter-spacing:.1em;color:#c9b8c0;padding:0 4px 6px;border-bottom:1px solid rgba(255,255,255,.1)}
+.m-cv{font-style:normal;font:700 10px 'DM Sans',sans-serif;background:#C25E77;color:#fff;border-radius:5px;padding:1px 5px}
+.m-board .m-set.w{color:#fff!important}
+.m-clock{position:absolute;right:12px;bottom:-14px;background:#E4F05A;color:#2E1F25;font:700 15px 'DM Sans',sans-serif;border-radius:999px;padding:3px 12px;box-shadow:0 6px 14px rgba(0,0,0,.25)}.m-clock.low{background:#C25E77;color:#fff}
+.m-call.k-code{background:#fde8ec}.m-call.k-call b{color:#b23a5a!important}.m-call.k-set,.m-call.k-end{background:#fff6d9}
+.m-lab{display:grid;gap:4px;font-size:13px;color:#7a6470;margin-top:8px}.m-lab input{font:inherit;border:1px solid #efdae1;border-radius:12px;padding:9px 12px;background:#fcf8f9;direction:ltr}
+.m-go2{display:grid;gap:8px}.mc .m-go.alt{background:#fff!important;color:#713649!important;border:1.5px solid #713649!important}
+.mc .m-pts button small{display:block;font-size:12px;font-weight:500;opacity:.8}
+.m-ev{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))!important}
+.m-rs i{font-style:normal;font:600 11px 'DM Sans',sans-serif;opacity:.7}
+.m-more,.m-log{margin-top:12px;background:#fff;border:1px solid #efdae1;border-radius:16px;padding:10px 14px}.m-more summary{cursor:pointer;color:#713649;font-weight:700}
+.m-cvp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.m-cvp>div{display:flex;flex-direction:column;gap:5px}.m-cvp b{color:#713649}
+.mc .m-cvp button{background:#fcf3f6!important;color:#4a2632!important;border:1px solid #efdae1!important;border-radius:10px;padding:7px 8px;font-size:12.5px;text-align:start}.mc .m-cvp button[data-m-tv]{background:#fff6ef!important;color:#8E4F31!important}
+.m-log li.k-code b{color:#b23a5a}.m-log li.k-set b,.m-log li.k-end b{color:#8a6b00}
+.m-rep table{width:100%;border-collapse:collapse;margin-top:8px}.m-rep th,.m-rep td{padding:7px;border-bottom:1px solid #f1e4e8;text-align:center;font-size:14px}.m-rep thead th{color:#713649}.m-rep tbody th{color:#7a6470;font-weight:500}
+.mc .m-copy{margin-top:10px;width:100%;min-height:44px;border-radius:14px;border:1px solid #713649!important;background:#fff!important;color:#713649!important;font-weight:700}
+.mc-big .m-bh{font-size:clamp(11px,1.6vw,16px)}.mc-big .m-clock{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));font-size:clamp(18px,3vw,30px);z-index:93}
+
+.m-party{position:relative;overflow:hidden;text-align:center;color:#fff;border-radius:26px;padding:26px 18px 20px;margin:14px 0;background:radial-gradient(120% 90% at 50% 0%,#8a3f58,#5E2236 60%,#2a0f1a)}
+.m-party h3{color:#fff!important;font-size:clamp(30px,8vw,48px);margin:4px 0}.m-pk{margin:6px 0 0;font:700 13px 'DM Sans',sans-serif;letter-spacing:.14em;color:#E4F05A}
+.m-psc{font:700 clamp(26px,7vw,40px) 'DM Sans',sans-serif;margin:4px 0}.m-pvs{margin:0;color:#F2B8C8}
+.m-trophy{font-size:64px;animation:mtro 1.2s cubic-bezier(.2,1.6,.4,1) both}@keyframes mtro{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.m-cf{position:absolute;inset:0;pointer-events:none}.m-cf i{position:absolute;top:-20px;left:var(--x);width:8px;height:16px;background:var(--c);border-radius:2px;transform:rotate(var(--r));animation:mcf 2.8s var(--d) ease-in forwards}@keyframes mcf{to{top:110%;transform:rotate(calc(var(--r) + 540deg))}}
+.m-pact{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.mc .m-pact button{background:#fff!important;color:#5E2236!important;border:0!important;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}.mc .m-pact button+button{background:rgba(255,255,255,.15)!important;color:#fff!important}
+.m-cardv img{display:block;width:min(100%,360px);margin:14px auto 8px;border-radius:16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.m-dl{display:inline-block;background:#E4F05A;color:#2E1F25;font-weight:700;border-radius:999px;padding:9px 18px;text-decoration:none}
+.m-hist ol{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}.m-hist li{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;background:#fcf8f9;border-radius:14px;padding:10px 12px}.m-hist li b{color:#713649}.m-hist li span{font-size:13px;color:#6E5A62}.m-hist li small{display:block;font-size:12px;color:#9a8790}.m-hs,.m-psc{direction:ltr;unicode-bidi:isolate}.m-party>*:not(.m-cf){position:relative;z-index:1}.mc .m-party h3{font-size:clamp(34px,10vw,52px)!important;line-height:1.1}.m-hs{font:700 15px 'DM Sans',sans-serif;color:#2E1F25!important}.m-hist li .m-cardv{grid-column:1/-1}
+.mc .m-hist li button{background:#fff!important;border:1px solid #efdae1!important;border-radius:12px;width:40px;height:40px;padding:0;font-size:18px}
+.m-tally{display:flex;flex-wrap:wrap;gap:6px}.m-tally div{background:#fcf3f6;border-radius:12px;padding:6px 10px}.m-tally b{display:block;color:#713649;font-size:14px}.m-tally span{font-size:12px;color:#7a6470}
+@media (prefers-reduced-motion:reduce){.m-cf{display:none}.m-trophy{animation:none}}
 .m-board .m-nm{color:#fff!important}.m-board .m-row.win .m-nm{color:#E4F05A!important}.m-board .m-pt{color:#fff!important;background:#713649!important}.m-board .m-set{color:#c9b8c0!important}.m-board .m-set.cur{color:#fff!important}.mc .m-call b{color:#2E1F25!important}.mc .m-card h3{color:#713649!important}
 
 .lx3d{aspect-ratio:4/5!important;min-height:420px;background:radial-gradient(120% 90% at 50% 0%,#8a3f58 0%,#5E2236 70%,#3b1624 100%)}
@@ -1189,111 +1221,173 @@ function lxJourney(){var S=[['اكتشفي رياضتكِ','Discover your sport'
  return '<section class="lx-sec"><div class="lx-head"><div><p class="lx-kicker">'+T('رحلتكِ في Jewel','Your journey with Jewel')+'</p><h2>'+T('خمس محطات، من أول ضربة إلى ثقتكِ في الملعب','Five stops, from your first shot to real confidence')+'</h2></div></div><ol class="lx-jy">'
  +S.map(function(x,i){return '<li><span class="n">'+T(n(i+1),String(i+1))+'</span><div><h3>'+T(x[0],x[1])+'</h3><p>'+T(x[2],x[3])+'</p><a href="'+x[4]+'">'+T(x[5],x[6])+' '+lxI('arrow','flip')+'</a></div></li>'}).join('')+'</ol></section>'}
 
-/* ---------- Match Center: ابدئي مباراتكِ ---------- */
+/* ---------- Match Center PRO: ابدئي مباراتكِ (ITF Duties & Procedures 2025 / BWF ITTO) ---------- */
 LX_I.match='<path d="M4 12h9a4 4 0 1 0 0-.01"/><circle cx="16" cy="12" r="4"/><path d="M4 9v6M7 12h2"/>';
 var MK='jp-match',MS=null;
-function mLoad(){try{MS=JSON.parse(localStorage.getItem(MK)||'null')}catch(e){MS=null}}
+function mLoad(){try{MS=JSON.parse(localStorage.getItem(MK)||'null')}catch(e){MS=null}if(MS&&!MS.v2)MS=null}
 function mSave(){try{localStorage.setItem(MK,JSON.stringify(MS))}catch(e){}}
-function mNew(){return {stage:'setup',sp:'tennis',fmt:'singles',names:[['',''],['','']],best:3,mtb:false,ad:true,bsys:21,right:0,toss:0,elect:'serve',sets:[],games:[0,0],pts:[0,0],tb:false,second:false,server:0,srvP:[0,0],pos:[[0,1],[0,1]],done:false,winner:null,hist:[],calls:[],brk:null,reason:'',voice:false,big:false}}
-function mN(t){var x=MS.names[t];if(MS.fmt==='doubles')return (x[0]||(t?'الفريق ب':'الفريق أ'))+(x[1]?' / '+x[1]:'');return x[0]||(t?'اللاعبة ب':'اللاعبة أ')}
+function mNew(){return {v2:1,stage:'setup',sp:'tennis',fmt:'singles',round:'',names:[['',''],['','']],best:3,mtb:false,ad:true,bsys:21,right:0,toss:0,elect:'serve',sets:[],games:[0,0],pts:[0,0],tb:false,tbTo:7,tbFirst:0,second:false,server:0,srvP:[0,0],srvTurn:[0,0],pos:[[0,1],[0,1]],done:false,winner:null,hist:[],calls:[],brk:null,reason:'',voice:false,big:false,cv:[0,0],tv:[0,0],st:[{ace:0,df:0,wn:0,ue:0,pts:0},{ace:0,df:0,wn:0,ue:0,pts:0}],t0:0,t1:0,clock:0,wu:0}}
+function mN(t){var x=MS.names[t];if(MS.fmt==='doubles')return (x[0]||(t?'Team B':'Team A'))+(x[1]?' / '+x[1]:'');return x[0]||(t?'Player B':'Player A')}
 function mPN(t,i){return MS.names[t][i]||mN(t)}
-var M_EN={0:'love',1:'15',2:'30',3:'40'};
-function mSay(en,ar){MS.calls.unshift([en,ar]);MS.calls=MS.calls.slice(0,8);if(MS.voice&&window.speechSynthesis){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(en.replace(/–/g,' ').replace(/\b0\b/g,'love'));u.lang='en-GB';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}}
-function mSnap(){var c=JSON.parse(JSON.stringify(MS));c.hist=[];MS.hist.push(c);if(MS.hist.length>60)MS.hist.shift()}
-function mUndo(){if(!MS.hist.length)return;var h=MS.hist.pop(),keep=MS.hist;MS=h;MS.hist=keep;MS.brk=null}
-/* tennis */
-function mTenScoreCall(){var s=MS.server,a=MS.pts[s],b=MS.pts[1-s];
- if(MS.tb){var hi=Math.max(a,b),lo=Math.min(a,b),ld=a>b?s:1-s;return a===b?[a+' all','التعادل '+n(a)+'–'+n(b)]:[hi+'–'+lo+' '+mN(ld),mN(ld)+' '+n(hi)+'–'+n(lo)]}
- if(a>=3&&b>=3){if(a===b)return ['Deuce','تعادل (Deuce)'];var w=a>b?s:1-s;return ['Advantage '+mN(w),'أفضلية '+mN(w)]}
- if(a===b)return [M_EN[a]+' all',(a?['','١٥','٣٠','٤٠'][a]:'صفر')+' للجميع'];return [M_EN[a]+'–'+M_EN[b],(a?['','١٥','٣٠','٤٠'][a]:'صفر')+'–'+(b?['','١٥','٣٠','٤٠'][b]:'صفر')]}
-function mGameWon(w){var setN=MS.sets.length+1,g=MS.games;g[w]++;var tbGame=MS.tb;MS.pts=[0,0];MS.second=false;
- var setWon=(!tbGame&&g[w]>=6&&g[w]-g[1-w]>=2)||tbGame,ord=['first','second','third','fourth','fifth'][setN-1];
- // rotate server: alternate teams; doubles rotate players within team on their next service game
- if(tbGame){MS.server=1-MS.tbFirst}else{MS.server=1-MS.server}
- if(MS.fmt==='doubles'&&!tbGame){MS.srvTurn=MS.srvTurn||[0,0];MS.srvTurn[MS.server]++;MS.srvP[MS.server]=(MS.srvTurn[MS.server]-1)%2}
- if(setWon){MS.sets.push([g[0],g[1]]);var sw=[0,0];MS.sets.forEach(function(x){sw[x[0]>x[1]?0:1]++});var need=Math.ceil(MS.best/2);
-  if(sw[w]>=need){MS.done=true;MS.winner=w;mSay('Game, set and match '+mN(w)+', '+MS.sets.map(function(x){return w?x[1]+'–'+x[0]:x[0]+'–'+x[1]}).join(', '),'انتهت المباراة بفوز '+mN(w)+' ('+MS.sets.map(function(x){return n(w?x[1]:x[0])+'–'+n(w?x[0]:x[1])}).join('، ')+')');return}
-  mSay('Game and '+ord+' set '+mN(w)+', '+Math.max(g[0],g[1])+' games to '+Math.min(g[0],g[1]),'المجموعة '+n(setN)+' لـ '+mN(w)+' ('+n(Math.max(g[0],g[1]))+'–'+n(Math.min(g[0],g[1]))+')');
+var W_EN=['Love','Fifteen','Thirty','Forty'],W_AR=['صفر','١٥','٣٠','٤٠'],ORD=['first','second','third','fourth','fifth'],ORD_AR=['الأولى','الثانية','الثالثة','الرابعة','الخامسة'];
+function mSpeak(en){if(!MS.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(en.replace(/(\d+)–(\d+)/g,function(_,a,b){return a+' '+(MS.tb&&b==='0'?'zero':b)}));u.lang='en-GB';u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
+function mSay(en,ar,kind){MS.calls.unshift([en,ar,kind||'']);MS.calls=MS.calls.slice(0,40);mSpeak(en);if(kind==='end'&&MS.done&&!MS.saved)mFinish()}
+var MHK='jp-matches';function mHist(){try{return JSON.parse(localStorage.getItem(MHK)||'[]')}catch(e){return []}}
+function mFinish(){MS.saved=1;MS.party=1;var h=mHist();h.unshift({id:Date.now(),d:new Date().toISOString().slice(0,10),sp:MS.sp,fmt:MS.fmt,names:[mN(0),mN(1)],w:MS.winner,sets:MS.sets.slice(),dur:MS.t0?Math.round(((MS.t1||Date.now())-MS.t0)/60000):0,st:MS.st,round:MS.round||''});try{localStorage.setItem(MHK,JSON.stringify(h.slice(0,200)))}catch(e){}}
+function mScoreTxt(r,ar){var w=r.w;return r.sets.map(function(x){var a=x[w],b=x[1-w];return ar?n(a)+'–'+n(b):a+'–'+b}).join(ar?'، ':'  ')}
+function mParty(){var r=mHist()[0];if(!r)return '';var cf='';for(var i=0;i<34;i++)cf+='<i style="--x:'+(Math.random()*100).toFixed(1)+'%;--d:'+(Math.random()*1.6).toFixed(2)+'s;--c:'+['#E4F05A','#C25E77','#fff','#C4744A','#6E9A4E','#4F86B4'][i%6]+';--r:'+Math.round(Math.random()*360)+'deg"></i>';
+ return '<div class="m-party"><div class="m-cf" aria-hidden="true">'+cf+'</div><div class="m-trophy" aria-hidden="true">🏆</div><p class="m-pk">'+(r.sp==='tennis'?'GAME, SET AND MATCH':'MATCH WON')+'</p><h3>'+esc(r.names[r.w])+'</h3><p class="m-psc" dir="ltr">'+esc(mScoreTxt(r))+'</p><p class="m-pvs">فازت على '+esc(r.names[1-r.w])+(r.dur?' · '+n(r.dur)+' دقيقة':'')+'</p><div class="m-pact"><button type="button" data-m-act="card">🎖️ بطاقة الفوز</button><button type="button" data-m-act="share">مشاركة</button></div><div class="m-cardv"></div></div>'}
+function mCardCanvas(r){var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+ var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#8a3f58');g.addColorStop(.55,'#5E2236');g.addColorStop(1,'#2a0f1a');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.save();x.globalAlpha=.10;x.strokeStyle='#fff';x.lineWidth=6;x.translate(W/2,H*.62);x.rotate(-.35);var cw=420,ch=900;x.strokeRect(-cw/2,-ch/2,cw,ch);x.beginPath();x.moveTo(-cw/2,0);x.lineTo(cw/2,0);x.moveTo(-cw*.37,-ch/2);x.lineTo(-cw*.37,ch/2);x.moveTo(cw*.37,-ch/2);x.lineTo(cw*.37,ch/2);x.moveTo(-cw*.37,-ch*.27);x.lineTo(cw*.37,-ch*.27);x.moveTo(-cw*.37,ch*.27);x.lineTo(cw*.37,ch*.27);x.moveTo(0,-ch*.27);x.lineTo(0,ch*.27);x.stroke();x.restore();
+ for(var i=0;i<70;i++){x.fillStyle=['#E4F05A','#F2B8C8','#ffffff','#C4744A'][i%4];x.globalAlpha=.55;x.save();x.translate(Math.random()*W,Math.random()*H*.45);x.rotate(Math.random()*6);x.fillRect(-6,-14,12,28);x.restore()}x.globalAlpha=1;
+ x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);
+ x.textAlign='center';x.fillStyle='#fff';x.font='italic 72px "Pinyon Script", "Snell Roundhand", cursive';x.fillText('Jewel Plays',W/2,150);
+ x.font='600 26px "DM Sans", system-ui, sans-serif';x.fillStyle='#F2B8C8';x.fillText('BY COACH JOJO',W/2,195);
+ x.font='180px system-ui';x.fillText('🏆',W/2,420);
+ x.fillStyle='#E4F05A';x.font='700 38px "DM Sans", system-ui, sans-serif';x.fillText(r.sp==='tennis'?'GAME, SET AND MATCH':'MATCH WINNER',W/2,500);
+ var AR=/[\u0600-\u06FF]/;x.fillStyle='#fff';var nm=r.names[r.w];x.direction=AR.test(nm)?'rtl':'ltr';var fs=nm.length>16?84:110;x.font='700 '+fs+'px "IBM Plex Sans Arabic", "El Messiri", system-ui, sans-serif';x.fillText(nm,W/2,630);
+ x.direction='ltr';x.font='700 96px "DM Sans", system-ui, sans-serif';x.fillText(mScoreTxt(r),W/2,780);
+ x.direction='rtl';x.fillStyle='#F2B8C8';x.font='500 40px "IBM Plex Sans Arabic", system-ui, sans-serif';x.fillText('فازت على '+r.names[1-r.w],W/2,870);
+ x.fillStyle='rgba(255,255,255,.85)';x.font='500 32px "IBM Plex Sans Arabic", system-ui, sans-serif';x.fillText((r.sp==='tennis'?'تنس':'ريشة طائرة')+' · '+(r.fmt==='doubles'?'زوجي':'فردي')+(r.round?' · '+r.round:'')+' · '+r.d,W/2,1180);
+ x.direction='ltr';x.font='600 28px "DM Sans", system-ui, sans-serif';x.fillStyle='#E4F05A';x.fillText('jeweleplays.github.io/jewelplays',W/2,1240);return c}
+function mCardShow(r,box,share){var c=mCardCanvas(r);c.toBlob(function(bl){if(!bl)return;var url=URL.createObjectURL(bl),fn='jewel-winner-'+r.d+'.png';
+ if(share&&navigator.canShare){var f=new File([bl],fn,{type:'image/png'});if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:'فوز '+r.names[r.w],text:r.names[r.w]+' 🏆 '+mScoreTxt(r)}).catch(function(){});}}
+ box.innerHTML='<img src="'+url+'" alt="بطاقة فوز '+esc(r.names[r.w])+'"><a class="m-dl" href="'+url+'" download="'+fn+'">حفظ الصورة</a>'},'image/png')}
+function mHistHTML(){var h=mHist();if(!h.length)return '';var tally={};h.forEach(function(r){[0,1].forEach(function(t){var k=r.names[t];tally[k]=tally[k]||[0,0];tally[k][r.w===t?0:1]++})});
+ var ppl=Object.keys(tally).sort(function(a,b){return tally[b][0]-tally[a][0]}).slice(0,8);
+ return '<div class="m-card m-hist"><h3>سجل المباريات</h3><div class="m-tally">'+ppl.map(function(k){return '<div><b>'+esc(k)+'</b><span>فوز '+n(tally[k][0])+' · خسارة '+n(tally[k][1])+'</span></div>'}).join('')+'</div><ol>'+h.slice(0,30).map(function(r){return '<li><div><b>🏆 '+esc(r.names[r.w])+'</b> <span>فازت على '+esc(r.names[1-r.w])+'</span><small>'+(r.sp==='tennis'?'تنس':'ريشة')+' · '+r.d+'</small></div><span class="m-hs" dir="ltr">'+esc(mScoreTxt(r))+'</span><button type="button" data-m-hcard="'+r.id+'" aria-label="بطاقة الفوز">🎖️</button><div class="m-cardv"></div></li>'}).join('')+'</ol><p class="muted">السجل محفوظ في هذا الجهاز.</p></div>'}
+function mSnap(){var c=JSON.parse(JSON.stringify(MS));c.hist=[];MS.hist.push(c);if(MS.hist.length>80)MS.hist.shift()}
+function mUndo(){if(!MS.hist.length)return;var h=MS.hist.pop(),keep=MS.hist;MS=h;MS.hist=keep;MS.brk=null;MS.clock=0}
+function mSetsWon(){var sw=[0,0];MS.sets.forEach(function(x){sw[x[0]>x[1]?0:1]++});return sw}
+function mSetScoreW(w){return MS.sets.map(function(x){return w?x[1]+'–'+x[0]:x[0]+'–'+x[1]}).join(', ')}
+/* ===== TENNIS ===== */
+function mTenCall(){var s=MS.server,a=MS.pts[s],b=MS.pts[1-s];
+ if(MS.tb){if(a===b)return [a+' all',n(a)+' للجميع'];var ld=a>b?s:1-s,hi=Math.max(a,b),lo=Math.min(a,b);return [hi+'–'+lo+' '+mN(ld),n(hi)+'–'+n(lo)+' لـ '+mN(ld)]}
+ if(a>=3&&b>=3){if(a===b)return MS.ad?['Deuce','تعادل (Deuce)']:['Deuce. Deciding point, receiver\'s choice','تعادل. النقطة الحاسمة: المستقبِلة تختار الجهة'];var w=a>b?s:1-s;return ['Advantage '+mN(w),'أفضلية '+mN(w)]}
+ if(a===b)return [W_EN[a]+' all',W_AR[a]+' للجميع'];return [W_EN[a]+'–'+W_EN[b],W_AR[a]+'–'+W_AR[b]]}
+function mGameWon(w){var setN=MS.sets.length+1,g=MS.games,tbGame=MS.tb;g[w]++;MS.pts=[0,0];MS.second=false;
+ if(tbGame)MS.server=1-MS.tbFirst;else MS.server=1-MS.server;
+ if(MS.fmt==='doubles'&&!tbGame){MS.srvTurn[MS.server]++;MS.srvP[MS.server]=(MS.srvTurn[MS.server]-1)%2}
+ var setWon=tbGame||(g[w]>=6&&g[w]-g[1-w]>=2);
+ if(setWon){MS.sets.push([g[0],g[1]]);var sw=mSetsWon(),need=Math.ceil(MS.best/2),hi=Math.max(g[0],g[1]),lo=Math.min(g[0],g[1]);
+  if(sw[w]>=need){MS.done=true;MS.winner=w;MS.t1=Date.now();mSay('Game, set and match '+mN(w)+(MS.best>1?', '+sw[w]+' sets to '+sw[1-w]:'')+', '+mSetScoreW(w),'انتهت المباراة بفوز '+mN(w)+(MS.best>1?' ('+n(sw[w])+'–'+n(sw[1-w])+')':'')+' '+MS.sets.map(function(x){return n(w?x[1]:x[0])+'–'+n(w?x[0]:x[1])}).join('، '),'end');return}
+  mSay('Game and '+ORD[setN-1]+' set '+mN(w)+', '+hi+'–'+lo,'الشوط والمجموعة '+ORD_AR[setN-1]+' لـ '+mN(w)+'، '+n(hi)+'–'+n(lo),'set');
   var odd=(g[0]+g[1])%2===1;MS.games=[0,0];MS.tb=false;
-  if(MS.mtb&&sw[0]===need-1&&sw[1]===need-1){MS.tb=true;MS.tbTo=10;MS.tbFirst=MS.server;mSay('Match tie-break','شوط كسر تعادل حاسم حتى ١٠')}
-  MS.brk={sec:120,label:'استراحة بين المجموعتين',ends:odd};return}
- var tot=g[0]+g[1],gw=function(x){return x+(x===1?' game':' games')},lead=g[0]===g[1]?(gw(g[0])+' all'):(mN(g[0]>g[1]?0:1)+' leads '+gw(Math.max(g[0],g[1]))+' to '+Math.min(g[0],g[1]));
- mSay('Game '+mN(w)+'. '+lead,'الشوط لـ '+mN(w)+'. '+(g[0]===g[1]?'التعادل '+n(g[0])+'–'+n(g[1]):mN(g[0]>g[1]?0:1)+' تتقدّم '+n(Math.max(g[0],g[1]))+'–'+n(Math.min(g[0],g[1]))));
- if(g[0]===6&&g[1]===6){MS.tb=true;MS.tbTo=7;MS.tbFirst=MS.server;mSay('Tie-break','شوط كسر التعادل')}
- if(tot%2===1)MS.brk={sec:tot===1?0:90,label:tot===1?'تبديل الملعب بلا استراحة':'تبديل الملعب',ends:true}}
-function mTenPoint(w){var p=MS.pts;p[w]++;MS.second=false;
- if(MS.tb){var to=MS.tbTo||7;if(p[w]>=to&&p[w]-p[1-w]>=2){mGameWon(w);return}var tot=p[0]+p[1];if(tot%2===1)MS.server=1-MS.server;var c=mTenScoreCall();mSay(c[0],c[1]);if(tot%6===0)MS.brk={sec:0,label:'تبديل الملعب في شوط كسر التعادل',ends:true};return}
+  if(MS.mtb&&sw[0]===need-1&&sw[1]===need-1){MS.tb=true;MS.tbTo=10;MS.tbFirst=MS.server;mSay('Match tie-break, '+mN(MS.server)+' to serve','شوط كسر تعادل حاسم حتى ١٠ نقاط، ترسل '+mN(MS.server),'info')}
+  else mSay(ORD[setN].charAt(0).toUpperCase()+ORD[setN].slice(1)+' set, '+mN(MS.server)+' to serve','المجموعة '+ORD_AR[setN]+'، ترسل '+mN(MS.server),'info');
+  MS.brk={sec:120,time:90,warn:105,label:'استراحة بين المجموعتين (١٢٠ ثانية)',ends:odd,until:Date.now()+120000};return}
+ var tot=g[0]+g[1],sN=ORD[setN-1]+' set',gw=function(x){return x+(x===1?' game':' games')};
+ if(g[0]===6&&g[1]===6){MS.tb=true;MS.tbTo=7;MS.tbFirst=MS.server;mSay('Game '+mN(w)+', 6 games all. Tie-break','الشوط لـ '+mN(w)+'، التعادل ٦–٦. شوط كسر التعادل','set')}
+ else if(g[0]===g[1])mSay('Game '+mN(w)+', '+gw(g[0])+' all, '+sN,'الشوط لـ '+mN(w)+'، التعادل '+n(g[0])+'–'+n(g[1])+'، المجموعة '+ORD_AR[setN-1],'game');
+ else{var ld=g[0]>g[1]?0:1;mSay('Game '+mN(w)+', '+mN(ld)+' leads '+Math.max(g[0],g[1])+'–'+Math.min(g[0],g[1])+', '+sN,'الشوط لـ '+mN(w)+'، '+mN(ld)+' تتقدّم '+n(Math.max(g[0],g[1]))+'–'+n(Math.min(g[0],g[1]))+'، المجموعة '+ORD_AR[setN-1],'game')}
+ if(tot%2===1){if(tot===1)MS.brk={sec:0,label:'تبديل الملعب بلا استراحة بعد الشوط الأول',ends:true};else MS.brk={sec:90,time:60,warn:75,label:'تبديل الملعب (٩٠ ثانية)',ends:true,until:Date.now()+90000}}}
+function mTenPoint(w){var p=MS.pts;p[w]++;MS.second=false;MS.st[w].pts++;
+ if(MS.tb){if(p[w]>=MS.tbTo&&p[w]-p[1-w]>=2){mGameWon(w);return}var tot=p[0]+p[1];if(tot%2===1)MS.server=1-MS.server;var c=mTenCall();mSay(c[0],c[1],'score');if(tot%6===0)MS.brk={sec:0,label:'تبديل الملعب في شوط كسر التعادل (بلا استراحة)',ends:true};return}
  var a=p[w],b=p[1-w];if((MS.ad&&a>=4&&a-b>=2)||(!MS.ad&&a>=4)){mGameWon(w);return}
- if(!MS.ad&&a===3&&b===3){mSay('Deciding point, receiver\'s choice','النقطة الحاسمة: المستقبِلة تختار جهة الاستقبال')}
- var c=mTenScoreCall();mSay(c[0],c[1])}
-/* badminton */
+ var c=mTenCall();mSay(c[0],c[1],'score')}
+/* ===== BADMINTON (BWF) ===== */
 function mBadTo(){return MS.bsys===15?[15,21,8]:[21,30,11]}
-function mBadPoint(w){var T2=mBadTo(),p=MS.pts,srv=MS.server;p[w]++;
- if(MS.fmt==='doubles'){if(w===srv){MS.pos[w]=[MS.pos[w][1],MS.pos[w][0]]}}
- var ev=p[w]%2===0;MS.server=w;
- if(MS.fmt==='doubles'){MS.srvP[w]=ev?MS.pos[w][0]:MS.pos[w][1]}
- var a=p[w],b=p[1-w],won=(a>=T2[0]&&a-b>=2)||a===T2[1];
- if(won){var gN=MS.sets.length+1;MS.sets.push([p[0],p[1]]);var sw=[0,0];MS.sets.forEach(function(x){sw[x[0]>x[1]?0:1]++});
-  if(sw[w]>=2){MS.done=true;MS.winner=w;mSay('Match won by '+mN(w)+', '+MS.sets.map(function(x){return w?x[1]+'–'+x[0]:x[0]+'–'+x[1]}).join(', '),'انتهت المباراة بفوز '+mN(w));return}
-  mSay((gN===1?'First':'Second')+' game won by '+mN(w)+', '+Math.max(a,b)+'–'+Math.min(a,b),'الشوط '+n(gN)+' لـ '+mN(w)+' ('+n(Math.max(a,b))+'–'+n(Math.min(a,b))+')');
-  MS.pts=[0,0];MS.pos=[[0,1],[0,1]];MS.server=w;MS.srvP[w]=0;MS.brk={sec:120,label:'استراحة بين الشوطين وتبديل الملعب',ends:true};return}
- var call=(w!==srv?'Service over, ':'')+a+(a===b?' all':'–'+b);
- if((a===T2[0]-1||(a>=T2[0]-1&&a>b))&&a>b){var sw2=[0,0];MS.sets.forEach(function(x){sw2[x[0]>x[1]?0:1]++});call+=(sw2[w]===1?', match point':', game point')}
- mSay(call,(w!==srv?'انتقل الإرسال، ':'')+n(a)+'–'+n(b));
- if(a===T2[2]&&b<T2[2]){var third=MS.sets.length===2;MS.brk={sec:60,label:third?'استراحة الـ'+n(T2[2])+' وتبديل الملعب في الشوط الثالث':'استراحة عند '+n(T2[2]),ends:third};mSay(a+'–'+b+', interval','استراحة')}}
-/* actions */
-function mPoint(w){if(MS.done)return;mSnap();var rs=MS.reason;MS.reason='';
- var RC={out:['Out','خارج'],net:['Net','الشبكة'],nu:['Not up','ارتدت مرتين'],touch:['Touch','لمس الشبكة'],ace:['Ace','إرسال ساحق'],wn:['','']};
- if(rs&&RC[rs]&&RC[rs][0])mSay(RC[rs][0]+'!',RC[rs][1]);
- if(MS.sp==='tennis')mTenPoint(w);else mBadPoint(w);mSave()}
-function mFault(){if(MS.done)return;mSnap();if(MS.sp==='badminton'){mSay('Fault','خطأ إرسال');var r=1-MS.server;MS.reason='';if(MS.sp==='tennis')mTenPoint(r);else mBadPoint(r);mSave();return}
- if(!MS.second){MS.second=true;mSay('Fault','خطأ: الإرسال الثاني')}else{mSay('Double fault','خطأ مزدوج');MS.second=false;mTenPoint(1-MS.server)}mSave()}
-function mLet(){if(MS.done)return;mSay(MS.sp==='tennis'?('Let, '+(MS.second?'second':'first')+' service'):'Let','إعادة'+(MS.sp==='tennis'?(MS.second?' الإرسال الثاني':' الإرسال الأول'):' النقطة'));mSave()}
-function mOpen(){var r=MS.right,l=1-r,s=MS.server,lng=MS.fmt==='doubles'?'team':'',sp=MS.sp==='tennis';
- mSay('Ladies and gentlemen, welcome to this match. On my right, '+mN(r)+'. On my left, '+mN(l)+'. '+mN(MS.toss)+' won the toss and elected to '+(MS.elect==='serve'?'serve':'receive')+'. '+mN(s)+' to serve. '+(sp?'Play.':'Love all, play.'),
-  'سيداتي، أهلًا بكن في هذه المباراة. على يميني '+mN(r)+'، وعلى يساري '+mN(l)+'. فازت '+mN(MS.toss)+' بالقرعة واختارت '+(MS.elect==='serve'?'الإرسال':'الاستقبال')+'. ترسل '+mN(s)+'. '+(sp?'العبن.':'صفر للجميع، العبن.'))}
-/* views */
-function mScoreRow(t){var sp=MS.sp==='tennis',srv=MS.server===t,ptxt;
+function mBadPoint(w){var T2=mBadTo(),p=MS.pts,srv=MS.server;p[w]++;MS.st[w].pts++;
+ if(MS.fmt==='doubles'&&w===srv)MS.pos[w]=[MS.pos[w][1],MS.pos[w][0]];
+ MS.server=w;if(MS.fmt==='doubles')MS.srvP[w]=p[w]%2===0?MS.pos[w][0]:MS.pos[w][1];
+ var a=p[w],b=p[1-w],won=(a>=T2[0]&&a-b>=2)||a===T2[1],gN=MS.sets.length+1;
+ if(won){MS.sets.push([p[0],p[1]]);var sw=mSetsWon();
+  if(sw[w]>=2){MS.done=true;MS.winner=w;MS.t1=Date.now();mSay('Match won by '+mN(w)+', '+mSetScoreW(w),'انتهت المباراة بفوز '+mN(w)+' '+MS.sets.map(function(x){return n(w?x[1]:x[0])+'–'+n(w?x[0]:x[1])}).join('، '),'end');return}
+  mSay((gN===1?'First':'Second')+' game won by '+mN(w)+', '+Math.max(a,b)+'–'+Math.min(a,b),'الشوط '+(gN===1?'الأول':'الثاني')+' لـ '+mN(w)+'، '+n(Math.max(a,b))+'–'+n(Math.min(a,b)),'set');
+  MS.pts=[0,0];MS.pos=[[0,1],[0,1]];MS.server=w;MS.srvP[w]=0;
+  mSay(sw[0]===1&&sw[1]===1?'One game all':'Second game','الشوط '+(sw[0]===1&&sw[1]===1?'الحاسم: التعادل ١–١':'الثاني'),'info');
+  MS.brk={sec:120,time:100,label:'استراحة بين الشوطين (١٢٠ ثانية) وتبديل الملعب',ends:true,until:Date.now()+120000};return}
+ var call=(w!==srv?'Service over, ':'')+a+(a===b?' all':'–'+b),ar=(w!==srv?'انتقل الإرسال، ':'')+n(a)+(a===b?' للجميع':'–'+n(b));
+ var sw2=mSetsWon(),gp=a>b&&(a>=T2[0]-1)&&(a===T2[1]-1||a-b>=1);if(gp){call+=sw2[w]===1?', match point':', game point';ar+=sw2[w]===1?'، نقطة المباراة':'، نقطة الشوط'}
+ if(a===T2[2]&&b<T2[2]){call+=', interval';ar+='، استراحة';var third=MS.sets.length===2;MS.brk={sec:60,time:40,label:third?'استراحة (٦٠ ثانية) وتبديل الملعب في الشوط الحاسم':'استراحة (٦٠ ثانية)',ends:third,until:Date.now()+60000}}
+ mSay(call,ar,'score')}
+/* ===== actions ===== */
+var M_RS={tennis:[['wn','ضربة فائزة','',1],['ace','إرسال ساحق (Ace)','',1],['out','خارج','Out',0],['into','في الشبكة','',0],['nu','ارتدت مرتين','Not up',0],['touch','لمس الشبكة','Touch',0],['through','عبرت من الشبكة','Through',0],['foul','ضربة غير قانونية','Foul shot',0],['hind','عرقلة','Hindrance',0]],
+ badminton:[['wn','ضربة فائزة','',1],['out','خارج','Out',0],['into','لم تعبر الشبكة','',0],['touch','لمس الشبكة','Touch',0],['foul','ضربتان / حمل الريشة','Fault',0]]};
+function mPoint(w){if(MS.done)return;mSnap();var rs=MS.reason,R=(M_RS[MS.sp].filter(function(x){return x[0]===rs})[0]);MS.reason='';
+ if(R){if(R[2])mSay(R[2],R[1],'call');if(rs==='ace')MS.st[w].ace++;else if(R[3])MS.st[w].wn++;else MS.st[1-w].ue++}
+ MS.clock=Date.now()+25000;if(MS.sp==='tennis')mTenPoint(w);else mBadPoint(w);mSave()}
+function mFault(foot){if(MS.done)return;mSnap();var s=MS.server;
+ if(MS.sp==='badminton'){mSay('Fault','خطأ إرسال','call');MS.clock=Date.now()+25000;mBadPoint(1-s);mSave();return}
+ mSay(foot?'Foot fault':'Fault',foot?'خطأ قدم':'خطأ إرسال','call');
+ if(!MS.second){MS.second=true}else{MS.second=false;MS.st[s].df++;MS.clock=Date.now()+25000;mTenPoint(1-s)}mSave()}
+function mNetLet(){if(MS.done)return;mSay(MS.sp==='tennis'?'Let, '+(MS.second?'second':'first')+' service':'Let',MS.sp==='tennis'?'إعادة '+(MS.second?'الإرسال الثاني':'الإرسال الأول'):'إعادة النقطة','call');mSave()}
+function mCorr(){if(MS.done||!MS.hist.length)return;mUndo();mSay('Correction','تصحيح: تُلغى النداء السابق','call');mSave()}
+var CV_T=[['delay','تأخير اللعب','Delay of game'],['obs','ألفاظ نابية','Audible obscenity'],['racq','إساءة للمضرب','Racquet abuse'],['ball','إساءة للكرة','Ball abuse'],['verbal','إساءة لفظية','Verbal abuse'],['uns','سلوك غير رياضي','Unsportsmanlike conduct'],['coach','توجيه غير مسموح','Coaching']];
+function mCode(t,k){if(MS.done)return;mSnap();var c=CV_T.filter(function(x){return x[0]===k})[0],lvl=MS.cv[t]++,ttl=MS.names[t][0]?'Ms '+mN(t):mN(t);
+ var pen=lvl===0?['Warning','إنذار']:lvl===1?['Point penalty','خصم نقطة']:['Game penalty','خصم شوط'];
+ mSay('Code violation, '+c[2]+', '+pen[0]+', '+ttl,'مخالفة سلوك: '+c[1]+'، '+pen[1]+'، '+mN(t),'code');
+ if(lvl===1){if(MS.sp==='tennis')mTenPoint(1-t);else mBadPoint(1-t)}else if(lvl>=2&&MS.sp==='tennis'){MS.pts=[0,0];mGameWon(1-t)}mSave()}
+function mTime(t){if(MS.done)return;mSnap();var lvl=MS.tv[t]++,ttl=MS.names[t][0]?'Ms '+mN(t):mN(t),srv=MS.server===t;
+ if(lvl===0){mSay('Time violation, warning, '+ttl,'مخالفة وقت: إنذار، '+mN(t),'code')}
+ else if(srv&&MS.sp==='tennis'){mSay('Time violation, fault, '+ttl,'مخالفة وقت: خسارة الإرسال، '+mN(t),'code');if(!MS.second)MS.second=true;else{MS.second=false;MS.st[t].df++;mTenPoint(1-t)}}
+ else{mSay('Time violation, point penalty, '+ttl,'مخالفة وقت: خصم نقطة، '+mN(t),'code');if(MS.sp==='tennis')mTenPoint(1-t);else mBadPoint(1-t)}mSave()}
+function mIntro(){var r=MS.right,l=1-r,sp=MS.sp==='tennis',fmt=MS.fmt==='doubles'?'doubles':'singles';
+ var form=sp?(MS.best===1?'one tie-break set':'best of three tie-break sets'+(MS.mtb?', with a match tie-break in lieu of a third set':'')+(MS.ad?'':', no-ad scoring')):(MS.bsys===15?'best of three games of 15 points':'best of three games of 21 points');
+ mSay((sp?'This is a'+(MS.round?' '+MS.round+' round':'')+' '+fmt+' match, '+form+'. ':'Ladies and gentlemen. ')+'On my right, '+mN(r)+'; on my left, '+mN(l)+'. '+mN(MS.toss)+' won the toss and elected to '+(MS.elect==='serve'?'serve':'receive')+'.',
+  (sp?'مباراة '+(fmt==='doubles'?'زوجي':'فردي')+'، '+(MS.best===1?'مجموعة واحدة بكسر تعادل':'أفضل ثلاث مجموعات بكسر تعادل'+(MS.mtb?' وشوط حاسم بدل الثالثة':''))+'. ':'سيداتي. ')+'على يميني '+mN(r)+'، وعلى يساري '+mN(l)+'. فازت '+mN(MS.toss)+' بالقرعة واختارت '+(MS.elect==='serve'?'الإرسال':'الاستقبال')+'.','info')}
+function mPlay(){var s=MS.server;MS.wu=0;MS.t0=MS.t0||Date.now();mSay(MS.sp==='tennis'?mN(s)+' to serve, play':mN(s)+' to serve; love all; play',MS.sp==='tennis'?'ترسل '+mN(s)+'، العبن':'ترسل '+mN(s)+'، صفر للجميع، العبن','info')}
+/* ===== views ===== */
+function mScoreRow(t){var sp=MS.sp==='tennis',srv=MS.server===t&&!MS.done,ptxt;
  if(sp){var a=MS.pts[t],b=MS.pts[1-t];ptxt=MS.tb?String(a):(a>=3&&b>=3?(a===b?'40':(a>b?'AD':'40')):['0','15','30','40'][Math.min(a,3)])}else ptxt=String(MS.pts[t]);
  var who=MS.fmt==='doubles'&&srv?mPN(t,MS.srvP[t]):'';
- return '<div class="m-row'+(srv?' srv':'')+(MS.winner===t?' win':'')+'"><b class="m-nm">'+(srv?'<i class="m-ball'+(sp?'':' sh')+'" title="ترسل"></i>':'')+esc(mN(t))+(who?'<small>ترسل: '+esc(who)+'</small>':'')+'</b>'+MS.sets.map(function(x){return '<span class="m-set">'+x[t]+'</span>'}).join('')+(sp&&!MS.done?'<span class="m-set cur">'+MS.games[t]+'</span>':'')+'<span class="m-pt">'+(MS.done?'':ptxt)+'</span></div>'}
-function mBoard(){return '<div class="m-board'+(MS.big?' big':'')+'" dir="ltr">'+mScoreRow(0)+mScoreRow(1)+(MS.tb?'<div class="m-tag">TIE-BREAK</div>':'')+(MS.second?'<div class="m-tag sec">2nd SERVE</div>':'')+'</div>'}
-function mSetup(){var D=MS,b=function(k,v,t){return '<button type="button" data-m-set="'+k+':'+v+'" aria-pressed="'+(String(D[k])===String(v))+'">'+t+'</button>'},inp=function(t,i,ph){return '<input type="text" maxlength="24" data-m-name="'+t+':'+i+'" value="'+esc(D.names[t][i]||'')+'" placeholder="'+ph+'">'};
- return '<div class="m-card"><h3>١. المباراة</h3><div class="m-seg">'+b('sp','tennis','تنس')+b('sp','badminton','ريشة')+'</div><div class="m-seg">'+b('fmt','singles','فردي')+b('fmt','doubles','زوجي')+'</div>'
- +(D.sp==='tennis'?'<div class="m-seg">'+b('best',1,'مجموعة واحدة')+b('best',3,'أفضل ٣ مجموعات')+'</div><div class="m-seg">'+b('ad','true','بنظام الأفضلية')+b('ad','false','نقطة حاسمة (No-Ad)')+'</div>'+(D.best==3?'<div class="m-seg">'+b('mtb','false','مجموعة ثالثة كاملة')+b('mtb','true','شوط حاسم حتى ١٠ بدل الثالثة')+'</div>':''):'<div class="m-seg">'+b('bsys',21,'نظام ٢١ نقطة')+b('bsys',15,'نظام ١٥ نقطة (٢٠٢٧)')+'</div>')+'</div>'
- +'<div class="m-card"><h3>٢. اللاعبات</h3><div class="m-team"><b>'+(D.fmt==='doubles'?'الفريق أ':'اللاعبة أ')+'</b>'+inp(0,0,'الاسم')+(D.fmt==='doubles'?inp(0,1,'الشريكة'):'')+'</div><div class="m-team"><b>'+(D.fmt==='doubles'?'الفريق ب':'اللاعبة ب')+'</b>'+inp(1,0,'الاسم')+(D.fmt==='doubles'?inp(1,1,'الشريكة'):'')+'</div></div>'
- +'<div class="m-card"><h3>٣. القرعة والأماكن</h3><p class="muted">من على يمين الحكم؟</p><div class="m-seg">'+b('right',0,esc(mN(0)))+b('right',1,esc(mN(1)))+'</div><p class="muted">من فازت بالقرعة؟</p><div class="m-seg">'+b('toss',0,esc(mN(0)))+b('toss',1,esc(mN(1)))+'</div><p class="muted">واختارت:</p><div class="m-seg">'+b('elect','serve','الإرسال')+b('elect','receive','الاستقبال')+'</div></div>'
- +'<button type="button" class="m-go" data-m-act="start">ابدئي المباراة 🎾</button>'}
-function mLive(){var sp=MS.sp==='tennis',RS=sp?[['wn','ضربة فائزة'],['out','خارج'],['net','في الشبكة'],['nu','ارتدت مرتين'],['touch','لمست الشبكة'],['ace','إرسال ساحق']]:[['wn','ضربة فائزة'],['out','خارج'],['net','في الشبكة'],['touch','لمست الشبكة'],['nu','ضربتان']];
- var c=MS.calls[0];
- return mBoard()+'<div class="m-call" aria-live="polite">'+(c?'<b dir="ltr">'+esc(c[0])+'</b><span>'+esc(c[1])+'</span>':'')+'<button type="button" class="m-mini" data-m-act="voice" aria-pressed="'+MS.voice+'" title="نطق النداء">'+(MS.voice?'🔊':'🔈')+'</button></div>'
- +(MS.brk?mBreak():'')
- +(MS.done?'<div class="m-card m-end"><h3>🏆 '+esc(mN(MS.winner))+'</h3><p>انتهت المباراة. يمكنكِ التراجع عن آخر نقطة أو بدء مباراة جديدة.</p></div>':
-  '<p class="m-lbl">سبب النقطة (اختياري)</p><div class="m-rs">'+RS.map(function(r){return '<button type="button" data-m-rs="'+r[0]+'" aria-pressed="'+(MS.reason===r[0])+'">'+r[1]+'</button>'}).join('')+'</div>'
-  +'<div class="m-pts"><button type="button" data-m-pt="0">+١ '+esc(mN(0))+'</button><button type="button" data-m-pt="1">+١ '+esc(mN(1))+'</button></div>'
-  +'<div class="m-ev">'+(sp?'<button type="button" data-m-act="fault">'+(MS.second?'خطأ مزدوج':'خطأ إرسال (Fault)')+'</button>':'<button type="button" data-m-act="fault">خطأ إرسال</button>')+'<button type="button" data-m-act="let">إعادة (Let)</button></div>')
- +'<div class="m-tools"><button type="button" data-m-act="undo"'+(MS.hist.length?'':' disabled')+'>↶ تراجع</button><button type="button" data-m-act="big">⛶ لوحة كبيرة</button><button type="button" data-m-act="open">📣 النداء الافتتاحي</button><button type="button" data-m-act="new">مباراة جديدة</button></div>'
- +'<details class="m-log"><summary>سجل النداءات</summary><ol>'+MS.calls.map(function(c){return '<li><b dir="ltr">'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></li>'}).join('')+'</ol></details>'}
-function mBreak(){var b=MS.brk;return '<div class="m-brk"><b>'+esc(b.label)+(b.ends?' ↔':'')+'</b>'+(b.sec?'<span class="m-tm" data-m-tm="'+(Date.now()+b.sec*1000)+'">'+b.sec+'</span>':'')+'<button type="button" data-m-act="brkok">متابعة</button></div>'}
+ return '<div class="m-row'+(srv?' srv':'')+(MS.winner===t?' win':'')+'" data-m-row="'+t+'"><b class="m-nm">'+(srv?'<i class="m-ball'+(sp?'':' sh')+'"></i>':'')+'<span>'+esc(mN(t))+'</span>'+(MS.cv[t]||MS.tv[t]?'<em class="m-cv">'+(MS.cv[t]?'CV'+MS.cv[t]:'')+(MS.tv[t]?' TV'+MS.tv[t]:'')+'</em>':'')+(who?'<small>'+esc(who)+'</small>':'')+'</b>'+MS.sets.map(function(x){return '<span class="m-set'+(x[t]>x[1-t]?' w':'')+'">'+x[t]+(sp&&x[0]+x[1]===13&&x[t]===6?'':'')+'</span>'}).join('')+(sp&&!MS.done?'<span class="m-set cur">'+MS.games[t]+'</span>':'')+'<span class="m-pt">'+(MS.done?(MS.winner===t?'✓':''):ptxt)+'</span></div>'}
+function mBoard(){var el=MS.t0?Math.floor(((MS.t1||Date.now())-MS.t0)/60000):0;
+ return '<div class="m-board" dir="ltr"><div class="m-bh"><span>'+(MS.sp==='tennis'?'TENNIS':'BADMINTON')+' · '+(MS.fmt==='doubles'?'DOUBLES':'SINGLES')+'</span><span>'+(MS.tb?(MS.tbTo===10?'MATCH TIE-BREAK':'TIE-BREAK'):'')+(MS.second?' · 2ND SERVE':'')+'</span><span data-m-el>'+(MS.t0?Math.floor(el/60)+':'+String(el%60).padStart(2,'0'):'')+'</span></div>'+mScoreRow(0)+mScoreRow(1)+(MS.clock&&!MS.done&&!MS.brk?'<div class="m-clock" data-m-clock="'+MS.clock+'">25</div>':'')+'</div>'}
+function mSetup(){var D=MS,b=function(k,v,t){return '<button type="button" data-m-set="'+k+':'+v+'" aria-pressed="'+(String(D[k])===String(v))+'">'+t+'</button>'},inp=function(t,i,ph){return '<input type="text" maxlength="24" data-m-name="'+t+':'+i+'" value="'+esc(D.names[t][i]||'')+'" placeholder="'+ph+'" autocomplete="off">'};
+ return '<div class="m-card"><h3>١. نوع المباراة</h3><div class="m-seg">'+b('sp','tennis','تنس')+b('sp','badminton','ريشة طائرة')+'</div><div class="m-seg">'+b('fmt','singles','فردي')+b('fmt','doubles','زوجي')+'</div>'
+ +(D.sp==='tennis'?'<div class="m-seg">'+b('best',1,'مجموعة واحدة')+b('best',3,'أفضل ٣ مجموعات')+'</div><div class="m-seg">'+b('ad','true','نظام الأفضلية (Advantage)')+b('ad','false','النقطة الحاسمة (No-Ad)')+'</div>'+(D.best==3?'<div class="m-seg">'+b('mtb','false','مجموعة ثالثة كاملة')+b('mtb','true','شوط حاسم حتى ١٠ بدل الثالثة')+'</div>':''):'<div class="m-seg">'+b('bsys',21,'٢١ نقطة')+b('bsys',15,'١٥ نقطة (نظام ٢٠٢٧)')+'</div>')
+ +'<label class="m-lab">الدور (اختياري، بالإنجليزي للنداء)<input type="text" maxlength="20" data-m-round value="'+esc(D.round||'')+'" placeholder="first / quarter-final / final"></label></div>'
+ +'<div class="m-card"><h3>٢. اللاعبات</h3><p class="muted">اكتبيها بالإنجليزي إذا تريدين نطق النداء صحيحًا.</p><div class="m-team"><b>'+(D.fmt==='doubles'?'الفريق أ':'اللاعبة أ')+'</b>'+inp(0,0,'Name')+(D.fmt==='doubles'?inp(0,1,'Partner'):'')+'</div><div class="m-team"><b>'+(D.fmt==='doubles'?'الفريق ب':'اللاعبة ب')+'</b>'+inp(1,0,'Name')+(D.fmt==='doubles'?inp(1,1,'Partner'):'')+'</div></div>'
+ +'<div class="m-card"><h3>٣. القرعة والأماكن</h3><p class="muted">على يمين الحكم:</p><div class="m-seg">'+b('right',0,'أ')+b('right',1,'ب')+'</div><p class="muted">فازت بالقرعة:</p><div class="m-seg">'+b('toss',0,'أ')+b('toss',1,'ب')+'</div><p class="muted">واختارت:</p><div class="m-seg">'+b('elect','serve','الإرسال')+b('elect','receive','الاستقبال')+'</div></div>'
+ +'<div class="m-go2"><button type="button" class="m-go alt" data-m-act="warm">⏱ الإحماء (٥ دقائق) ثم البدء</button><button type="button" class="m-go" data-m-act="start">ابدئي المباراة مباشرة</button></div>'+mHistHTML()}
+function mCallBox(){var c=MS.calls[0];return '<div class="m-call k-'+(c?c[2]:'')+'" aria-live="polite">'+(c?'<b dir="ltr">'+esc(c[0])+'</b><span>'+esc(c[1])+'</span>':'<span>جاهزة</span>')+'<button type="button" class="m-mini" data-m-act="voice" aria-pressed="'+MS.voice+'" aria-label="نطق النداء">'+(MS.voice?'🔊':'🔈')+'</button></div>'}
+function mLive(){var sp=MS.sp==='tennis';
+ if(MS.wu)return mBoard()+mCallBox()+'<div class="m-brk"><b>الإحماء</b><span class="m-tm" data-m-wu="'+MS.wu+'">5:00</span><button type="button" data-m-act="play">ابدئي (Play)</button></div><div class="m-tools"><button type="button" data-m-act="intro">📣 التقديم والقرعة</button><button type="button" data-m-act="new">مباراة جديدة</button></div>';
+ var h=mBoard()+mCallBox()+(MS.brk?mBreak():'');
+ if(MS.done)return h+mParty()+mReport()+mHistHTML()+'<div class="m-tools"><button type="button" data-m-act="undo">↶ تراجع</button><button type="button" data-m-act="new">مباراة جديدة</button></div>';
+ h+='<p class="m-lbl">سبب النقطة أو نداء الحكم (اختياري، قبل منح النقطة)</p><div class="m-rs">'+M_RS[MS.sp].map(function(r){return '<button type="button" data-m-rs="'+r[0]+'" aria-pressed="'+(MS.reason===r[0])+'">'+r[1]+(r[2]?' <i dir="ltr">'+r[2]+'</i>':'')+'</button>'}).join('')+'</div>'
+ +'<div class="m-pts"><button type="button" data-m-pt="0"><small>نقطة لـ</small>'+esc(mN(0))+'</button><button type="button" data-m-pt="1"><small>نقطة لـ</small>'+esc(mN(1))+'</button></div>'
+ +'<div class="m-ev">'+(sp?'<button type="button" data-m-act="fault">'+(MS.second?'Fault (الثاني)':'Fault')+'</button><button type="button" data-m-act="foot">Foot fault</button><button type="button" data-m-act="let">Net · Let</button>':'<button type="button" data-m-act="fault">Fault</button><button type="button" data-m-act="let">Let</button>')+'<button type="button" data-m-act="corr">Correction</button></div>'
+ +'<details class="m-more"'+(MS.moreOpen?' open':'')+'><summary>المخالفات (Code & Time violations)</summary><div class="m-cvp">'+[0,1].map(function(t){return '<div><b>'+esc(mN(t))+'</b><button type="button" data-m-tv="'+t+'">Time violation</button>'+CV_T.map(function(c){return '<button type="button" data-m-cv="'+t+':'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>'}).join('')+'</div><p class="muted">التدرّج حسب جدول العقوبات: إنذار، ثم خصم نقطة، ثم خصم شوط. مخالفة الوقت: إنذار، ثم خسارة الإرسال للمرسلة أو خصم نقطة للمستقبِلة.</p></details>'
+ +'<div class="m-tools"><button type="button" data-m-act="undo"'+(MS.hist.length?'':' disabled')+'>↶ تراجع</button><button type="button" data-m-act="big">⛶ لوحة كبيرة</button><button type="button" data-m-act="intro">📣 التقديم</button><button type="button" data-m-act="new">مباراة جديدة</button></div>'
+ +'<details class="m-log"><summary>سجل النداءات</summary><ol>'+MS.calls.map(function(c){return '<li class="k-'+c[2]+'"><b dir="ltr">'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></li>'}).join('')+'</ol></details>';return h}
+function mReport(){var d=MS.t0?Math.round(((MS.t1||Date.now())-MS.t0)/60000):0,S=MS.st,row=function(l,k){return '<tr><td>'+S[0][k]+'</td><th>'+l+'</th><td>'+S[1][k]+'</td></tr>'};
+ return '<div class="m-card m-rep"><h3>🏆 '+esc(mN(MS.winner))+'</h3><p class="muted">'+MS.sets.map(function(x){return n(x[MS.winner])+'–'+n(x[1-MS.winner])}).join('، ')+(d?' · المدة '+n(d)+' دقيقة':'')+'</p><table dir="rtl"><thead><tr><th>'+esc(mN(0))+'</th><th></th><th>'+esc(mN(1))+'</th></tr></thead><tbody>'+row('مجموع النقاط','pts')+(MS.sp==='tennis'?row('الإرسال الساحق','ace')+row('الأخطاء المزدوجة','df'):'')+row('الضربات الفائزة','wn')+row('الأخطاء','ue')+'</tbody></table><button type="button" class="m-copy" data-m-act="copy">نسخ ملخص المباراة</button></div>'}
+function mBreak(){var b=MS.brk;return '<div class="m-brk"><b>'+esc(b.label)+(b.ends?' · تبديل الملعب ↔':'')+'</b>'+(b.sec?'<span class="m-tm" data-m-tm="'+b.until+'">'+Math.floor(b.sec/60)+':'+String(b.sec%60).padStart(2,'0')+'</span>':'')+'<button type="button" data-m-act="brkok">'+(b.sec?'Time':'متابعة')+'</button></div>'}
 function mHTML(){if(!MS)mLoad();if(!MS)MS=mNew();
- return '<div class="mc'+(MS.big?' mc-big':'')+'" id="mc"><div class="m-head"><div><p class="lx-kicker">'+T('ملعب Jewel','Jewel court')+'</p><h2>ابدئي مباراتكِ</h2><p class="muted">لوحة نتيجة ونداءات الحكم كما في البطولات، للتنس والريشة. تعمل حتى لو حكّمتِ لنفسكِ.</p></div></div><div class="m-in">'+(MS.stage==='setup'?mSetup():mLive())+'</div></div>'}
+ return '<div class="mc'+(MS.big?' mc-big':'')+'" id="mc"><div class="m-head"><p class="lx-kicker">'+T('ملعب Jewel','Jewel court')+'</p><h2>ابدئي مباراتكِ</h2><p class="muted">لوحة الحكم كما في إجراءات الاتحاد الدولي للتنس للحكام (ITF 2025) وتعليمات الاتحاد الدولي للريشة: النداءات الرسمية، والوقت بين النقاط، والاستراحات، والمخالفات، وتقرير المباراة.</p></div><div class="m-in">'+(MS.stage==='setup'?mSetup():mLive())+'</div></div>'}
 function mRedraw(){var el=document.querySelector('#mc .m-in');if(el){el.innerHTML=MS.stage==='setup'?mSetup():mLive();document.getElementById('mc').classList.toggle('mc-big',!!MS.big)}}
-setInterval(function(){var t=document.querySelector('[data-m-tm]');if(!t)return;var left=Math.max(0,Math.round((+t.dataset.mTm-Date.now())/1000));t.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left===0&&!t.dataset.done){t.dataset.done=1;mSay('Time','انتهى الوقت');mRedraw()}},500);
+setInterval(function(){if(!MS||!document.getElementById('mc'))return;var now=Date.now(),t,left;
+ if(t=document.querySelector('[data-m-tm]')){left=Math.max(0,Math.round((+t.dataset.mTm-now)/1000));t.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');var b=MS.brk;if(b){var el=b.sec-left;if(b.time&&el>=b.time&&!b.saidT){b.saidT=1;mSay('Time','انتهى الوقت: إلى الملعب','info');var cb=document.querySelector('#mc .m-call');if(cb)cb.outerHTML=mCallBox()}if(b.warn&&el>=b.warn&&!b.saidW){b.saidW=1;mSay('15 seconds','١٥ ثانية','info');var cb2=document.querySelector('#mc .m-call');if(cb2)cb2.outerHTML=mCallBox()}}}
+ if(t=document.querySelector('[data-m-clock]')){left=Math.max(0,Math.ceil((+t.dataset.mClock-now)/1000));t.textContent=left;t.classList.toggle('low',left<=5)}
+ if(t=document.querySelector('[data-m-wu]')){left=Math.max(0,Math.round((+t.dataset.mWu-now)/1000));t.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');[[180,'Three minutes','٣ دقائق'],[120,'Two minutes','دقيقتان'],[60,'One minute','دقيقة'],[30,'Thirty seconds','٣٠ ثانية'],[0,'Time','انتهى الإحماء']].forEach(function(x){var k='wu'+x[0];if(left<=x[0]&&!MS[k]){MS[k]=1;mSay(x[1],x[2],'info');if(x[0]===120)mIntro();var cb3=document.querySelector('#mc .m-call');if(cb3)cb3.outerHTML=mCallBox()}})}
+ if(t=document.querySelector('[data-m-el]')&&MS.t0&&!MS.done){var m2=Math.floor((now-MS.t0)/60000);document.querySelector('[data-m-el]').textContent=Math.floor(m2/60)+':'+String(m2%60).padStart(2,'0')}},500);
 if(!window.__mB){window.__mB=1;
  document.addEventListener('click',function(e){var root=e.target.closest('#mc');if(!root)return;var b;
   if(b=e.target.closest('[data-m-set]')){var kv=b.dataset.mSet.split(':'),v=kv[1];MS[kv[0]]=(v==='true'?true:v==='false'?false:(isNaN(+v)?v:+v));mSave();mRedraw();return}
   if(b=e.target.closest('[data-m-rs]')){MS.reason=MS.reason===b.dataset.mRs?'':b.dataset.mRs;mRedraw();return}
   if(b=e.target.closest('[data-m-pt]')){mPoint(+b.dataset.mPt);mRedraw();return}
+  if(b=e.target.closest('[data-m-cv]')){var c=b.dataset.mCv.split(':');mCode(+c[0],c[1]);mRedraw();return}
+  if(b=e.target.closest('[data-m-tv]')){mTime(+b.dataset.mTv);mRedraw();return}
+  if(b=e.target.closest('[data-m-hcard]')){var hr=mHist().filter(function(x){return String(x.id)===b.dataset.mHcard})[0];if(hr)mCardShow(hr,b.parentNode.querySelector('.m-cardv'),false);return}
+  if(e.target.closest('.m-more>summary')){setTimeout(function(){var d=root.querySelector('.m-more');MS.moreOpen=!!(d&&d.open)},0)}
   if(b=e.target.closest('[data-m-act]')){var a=b.dataset.mAct;
-   if(a==='start'){var keep={sp:MS.sp,fmt:MS.fmt,names:MS.names,best:MS.best,mtb:MS.mtb,ad:MS.ad,bsys:MS.bsys,right:MS.right,toss:MS.toss,elect:MS.elect};MS=mNew();for(var k in keep)MS[k]=keep[k];MS.stage='live';MS.server=MS.elect==='serve'?MS.toss:1-MS.toss;MS.srvP=[0,0];MS.srvTurn=[0,0];MS.srvTurn[MS.server]=1;mOpen()}
-   else if(a==='fault')mFault();else if(a==='let')mLet();else if(a==='undo')mUndo();else if(a==='voice'){MS.voice=!MS.voice;if(MS.voice&&MS.calls[0]){var vv=MS.voice;mSay(MS.calls[0][0],MS.calls[0][1]);MS.calls.shift()}}
-   else if(a==='open')mOpen();else if(a==='brkok')MS.brk=null;
-   else if(a==='new'){if(MS._confirm){var k2={sp:MS.sp,fmt:MS.fmt,names:MS.names};MS=mNew();MS.sp=k2.sp;MS.fmt=k2.fmt;MS.names=k2.names}else{MS._confirm=1;b.textContent='اضغطي مرة أخرى للتأكيد';setTimeout(function(){if(MS)MS._confirm=0},3000);return}}
-   else if(a==='big'){MS.big=!MS.big;var el=document.documentElement;try{if(MS.big&&el.requestFullscreen)el.requestFullscreen().then(function(){try{screen.orientation.lock('landscape').catch(function(){})}catch(x){}}).catch(function(){});else if(!MS.big&&document.fullscreenElement)document.exitFullscreen()}catch(x){}}
+   if(a==='start'||a==='warm'){var keep={};['sp','fmt','names','best','mtb','ad','bsys','right','toss','elect','round','voice'].forEach(function(k){keep[k]=MS[k]});MS=mNew();for(var k in keep)MS[k]=keep[k];MS.stage='live';MS.server=MS.elect==='serve'?MS.toss:1-MS.toss;MS.srvTurn[MS.server]=1;if(a==='warm'){MS.wu=Date.now()+300000}else{mIntro();mPlay()}}
+   else if(a==='play'){if(!MS.wu120)mIntro();mPlay()}
+   else if(a==='fault')mFault(false);else if(a==='foot')mFault(true);else if(a==='let')mNetLet();else if(a==='corr')mCorr();else if(a==='undo')mUndo();
+   else if(a==='voice'){MS.voice=!MS.voice;if(MS.voice&&MS.calls[0])mSpeak(MS.calls[0][0])}
+   else if(a==='intro')mIntro();else if(a==='brkok'){if(MS.brk&&MS.brk.sec&&!MS.brk.saidT)mSay('Time','انتهى الوقت','info');MS.brk=null;MS.clock=0}
+   else if(a==='card'||a==='share'){var rr=mHist()[0];if(rr)mCardShow(rr,root.querySelector('.m-party .m-cardv'),a==='share');return}
+   else if(a==='copy'){var txt=mN(MS.winner)+' d. '+mN(1-MS.winner)+' '+mSetScoreW(MS.winner);try{navigator.clipboard.writeText(txt).then(function(){b.textContent='تم النسخ ✓'},function(){b.textContent=txt})}catch(x){b.textContent=txt}return}
+   else if(a==='new'){if(MS._confirm){var k2={sp:MS.sp,fmt:MS.fmt,names:MS.names,voice:MS.voice};MS=mNew();for(var kk in k2)MS[kk]=k2[kk]}else{MS._confirm=1;b.textContent='اضغطي مرة أخرى للتأكيد';setTimeout(function(){if(MS)MS._confirm=0},3000);return}}
+   else if(a==='big'){MS.big=!MS.big;var de=document.documentElement;try{if(MS.big&&de.requestFullscreen)de.requestFullscreen().then(function(){try{screen.orientation.lock('landscape').catch(function(){})}catch(x){}}).catch(function(){});else if(!MS.big&&document.fullscreenElement)document.exitFullscreen()}catch(x){}}
    mSave();mRedraw();return}
-  var bt=e.target.closest('.mc-big .m-row');if(bt&&MS.stage==='live'&&!MS.done){var rows=[].slice.call(root.querySelectorAll('.m-row'));mPoint(rows.indexOf(bt));mRedraw()}});
- document.addEventListener('input',function(e){var i=e.target.closest('[data-m-name]');if(!i)return;var kv=i.dataset.mName.split(':');MS.names[+kv[0]][+kv[1]]=i.value;mSave()});
+  var row=e.target.closest('.mc-big [data-m-row]');if(row&&MS.stage==='live'&&!MS.done&&!MS.wu){mPoint(+row.dataset.mRow);mRedraw()}});
+ document.addEventListener('input',function(e){var i;if(i=e.target.closest('[data-m-name]')){var kv=i.dataset.mName.split(':');MS.names[+kv[0]][+kv[1]]=i.value;mSave()}else if(e.target.closest('[data-m-round]')){MS.round=e.target.value;mSave()}});
 }
+
 function vHome(){setTimeout(lx3Start,30);
  var book=coachWa('أهلًا كوتش الجوهرة 🤍\nأرغب في حجز حصتي الأولى.\nالاسم: \nالرياضة (تنس / ريشة): \nعددنا: \nالأوقات المناسبة لي: ');
  var L=[['v-dict','dict','--lx-pink','المعجم','Glossary','مصطلحات الملعب بالعربي والإنجليزي','Court words in Arabic and English'],
