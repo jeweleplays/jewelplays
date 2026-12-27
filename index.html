@@ -1009,6 +1009,7 @@ function coachSignedIn(user){
 function render(){
  var r=route(),h='';
  if(r==='coach'){h=isCoach?coachHTML():coachLoginHTML()}
+ else if(/^v(-|$)/.test(r)){h=visitorHTML(r)}
  else if(ME&&GEN){h=girlHTML(r)}
  else if(r==='join'){h=headerHTML('يسعدني انضمامكِ','نرجو تعبئة بياناتكِ وإرسالها، لأضيفكِ إلى المنصة بإذن الله ')+joinHTML()}
  else if(/^v(-|$)/.test(r))h=visitorHTML(r);
