@@ -105,7 +105,7 @@ main{padding-bottom:calc(var(--nav) + 26px + env(safe-area-inset-bottom));}
   <div class="timer-layout">
     <div class="panel timer-face" id="timerFace" data-phase="ready">
       <div class="phase"><span class="phase-dot" aria-hidden="true"></span><span id="phaseText" aria-live="polite">جاهزة</span></div>
-      <div class="time" id="clock" role="timer" aria-label="الوقت المتبقي">٠٠:٣٠</div>
+      <div class="time" id="clock" role="timer" aria-label="الوقت المتبقي">00:30</div>
       <div class="progress" id="progress" role="progressbar" aria-label="تقدّم الفترة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div>
       <div class="round-line" id="roundText">الجولة ١ من ٦</div>
       <div class="timer-actions"><button id="startPause" class="primary">ابدئي</button><button id="resetTimer" class="outline" data-t="resetTimer">إعادة</button></div>
@@ -218,7 +218,7 @@ const modeName=m=>T(m==="queen"?"queenMode":"twoMode");
 const setText=(id,v)=>{$(id).textContent=v};
 const announce=(kind,key,vars={})=>{lastStatus[kind]=key?{key,vars}:null;setText(kind==="timer"?"timerStatus":kind==="score"?"scoreStatus":"copyStatus",key?T(key,vars):"")};
 function refreshStatus(){for(const kind of ["timer","score","copy"]){const v=lastStatus[kind];announce(kind,v?.key||null,v?.vars||{})}}
-function fmt(ms){const seconds=Math.max(0,Math.ceil(ms/1000));const raw=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");return lang==="ar"?raw.replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]):raw}
+function fmt(ms,forceWestern=false){const seconds=Math.max(0,Math.ceil(ms/1000));const raw=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");return lang==="ar"&&!forceWestern?raw.replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]):raw}
 function describeDuration(c){return T("duration")+" · "+fmt(C.timerTotal(c)*1000)}
 function currentConfig(){return C.config({work:$("work").value,rest:$("rest").value,rounds:$("rounds").value})}
 function setConfig(c,which){c=C.config(c);timer=C.newTimer(c);preset=which;lastBeep=null;for(const k of ["work","rest","rounds"])$(k).value=String(c[k]);announce("timer",null);renderTimer()}
@@ -227,7 +227,7 @@ function renderTimer(){
  const t=timer,active=t.phase==="work"||t.phase==="rest",base=t.phase==="rest"?t.config.rest*1000:t.config.work*1000;
  const phaseLabel=active&&!t.running?T("paused")+" · "+T(t.phase):T(t.phase);
  $("timerFace").dataset.phase=t.phase;
- setText("phaseText",phaseLabel);setText("clock",fmt(t.remaining));setText("roundText",T("round")+" "+N(t.round)+" "+T("of")+" "+N(t.config.rounds));
+ setText("phaseText",phaseLabel);setText("clock",fmt(t.remaining,true));setText("roundText",T("round")+" "+N(t.round)+" "+T("of")+" "+N(t.config.rounds));
  const progress=t.phase==="done"?100:t.phase==="ready"?0:Math.max(0,Math.min(100,100*(1-t.remaining/base)));
  $("progressFill").style.width=progress+"%";$("progress").setAttribute("aria-valuenow",String(Math.round(progress)));
  setText("startPause",t.running?T("pause"):t.phase==="done"?T("restart"):active?T("resume"):T("start"));
