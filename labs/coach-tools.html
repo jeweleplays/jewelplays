@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#713649">
+<title>أدوات الكوتش | Jewel Plays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#713649;--deep:#4a2632;--pink:#c25e77;--wash:#f8e1e7;--bg:#fff9f7;--paper:#fffdfa;--olive:#3f7b55;--line:#e8d8dc;--muted:#765962;--shadow:0 8px 28px #7136490b;--nav:72px}
+*{box-sizing:border-box}
+html{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;scrollbar-gutter:stable}
+html[lang=en]{font-family:"DM Sans",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--deep);line-height:1.5;font-size:15px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:1px solid transparent;border-radius:13px;background:var(--paper);min-height:48px;padding:9px 12px;font-weight:600}
+button:disabled{opacity:.46;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+button:not(:disabled):active{transform:translateY(1px)}
+a{color:var(--wine)}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.25rem,3.2vw,1.6rem);line-height:1.35}h2{font-size:1.1rem}h3{font-size:1rem}
+.shell{max-width:940px;margin-inline:auto;padding-inline:16px}
+.header{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:14px}
+.brand{font-family:"Pinyon Script",cursive;font-size:34px;font-weight:400;line-height:1;color:var(--wine);white-space:nowrap;direction:ltr}
+.brand-sub{font-size:.74rem;color:var(--muted);font-weight:500;margin-top:2px}
+.head-actions{display:flex;gap:8px;align-items:center}.language{border:1px solid var(--line);border-radius:100px;min-width:48px;min-height:44px}
+.section-head{margin:0 0 14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.section-head p{color:var(--muted);font-size:.86rem;margin-top:3px}
+main{padding-bottom:calc(var(--nav) + 26px + env(safe-area-inset-bottom));}
+.panel,.surface{border:1px solid var(--line);background:var(--paper);border-radius:18px;box-shadow:var(--shadow)}
+.surface{padding:15px}
+.timer-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.timer-face{padding:20px 14px 16px;text-align:center;background:#f5e6e9;min-width:0}
+.timer-face[data-phase=work]{background:#e8f0e5;border-color:#b6cdb8}.timer-face[data-phase=rest]{background:#f8e7ec}.timer-face[data-phase=done]{background:#f5eee3}
+.phase{display:inline-flex;align-items:center;gap:6px;border-radius:99px;background:var(--paper);padding:6px 13px;color:var(--wine);font-weight:700;font-size:.87rem}
+.phase-dot{width:9px;height:9px;border-radius:50%;background:var(--pink)}.timer-face[data-phase=work] .phase-dot{background:var(--olive)}
+.time{font-size:clamp(4.9rem,16vw,7.5rem);font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.06em;line-height:1.18;direction:ltr;color:var(--deep);margin:3px 0}
+.progress{height:8px;background:#ffffffb0;border-radius:20px;overflow:hidden;margin:8px 10px}
+.progress span{height:100%;display:block;background:var(--wine);border-radius:20px;width:0;transition:width .18s linear}
+.timer-face[data-phase=work] .progress span{background:var(--olive)}
+.round-line{font-weight:600;font-size:.93rem}
+.timer-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,.43fr);gap:8px;margin-top:16px}
+.primary{background:var(--wine);color:white;border-color:var(--wine)}.outline{border-color:var(--line);background:var(--paper)}.soft{background:var(--wash);color:var(--wine)}.primary,.timer-actions button{min-height:56px}
+.secondary-inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:10px}
+.mini{font-size:.83rem;color:var(--muted)}
+.preset-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 13px}.preset-row button{padding:8px 4px;font-size:.82rem;border-color:var(--line);min-height:54px;line-height:1.35}.preset-row button[aria-pressed=true]{background:var(--wash);border-color:var(--pink);color:var(--wine)}
+.settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.settings-grid label{display:flex;flex-direction:column;gap:5px;font-size:.77rem;color:var(--muted);font-weight:600;min-width:0}
+.settings-grid input{width:100%;min-width:0;height:50px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:center;font-weight:700;font-size:1.2rem;direction:ltr;padding:6px 3px}
+.settings-grid input:disabled{opacity:.75;background:#f7efef}
+.settings-bottom{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.settings-bottom button{min-height:44px;font-size:.85rem}
+.notice{padding:11px 13px;background:#f5ecee;border-radius:12px;font-size:.8rem;color:var(--muted);margin-top:12px}
+.status{font-size:.86rem;color:var(--wine);font-weight:600;min-height:1.3em;margin-top:9px}
+.score-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.segment{display:flex;gap:4px;background:#f2e5e8;padding:4px;border-radius:15px;flex:1;min-width:0}
+.segment button{min-width:0;min-height:44px;flex:1;font-size:.87rem;padding:8px 5px;background:transparent;color:var(--muted)}
+.segment button[aria-pressed=true]{background:var(--paper);color:var(--wine);box-shadow:0 2px 12px #7136490d}
+.player-control{display:flex;align-items:center;gap:7px;font-size:.82rem;color:var(--muted)}
+.player-control select{border:1px solid var(--line);border-radius:10px;height:44px;min-width:64px;background:var(--paper);padding:5px 6px;font-weight:700}
+.rule-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;background:#f7e8ed;border-radius:12px;margin-bottom:12px;font-size:.8rem;color:var(--wine)}
+.rule-strip strong{font-size:.95rem}.score-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:.88rem}
+.score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.player{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px;padding:12px;min-width:0;display:flex;flex-direction:column}
+.player[data-winner=true]{border:2px solid var(--olive);background:#f1f6ee;padding:11px}
+.player-title{display:flex;justify-content:space-between;gap:6px;align-items:center;color:var(--wine);font-weight:700;font-size:.92rem}
+.win-tag{color:var(--olive);font-size:.72rem;white-space:nowrap}
+.score-num{font-size:clamp(2.85rem,12vw,4.55rem);font-weight:700;line-height:1.12;text-align:center;font-variant-numeric:tabular-nums;margin:4px 0;color:var(--deep);direction:ltr}
+.score-meter{height:6px;border-radius:9px;background:#f4e5e8;overflow:hidden;margin-bottom:11px}.score-meter span{display:block;height:100%;background:var(--pink);border-radius:9px}.player[data-winner=true] .score-meter span{background:var(--olive)}
+.swipe-free{display:grid;gap:7px}
+.score-action{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:start;min-height:55px;padding:7px 10px;line-height:1.25;font-size:.81rem}
+.score-action strong{font-size:1.28rem;font-variant-numeric:tabular-nums;line-height:1;direction:ltr;flex-shrink:0}.score-action span{min-width:0}
+.score-action.return{background:var(--wine);color:white}.score-action.rally{background:#f2e4e8;color:var(--wine);border-color:#ead2da}
+.player-meta{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:space-between;font-size:.71rem;color:var(--muted);margin-top:9px}
+.score-bottom{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}.score-bottom button{min-height:50px}
+.winner-notice{padding:13px;background:#eaf2e8;border:1px solid #c3d5bc;border-radius:12px;color:#31583e;font-weight:700;margin-top:12px}
+.result-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:12px}
+.report-field{resize:vertical;min-height:210px;width:100%;border:1px solid var(--line);border-radius:13px;background:#fff;padding:12px;line-height:1.8;font-size:.9rem}
+.summary-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}
+.metric{padding:12px;background:#f6eaed;border-radius:12px;font-size:.81rem;color:var(--muted)}.metric strong{display:block;font-size:1.6rem;color:var(--wine);font-variant-numeric:tabular-nums;line-height:1.25}
+.report-actions{display:grid;gap:10px}.report-actions button{width:100%}
+.nav{position:fixed;z-index:5;bottom:0;inset-inline:0;background:#fffaf8f5;border-top:1px solid var(--line);box-shadow:0 -6px 26px #7136490a;padding:7px max(10px,env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right))}
+.nav-inner{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.nav button{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:53px;gap:1px;padding:5px 4px;border-radius:12px;background:transparent;color:var(--muted);line-height:1.3;font-size:.82rem}
+.nav button[aria-selected=true]{background:#f2dfe5;color:var(--wine)}.nav svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mini-timer{display:flex;gap:6px;align-items:center;font-weight:700;font-size:.81rem;border:1px solid var(--line);border-radius:99px;padding:5px 9px;min-height:44px;background:var(--paper);white-space:nowrap}.mini-timer span:last-child{font-variant-numeric:tabular-nums;direction:ltr}
+.footer-note{font-size:.74rem;text-align:center;color:var(--muted);padding-top:14px}
+@media(max-width:600px){.shell{padding-inline:12px}.header{min-height:69px;padding-block:10px}.brand{font-size:29px}.timer-layout,.result-layout{grid-template-columns:1fr}.timer-face{padding:15px 13px 14px}.surface{padding:13px}.score-controls{gap:8px}.section-head{margin-bottom:12px}.player{padding:10px}.player[data-winner=true]{padding:9px}.score-grid{gap:8px}.score-action{min-height:54px}.rule-strip{gap:4px 9px}.score-bottom{position:sticky;bottom:calc(var(--nav) + env(safe-area-inset-bottom));z-index:2;background:var(--bg);padding-block:6px}.time{font-size:clamp(4.4rem,20vw,6rem)}}
+@media(min-width:601px) and (max-height:500px){.header{min-height:58px;padding-block:6px}.brand{font-size:28px}.section-head{margin-bottom:9px}.timer-face{padding:13px}.time{font-size:5rem}.timer-actions{margin-top:8px}.score-grid[data-players="3"],.score-grid[data-players="4"],.score-grid[data-players="5"],.score-grid[data-players="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}.score-grid[data-players="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.score-num{font-size:3.2rem}.nav button{min-height:47px}.nav{padding-block:5px calc(5px + env(safe-area-inset-bottom))}}
+@media(max-width:340px){.brand{font-size:25px}.shell{padding-inline:8px}.score-action{padding:7px 6px}.score-action span{font-size:.77rem}.head-actions{gap:4px}.mini-timer{padding:4px 6px}.player-meta{font-size:.67rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}button:not(:disabled):active{transform:none}}
+</style>
+</head>
+<body>
+<header class="shell header">
+  <div><div class="brand" aria-label="Jewel Plays">Jewel Plays</div><div class="brand-sub" data-t="brandSub">أدوات الكوتش · التنس</div></div>
+  <div class="head-actions"><button class="mini-timer" id="miniTimer" hidden aria-label="العودة للمؤقت"><span id="miniPhase"></span><span id="miniTime">٠٠:٠٠</span></button><button id="language" class="language" aria-label="English">EN</button></div>
+</header>
+<main class="shell">
+<section id="panel-timer" role="tabpanel" aria-labelledby="tab-timer">
+  <div class="section-head"><div><h1 data-t="timerTitle">مؤقّت التمارين</h1><p data-t="timerSub">نظّمي جولات العمل والراحة من الملعب.</p></div></div>
+  <div class="timer-layout">
+    <div class="panel timer-face" id="timerFace" data-phase="ready">
+      <div class="phase"><span class="phase-dot" aria-hidden="true"></span><span id="phaseText" aria-live="polite">جاهزة</span></div>
+      <div class="time" id="clock" role="timer" aria-label="الوقت المتبقي">٠٠:٣٠</div>
+      <div class="progress" id="progress" role="progressbar" aria-label="تقدّم الفترة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div>
+      <div class="round-line" id="roundText">الجولة ١ من ٦</div>
+      <div class="timer-actions"><button id="startPause" class="primary">ابدئي</button><button id="resetTimer" class="outline" data-t="resetTimer">إعادة</button></div>
+      <div id="timerStatus" class="status" role="status"></div>
+    </div>
+    <div class="surface">
+      <h2 data-t="settings">إعداد الفترة</h2>
+      <div class="preset-row" id="presets">
+        <button type="button" data-preset="foot" aria-pressed="true"><span data-t="presetFoot">حركة القدمين</span><br><span dir="ltr" data-t="ratioFoot">٣٠ / ٣٠</span></button>
+        <button type="button" data-preset="rally" aria-pressed="false"><span data-t="presetRally">تبادل الكرات</span><br><span dir="ltr" data-t="ratioRally">٤٥ / ٢٠</span></button>
+        <button type="button" data-preset="serve" aria-pressed="false"><span data-t="presetServe">الإرسال</span><br><span dir="ltr" data-t="ratioServe">٦٠ / ٣٠</span></button>
+      </div>
+      <div class="settings-grid">
+        <label for="work"><span data-t="workLabel">عمل (ثانية)</span><input id="work" type="number" min="5" max="600" step="1" value="30" inputmode="numeric"></label>
+        <label for="rest"><span data-t="restLabel">راحة (ثانية)</span><input id="rest" type="number" min="0" max="600" step="1" value="30" inputmode="numeric"></label>
+        <label for="rounds"><span data-t="roundsLabel">عدد الجولات</span><input id="rounds" type="number" min="1" max="30" step="1" value="6" inputmode="numeric"></label>
+      </div>
+      <p class="mini" id="totalTime" style="margin-top:9px"></p>
+      <div class="settings-bottom"><button id="soundToggle" class="outline" aria-pressed="true">الصوت: مفعّل</button><button id="testSound" class="soft" data-t="testSound">جرّبي الصوت</button></div>
+      <p class="notice" data-t="timerNote">ستسمعين تنبيهًا عند الانتقال بين العمل والراحة وعند آخر ثلاث ثوانٍ. اتركي الصفحة مفتوحة والصوت مفعّلًا؛ قد يمنع قفل الهاتف أو الوضع الصامت التنبيه.</p>
+    </div>
+  </div>
+</section>
+<section id="panel-score" role="tabpanel" aria-labelledby="tab-score" hidden>
+  <div class="section-head"><div><h1 data-t="scoreTitle">لوحة نقاط التحدّي</h1><p data-t="scoreSub">اختاري اللعبة وسجّلي نقاط كل لاعبة بلمسة.</p></div></div>
+  <div class="score-controls">
+    <div class="segment" role="group" aria-label="نوع اللعبة" id="gameModes"><button id="modeTwo" aria-pressed="true" data-mode="two" data-t="twoMode">لعبة النقطتين</button><button id="modeQueen" aria-pressed="false" data-mode="queen" data-t="queenMode">ملكة الملعب</button></div>
+    <label class="player-control" for="playerCount"><span data-t="players">اللاعبات</span><select id="playerCount"><option value="2">٢</option><option value="3">٣</option><option value="4">٤</option><option value="5">٥</option><option value="6">٦</option></select></label>
+  </div>
+  <div class="rule-strip"><strong><span data-t="returnRule">رد الإرسال داخل</span> <b dir="ltr" data-t="plusTwo">+٢</b></strong><span aria-hidden="true">·</span><strong><span data-t="rallyRule">كسب التبادل</span> <b dir="ltr" data-t="plusOne">+١</b></strong><span data-t="targetRule">أول من تبلغ ٧ أو أكثر تفوز.</span></div>
+  <div class="score-heading"><strong id="gameRound">الجولة ١</strong><span class="mini" id="queenNote" hidden></span></div>
+  <div id="playersGrid" class="score-grid" data-players="2"></div>
+  <div id="winnerNotice" class="winner-notice" role="status" hidden></div>
+  <div class="score-bottom"><button id="undo" class="outline" data-t="undo">تراجعي عن آخر تسجيل</button><button id="nextRound" class="primary" data-t="nextRound">جولة جديدة</button></div>
+  <p id="scoreStatus" class="status" aria-live="polite"></p>
+</section>
+<section id="panel-report" role="tabpanel" aria-labelledby="tab-report" hidden>
+  <div class="section-head"><div><h1 data-t="reportTitle">بطاقة نتائج الحصة</h1><p data-t="reportSub">انسخي الملخص وأرسليه للجوهرة بعد الحصة.</p></div></div>
+  <div class="result-layout">
+    <div class="surface">
+      <h2 id="reportHeading" data-t="reportPreview">ملخّص جاهز للنسخ</h2>
+      <div class="summary-stats"><div class="metric"><strong id="statTimer">٠</strong><span data-t="workCompleted">فترات عمل مكتملة</span></div><div class="metric"><strong id="statMatches">٠</strong><span data-t="gamesCompleted">جولات نقاط مكتملة</span></div></div>
+      <textarea class="report-field" id="reportText" readonly spellcheck="false" aria-labelledby="reportHeading"></textarea>
+      <div class="report-actions"><button id="copyReport" class="primary" data-t="copy">انسخي النتائج</button></div>
+      <p id="copyStatus" class="status" role="status"></p>
+    </div>
+    <div class="surface">
+      <h2 data-t="finishTitle">إنهاء الحصة</h2><p class="notice" data-t="privacy">تُحفظ الأرقام مؤقتًا في هذه الصفحة فقط، دون أسماء أو حسابات أو إرسال تلقائي. إغلاق الصفحة أو مسح الحصة يفقد النتائج، لذا انسخيها أولًا.</p>
+      <div class="report-actions" style="margin-top:12px"><button id="clearSession" class="outline" data-t="clear">ابدئي حصة جديدة</button></div>
+      <p class="footer-note" data-t="noSend">النسخ لا يرسل الرسالة. المشاركة بقراركِ.</p>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="nav" aria-label="أدوات الكوتش">
+<div class="nav-inner" role="tablist" aria-label="أقسام الأدوات">
+  <button id="tab-timer" role="tab" aria-selected="true" aria-controls="panel-timer" data-tab="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3M18 5l2 2"/></svg><span data-t="timerTab">المؤقّت</span></button>
+  <button id="tab-score" role="tab" aria-selected="false" aria-controls="panel-score" data-tab="score"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M5 9h5M7.5 7v4M15 9h4M15 14h4"/></svg><span data-t="scoreTab">النقاط</span></button>
+  <button id="tab-report" role="tab" aria-selected="false" aria-controls="panel-report" data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3h6v2M9 10h6M9 14h6M9 18h4"/></svg><span data-t="reportTab">النتائج</span></button>
+</div>
+</nav>
+<script id="core">
+"use strict";
+const CoachCore=(()=>{
+ const TARGET=7,PRESETS={foot:{work:30,rest:30,rounds:6},rally:{work:45,rest:20,rounds:6},serve:{work:60,rest:30,rounds:4}};
+ const clamp=(v,min,max,fallback)=>Number.isFinite(Number(v))&&String(v).trim()!==""?Math.max(min,Math.min(max,Math.round(Number(v)))):fallback;
+ function config(x){return{work:clamp(x.work,5,600,30),rest:clamp(x.rest,0,600,30),rounds:clamp(x.rounds,1,30,6)}}
+ function newTimer(c=PRESETS.foot){c=config(c);return {config:c,phase:"ready",round:1,completed:0,running:false,remaining:c.work*1000,deadline:null}}
+ function start(t,now){if(t.running)return false;if(t.phase==="done")Object.assign(t,newTimer(t.config));if(t.phase==="ready")t.phase="work";t.running=true;t.deadline=now+t.remaining;return true}
+ function advance(t,now){
+  const events=[];
+  if(!t.running)return events;
+  while(t.running&&now>=t.deadline){
+   const boundary=t.deadline;
+   if(t.phase==="work"){
+    t.completed++;events.push("workCompleted");
+    if(t.round>=t.config.rounds){t.phase="done";t.running=false;t.remaining=0;t.deadline=null;events.push("done");break}
+    if(t.config.rest>0){t.phase="rest";t.deadline=boundary+t.config.rest*1000;events.push("rest")}
+    else {t.round++;t.phase="work";t.deadline=boundary+t.config.work*1000;events.push("work")}
+   }else{t.round++;t.phase="work";t.deadline=boundary+t.config.work*1000;events.push("work")}
+  }
+  if(t.running)t.remaining=Math.max(0,t.deadline-now);
+  return events
+ }
+ function pause(t,now){const events=advance(t,now);if(t.running){t.running=false;t.deadline=null}return events}
+ function timerTotal(c){return c.work*c.rounds+c.rest*(c.rounds-1)}
+ function freshGame(count=2,mode="two"){return{count:clamp(count,2,6,2),mode:mode==="queen"?"queen":"two",history:[],rounds:[],started:0,queen:null}}
+ function current(game){const people=Array.from({length:game.count},()=>({points:0,returns:0,rallies:0}));let winner=null;for(const e of game.history){const p=people[e.player];if(!p||winner!==null)break;if(e.kind==="return"){p.returns++;p.points+=2}else{p.rallies++;p.points++}if(p.points>=TARGET)winner=e.player}return{people,winner}}
+ function add(game,idx,kind){if(!Number.isInteger(idx)||idx<0||idx>=game.count||!["return","rally"].includes(kind)||current(game).winner!==null)return false;game.history.push({player:idx,kind});return true}
+ function undo(game){return game.history.pop()||null}
+ function archive(game){const r=current(game);if(r.winner===null)return false;game.rounds.push({mode:game.mode,count:game.count,people:r.people,winner:r.winner});if(game.mode==="queen")game.queen=r.winner;else game.queen=null;game.started++;game.history=[];return true}
+ function switchGame(game,mode,count){if(game.history.length)return false;game.mode=mode==="queen"?"queen":"two";game.count=clamp(count,2,6,2);if(game.queen!==null&&(game.mode!=="queen"||game.queen>=game.count))game.queen=null;return true}
+ function aggregate(game){const currentRound=current(game),rounds=[...game.rounds];if(game.history.length)rounds.push({mode:game.mode,count:game.count,people:currentRound.people,winner:currentRound.winner});const count=Math.max(game.count,...rounds.map(r=>r.count));const people=Array.from({length:count},()=>({points:0,returns:0,rallies:0,wins:0}));for(const r of rounds){r.people.forEach((p,i)=>{people[i].points+=p.points;people[i].returns+=p.returns;people[i].rallies+=p.rallies});if(r.winner!==null)people[r.winner].wins++}return{people,completed:rounds.filter(r=>r.winner!==null).length,rounds}}
+ return{TARGET,PRESETS,config,newTimer,start,advance,pause,timerTotal,freshGame,current,add,undo,archive,switchGame,aggregate};
+})();
+</script>
+<script id="app">
+"use strict";
+(()=>{
+const C=CoachCore,$=id=>document.getElementById(id);
+const translations={
+ ar:{brandSub:"أدوات الكوتش · التنس",timerTitle:"مؤقّت التمارين",timerSub:"نظّمي جولات العمل والراحة من الملعب.",resetTimer:"إعادة",settings:"إعداد الفترة",presetFoot:"حركة القدمين",presetRally:"تبادل الكرات",presetServe:"الإرسال",ratioFoot:"٣٠ / ٣٠",ratioRally:"٤٥ / ٢٠",ratioServe:"٦٠ / ٣٠",plusTwo:"+٢",plusOne:"+١",workLabel:"عمل (ثانية)",restLabel:"راحة (ثانية)",roundsLabel:"عدد الجولات",testSound:"جرّبي الصوت",timerNote:"ستسمعين تنبيهًا عند الانتقال بين العمل والراحة وعند آخر ثلاث ثوانٍ. اتركي الصفحة مفتوحة والصوت مفعّلًا؛ قد يمنع قفل الهاتف أو الوضع الصامت التنبيه.",scoreTitle:"لوحة نقاط التحدّي",scoreSub:"اختاري اللعبة وسجّلي نقاط كل لاعبة بلمسة.",twoMode:"لعبة النقطتين",queenMode:"ملكة الملعب",players:"اللاعبات",returnRule:"رد الإرسال داخل",rallyRule:"كسب التبادل",targetRule:"أول من تبلغ ٧ أو أكثر تفوز.",undo:"تراجعي عن آخر تسجيل",nextRound:"جولة جديدة",reportTitle:"بطاقة نتائج الحصة",reportSub:"انسخي الملخص وأرسليه للجوهرة بعد الحصة.",reportPreview:"ملخّص جاهز للنسخ",workCompleted:"فترات عمل مكتملة",gamesCompleted:"جولات نقاط مكتملة",copy:"انسخي النتائج",finishTitle:"إنهاء الحصة",privacy:"تُحفظ الأرقام مؤقتًا في هذه الصفحة فقط، دون أسماء أو حسابات أو إرسال تلقائي. إغلاق الصفحة أو مسح الحصة يفقد النتائج، لذا انسخيها أولًا.",clear:"ابدئي حصة جديدة",noSend:"النسخ لا يرسل الرسالة. المشاركة بقراركِ.",timerTab:"المؤقّت",scoreTab:"النقاط",reportTab:"النتائج",ready:"جاهزة",work:"عمل",rest:"راحة",done:"اكتملت الجولات",paused:"متوقفة مؤقتًا",start:"ابدئي",pause:"أوقفي مؤقتًا",resume:"تابعي",restart:"ابدئي من جديد",soundOn:"الصوت: مفعّل",soundOff:"الصوت: مكتوم",soundError:"تعذر تشغيل الصوت. تحققي من مستوى صوت الهاتف؛ المؤقّت المرئي يعمل.",soundOk:"جرّبتِ التنبيه. ارفعي صوت الوسائط عند الحاجة.",soundMuted:"أُوقف الصوت.",timerDone:"أحسنتِ! انتهت كل فترات العمل.",resetConfirm:"إعادة المؤقّت؟ تُحتسب الفترات المكتملة في ملخص الحصة.",round:"الجولة",of:"من",duration:"المدة الكلية",player:"اللاعبة",win:"فائزة",returnShort:"رد الإرسال",rallyShort:"تبادل",wins:"فوز",queenStarts:"ملكة الجولة السابقة",queenFirst:"الفائزة تبدأ الجولة التالية بوصفها ملكة الملعب.",winner:"فازت {p}! اختاري جولة جديدة أو تراجعي عن آخر تسجيل.",pointAdded:"سُجّلت {n} نقطة لـ{p}.",undone:"أُلغي آخر تسجيل.",nextSaved:"حُفظت نتيجة الجولة وبدأت جولة جديدة.",emptyRound:"تبدأ جولة جديدة بعد فوز لاعبة.",modeLocked:"بعد بدء الجولة، لا يمكن تغيير اللعبة أو عدد اللاعبات حتى نهايتها. بإمكانكِ التراجع عن التسجيل.",copyOk:"نُسخت البطاقة. يمكنكِ لصقها وإرسالها.",copyFail:"حُدّد النص؛ انسخيه يدويًا من الحقل.",clearConfirm:"ستُمسح نتائج هذه الحصة والمؤقّت. هل نسختِ البطاقة؟",cleared:"بدأتِ حصة جديدة.",reportHeader:"Jewel Plays | نتائج الحصة",date:"التاريخ",sport:"الرياضة: التنس",timer:"المؤقّت",matches:"جولات مكتملة",currentGame:"الجولة الحالية",record:"نتيجة الجولات",noPoints:"لم تُسجَّل نقاط بعد.",points:"نقطة",returnCount:"ردود داخل",rallyCount:"تبادلات مكتسبة",noWinner:"جارية",noGame:"لا جولات محفوظة",remaining:"الوقت المتبقي",progress:"تقدّم الفترة",backTimer:"العودة للمؤقّت",toolNav:"أقسام الأدوات",gameGroup:"نوع اللعبة",note:"النتائج خاصة برموز اللاعبات خلال هذه الحصة."},
+ en:{brandSub:"Coach tools · Tennis",timerTitle:"Drill timer",timerSub:"Manage work and rest intervals courtside.",resetTimer:"Reset",settings:"Interval settings",presetFoot:"Footwork",presetRally:"Rallies",presetServe:"Serve",ratioFoot:"30 / 30",ratioRally:"45 / 20",ratioServe:"60 / 30",plusTwo:"+2",plusOne:"+1",workLabel:"Work (sec)",restLabel:"Rest (sec)",roundsLabel:"Rounds",testSound:"Test sound",timerNote:"Hear a cue at work/rest changes and in the final three seconds. Keep this page open and sound on; phone lock or silent mode may prevent alerts.",scoreTitle:"Challenge scoreboard",scoreSub:"Choose a game and tap to score each player.",twoMode:"Two-point game",queenMode:"Queen of court",players:"Players",returnRule:"Return in",rallyRule:"Rally won",targetRule:"First to reach 7 or more wins.",undo:"Undo last score",nextRound:"Next round",reportTitle:"Session results",reportSub:"Copy the summary for Coach Jewel after class.",reportPreview:"Copy-ready summary",workCompleted:"Work intervals completed",gamesCompleted:"Scoring rounds completed",copy:"Copy results",finishTitle:"Finish session",privacy:"Numbers stay temporarily on this page only, without names, accounts or automatic sending. Closing the page or clearing the session loses results, so copy them first.",clear:"New session",noSend:"Copying does not send a message. Sharing is your choice.",timerTab:"Timer",scoreTab:"Score",reportTab:"Results",ready:"Ready",work:"Work",rest:"Rest",done:"Complete",paused:"Paused",start:"Start",pause:"Pause",resume:"Resume",restart:"Start again",soundOn:"Sound: on",soundOff:"Sound: off",soundError:"Sound could not play. Check media volume; the visual timer still works.",soundOk:"Sound tested. Increase media volume if needed.",soundMuted:"Sound is off.",timerDone:"Well done! All work intervals completed.",resetConfirm:"Reset the timer? Completed work intervals remain in the session summary.",round:"Round",of:"of",duration:"Total duration",player:"Player",win:"Winner",returnShort:"Returns",rallyShort:"Rallies",wins:"Wins",queenStarts:"Previous queen",queenFirst:"The winner starts the next round as queen.",winner:"{p} wins! Start a new round or undo the last score.",pointAdded:"{n} point(s) recorded for {p}.",undone:"Last score undone.",nextSaved:"Round saved and a new round started.",emptyRound:"A new round starts after a player wins.",modeLocked:"Change the game or player count after the round ends, or undo recorded scores.",copyOk:"Copied. You can paste and send the summary.",copyFail:"Text selected; copy it manually.",clearConfirm:"Clear all results and the timer? Have you copied the summary?",cleared:"New session started.",reportHeader:"Jewel Plays | Session results",date:"Date",sport:"Sport: Tennis",timer:"Timer",matches:"Completed rounds",currentGame:"Current round",record:"Round scores",noPoints:"No points recorded yet.",points:"points",returnCount:"returns in",rallyCount:"rallies won",noWinner:"In progress",noGame:"No saved rounds",remaining:"Time remaining",progress:"Interval progress",backTimer:"Back to timer",toolNav:"Coach tools",gameGroup:"Game mode",note:"Results use player numbers for this session only."}
+};
+let lang="ar",tab="timer",timer=C.newTimer(),game=C.freshGame(),sessionWork=0,sound=true,preset="foot",audio=null,wake=null,lastBeep=null,sessionDate=new Date(),lastStatus={timer:null,score:null,copy:null};
+const T=(key,vars={})=>Object.entries(vars).reduce((s,[k,v])=>s.replaceAll("{"+k+"}",v),translations[lang][key]||key);
+const N=n=>new Intl.NumberFormat(lang==="ar"?"ar-SA":"en-US",{useGrouping:false}).format(n);
+const playerName=i=>T("player")+" "+N(i+1);
+const modeName=m=>T(m==="queen"?"queenMode":"twoMode");
+const setText=(id,v)=>{$(id).textContent=v};
+const announce=(kind,key,vars={})=>{lastStatus[kind]=key?{key,vars}:null;setText(kind==="timer"?"timerStatus":kind==="score"?"scoreStatus":"copyStatus",key?T(key,vars):"")};
+function refreshStatus(){for(const kind of ["timer","score","copy"]){const v=lastStatus[kind];announce(kind,v?.key||null,v?.vars||{})}}
+function fmt(ms){const seconds=Math.max(0,Math.ceil(ms/1000));const raw=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");return lang==="ar"?raw.replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[Number(d)]):raw}
+function describeDuration(c){return T("duration")+" · "+fmt(C.timerTotal(c)*1000)}
+function currentConfig(){return C.config({work:$("work").value,rest:$("rest").value,rounds:$("rounds").value})}
+function setConfig(c,which){c=C.config(c);timer=C.newTimer(c);preset=which;lastBeep=null;for(const k of ["work","rest","rounds"])$(k).value=String(c[k]);announce("timer",null);renderTimer()}
+function settingsChanged(){if(timer.phase!=="ready"&&timer.phase!=="done")return;setConfig(currentConfig(),null)}
+function renderTimer(){
+ const t=timer,active=t.phase==="work"||t.phase==="rest",base=t.phase==="rest"?t.config.rest*1000:t.config.work*1000;
+ const phaseLabel=active&&!t.running?T("paused")+" · "+T(t.phase):T(t.phase);
+ $("timerFace").dataset.phase=t.phase;
+ setText("phaseText",phaseLabel);setText("clock",fmt(t.remaining));setText("roundText",T("round")+" "+N(t.round)+" "+T("of")+" "+N(t.config.rounds));
+ const progress=t.phase==="done"?100:t.phase==="ready"?0:Math.max(0,Math.min(100,100*(1-t.remaining/base)));
+ $("progressFill").style.width=progress+"%";$("progress").setAttribute("aria-valuenow",String(Math.round(progress)));
+ setText("startPause",t.running?T("pause"):t.phase==="done"?T("restart"):active?T("resume"):T("start"));
+ $("resetTimer").disabled=t.phase==="ready";for(const k of ["work","rest","rounds"])$(k).disabled=active;
+ document.querySelectorAll("[data-preset]").forEach(b=>{b.disabled=active;b.setAttribute("aria-pressed",String(b.dataset.preset===preset))});
+ setText("totalTime",describeDuration(t.config));setText("soundToggle",T(sound?"soundOn":"soundOff"));$("soundToggle").setAttribute("aria-pressed",String(sound));$("testSound").disabled=!sound;
+ $("miniTimer").hidden=tab==="timer"||!active;setText("miniPhase",t.running?T(t.phase):T("paused"));setText("miniTime",fmt(t.remaining));
+}
+async function unlockAudio(){
+ if(!sound)return false;
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("unavailable");if(!audio||audio.state==="closed")audio=new AC();if(audio.state!=="running")await audio.resume();return audio.state==="running"}catch{announce("timer","soundError");return false}
+}
+function tone(freq,duration=.15,delay=0){
+ if(!sound||!audio||audio.state!=="running")return;
+ try{const at=audio.currentTime+delay,osc=audio.createOscillator(),gain=audio.createGain();osc.type="sine";osc.frequency.setValueAtTime(freq,at);gain.gain.setValueAtTime(0.001,at);gain.gain.exponentialRampToValueAtTime(.16,at+.015);gain.gain.exponentialRampToValueAtTime(.001,at+duration);osc.connect(gain);gain.connect(audio.destination);osc.start(at);osc.stop(at+duration+.02);osc.onended=()=>{osc.disconnect();gain.disconnect()}}catch{announce("timer","soundError")}
+}
+function cue(kind){if(kind==="work"){tone(860,.22);tone(1100,.20,.25)}else if(kind==="rest"){tone(480,.34)}else if(kind==="done"){tone(720,.19);tone(980,.19,.24);tone(1180,.27,.48)}else tone(740,.075)}
+async function requestWake(){try{if(navigator.wakeLock&&document.visibilityState==="visible"&&timer.running&&!wake){const lock=await navigator.wakeLock.request("screen");if(timer.running){wake=lock;lock.addEventListener("release",()=>{if(wake===lock)wake=null})}else await lock.release()}}catch{/* optional */}}
+function releaseWake(){if(wake){const lock=wake;wake=null;lock.release().catch(()=>{})}}
+function handleEvents(events){if(!events.length)return;sessionWork+=events.filter(e=>e==="workCompleted").length;lastBeep=null;const last=events.at(-1);if(["work","rest","done"].includes(last))cue(last);if(timer.phase==="done"){announce("timer","timerDone");releaseWake()}if(tab==="report")renderReport()}
+function updateTimer(){if(!timer.running)return;const events=C.advance(timer,Date.now());handleEvents(events);const sec=Math.ceil(timer.remaining/1000),key=timer.phase+":"+timer.round+":"+sec;if(timer.running&&sec>=1&&sec<=3&&key!==lastBeep){if(!events.length)cue("tick");lastBeep=key}renderTimer()}
+function startPause(){
+ if(timer.running){handleEvents(C.pause(timer,Date.now()));releaseWake();renderTimer();return}
+ if(timer.phase==="ready"||timer.phase==="done"){const c=currentConfig();timer=C.newTimer(c)}
+ const phase=timer.phase;C.start(timer,Date.now());announce("timer",null);lastBeep=null;renderTimer();requestWake();
+ if(sound){unlockAudio().then(ok=>{if(ok&&timer.running&&timer.phase===(phase==="ready"?"work":phase))cue(timer.phase);else if(!ok&&sound)announce("timer","soundError")})}
+}
+function clearTimer(showConfirm=true){if(timer.phase!=="ready"&&showConfirm&&!window.confirm(T("resetConfirm")))return;handleEvents(C.advance(timer,Date.now()));timer=C.newTimer(currentConfig());lastBeep=null;releaseWake();announce("timer",null);renderTimer()}
+function elem(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el}
+let cardSignature="",cards=[];
+function buildCards(){const grid=$("playersGrid");grid.replaceChildren();grid.dataset.players=String(game.count);cards=[];for(let i=0;i<game.count;i++){
+ const card=elem("article","player");const title=elem("div","player-title"),name=elem("span"),badge=elem("span","win-tag");badge.hidden=true;title.append(name,badge);
+ const number=elem("div","score-num");number.setAttribute("aria-live","polite");const progress=elem("div","score-meter"),fill=elem("span");progress.append(fill);progress.setAttribute("aria-hidden","true");
+ const actions=elem("div","swipe-free");const returnBtn=elem("button","score-action return"),rallyBtn=elem("button","score-action rally");returnBtn.type=rallyBtn.type="button";const rt=elem("span"),rl=elem("span");const returnNum=elem("strong",null),rallyNum=elem("strong",null);returnBtn.append(rt,returnNum);rallyBtn.append(rl,rallyNum);returnBtn.addEventListener("click",()=>score(i,"return"));rallyBtn.addEventListener("click",()=>score(i,"rally"));actions.append(returnBtn,rallyBtn);
+ const meta=elem("div","player-meta"),returns=elem("span"),rallies=elem("span");meta.append(returns,rallies);
+ card.append(title,number,progress,actions,meta);grid.append(card);cards.push({card,name,badge,number,fill,returnBtn,rallyBtn,rt,rl,returnNum,rallyNum,returns,rallies})}cardSignature=String(game.count)}
+function renderScore(){
+ if(cardSignature!==String(game.count))buildCards();
+ const r=C.current(game);$("modeTwo").setAttribute("aria-pressed",String(game.mode==="two"));$("modeQueen").setAttribute("aria-pressed",String(game.mode==="queen"));$("playerCount").value=String(game.count);
+ const locked=game.history.length>0;$("modeTwo").disabled=$("modeQueen").disabled=$("playerCount").disabled=locked;
+ setText("gameRound",T("round")+" "+N(game.started+1));
+ $("queenNote").hidden=game.mode!=="queen";setText("queenNote",game.queen===null?T("queenFirst"):T("queenStarts")+": "+playerName(game.queen));
+ r.people.forEach((p,i)=>{const c=cards[i],won=r.winner===i;c.card.dataset.winner=String(won);c.name.textContent=playerName(i);c.badge.textContent=T("win");c.badge.hidden=!won;c.number.textContent=N(p.points);c.fill.style.width=Math.min(100,p.points/C.TARGET*100)+"%";c.rt.textContent=T("returnRule");c.rl.textContent=T("rallyRule");c.returnNum.textContent=T("plusTwo");c.rallyNum.textContent=T("plusOne");c.returnBtn.disabled=c.rallyBtn.disabled=r.winner!==null;c.returnBtn.setAttribute("aria-label",playerName(i)+" · "+T("returnRule")+" "+T("plusTwo"));c.rallyBtn.setAttribute("aria-label",playerName(i)+" · "+T("rallyRule")+" "+T("plusOne"));c.returns.textContent=T("returnShort")+": "+N(p.returns);c.rallies.textContent=T("rallyShort")+": "+N(p.rallies)});
+ $("undo").disabled=!game.history.length;$("nextRound").disabled=r.winner===null;$("winnerNotice").hidden=r.winner===null;setText("winnerNotice",r.winner===null?"":T("winner",{p:playerName(r.winner)}));
+}
+function score(i,kind){if(C.add(game,i,kind)){announce("score","pointAdded",{n:N(kind==="return"?2:1),p:playerName(i)});renderScore();renderReport()}}
+function undoScore(){if(C.undo(game)){announce("score","undone");renderScore();renderReport()}}
+function nextRound(){if(C.archive(game)){announce("score","nextSaved");renderScore();renderReport()}}
+function changeGame(mode,count){if(!C.switchGame(game,mode,count))announce("score","modeLocked");else announce("score",null);renderScore();renderReport()}
+function dateLabel(){try{return new Intl.DateTimeFormat(lang==="ar"?"ar-SA-u-ca-gregory":"en-GB",{timeZone:"Asia/Riyadh",year:"numeric",month:"long",day:"numeric"}).format(sessionDate)}catch{return sessionDate.toISOString().slice(0,10)}}
+function reportText(){
+ const a=C.aggregate(game),lines=[T("reportHeader"),T("date")+": "+dateLabel(),T("sport"),"",T("timer")+": "+N(sessionWork)+" "+T("workCompleted"),T("matches")+": "+N(a.completed),"",T("record")+":"];
+ if(!a.rounds.length)lines.push(T("noGame"));else a.rounds.forEach((r,i)=>lines.push(T("round")+" "+N(i+1)+" — "+modeName(r.mode)+": "+r.people.map((p,j)=>playerName(j)+" "+N(p.points)).join(" | ")+" — "+(r.winner===null?T("noWinner"):T("win")+": "+playerName(r.winner))));
+ lines.push("",T("players")+":");a.people.forEach((p,i)=>lines.push(playerName(i)+": "+N(p.points)+" "+T("points")+" · "+T("returnCount")+" "+N(p.returns)+" · "+T("rallyCount")+" "+N(p.rallies)+" · "+T("wins")+" "+N(p.wins)));lines.push("",T("note"));return lines.join("\n")
+}
+function renderReport(){const a=C.aggregate(game);setText("statTimer",N(sessionWork));setText("statMatches",N(a.completed));const field=$("reportText");if(document.activeElement!==field||field.value==="")field.value=reportText()}
+async function copyReport(){
+ const field=$("reportText");field.value=reportText();let copied=false;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(field.value);copied=true}}catch{/* fallback */}
+ if(!copied){field.focus();field.select();field.setSelectionRange(0,field.value.length);try{copied=!!document.execCommand("copy")}catch{/* select only */}}
+ announce("copy",copied?"copyOk":"copyFail");
+}
+function resetSession(){if(!window.confirm(T("clearConfirm")))return;releaseWake();timer=C.newTimer();game=C.freshGame();preset="foot";sessionWork=0;lastBeep=null;sessionDate=new Date();for(const k of ["work","rest","rounds"])$(k).value=String(timer.config[k]);announce("timer",null);announce("score",null);announce("copy","cleared");renderTimer();renderScore();renderReport()}
+function selectTab(name){tab=name;for(const key of ["timer","score","report"]){const active=key===name;$("panel-"+key).hidden=!active;$("tab-"+key).setAttribute("aria-selected",String(active));$("tab-"+key).tabIndex=active?0:-1}if(name==="report"){if(timer.running)updateTimer();renderReport()}renderTimer();window.scrollTo({top:0,behavior:"instant"})}
+function applyLanguage(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=(lang==="ar"?"أدوات الكوتش":"Coach tools")+" | Jewel Plays";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));$("language").textContent=lang==="ar"?"EN":"ع";$("language").setAttribute("aria-label",lang==="ar"?"English":"العربية");$("miniTimer").setAttribute("aria-label",T("backTimer"));$("clock").setAttribute("aria-label",T("remaining"));$("progress").setAttribute("aria-label",T("progress"));$("gameModes").setAttribute("aria-label",T("gameGroup"));$("playerCount").querySelectorAll("option").forEach(o=>o.textContent=N(Number(o.value)));$("reportText").setAttribute("aria-label",T("reportTitle"));document.querySelector(".nav").setAttribute("aria-label",T("toolNav"));document.querySelector("[role=tablist]").setAttribute("aria-label",T("toolNav"));refreshStatus();renderTimer();renderScore();renderReport()}
+$("language").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";lastStatus.score=null;applyLanguage()});
+$("startPause").addEventListener("click",startPause);$("resetTimer").addEventListener("click",()=>clearTimer());$("miniTimer").addEventListener("click",()=>selectTab("timer"));
+$("soundToggle").addEventListener("click",()=>{sound=!sound;renderTimer();if(sound)unlockAudio().then(ok=>{if(ok)cue("tick");else announce("timer","soundError")});else announce("timer","soundMuted")});
+$("testSound").addEventListener("click",()=>unlockAudio().then(ok=>{if(ok){cue("work");announce("timer","soundOk")}else announce("timer","soundError")}));
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>setConfig(C.PRESETS[b.dataset.preset],b.dataset.preset)));for(const id of ["work","rest","rounds"])$(id).addEventListener("change",settingsChanged);
+$("modeTwo").addEventListener("click",()=>changeGame("two",game.count));$("modeQueen").addEventListener("click",()=>changeGame("queen",game.count));$("playerCount").addEventListener("change",()=>changeGame(game.mode,Number($("playerCount").value)));$("undo").addEventListener("click",undoScore);$("nextRound").addEventListener("click",nextRound);
+$("copyReport").addEventListener("click",copyReport);$("clearSession").addEventListener("click",resetSession);
+const tabs=["timer","score","report"];document.querySelectorAll("[data-tab]").forEach(b=>{b.addEventListener("click",()=>selectTab(b.dataset.tab));b.addEventListener("keydown",e=>{let i=tabs.indexOf(b.dataset.tab);if(e.key==="Home")i=0;else if(e.key==="End")i=2;else if(e.key==="ArrowRight")i=(i+(lang==="ar"?2:1))%3;else if(e.key==="ArrowLeft")i=(i+(lang==="ar"?1:2))%3;else return;e.preventDefault();selectTab(tabs[i]);$("tab-"+tabs[i]).focus()})});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){updateTimer();requestWake()}});
+window.addEventListener("pagehide",releaseWake);
+setInterval(updateTimer,150);applyLanguage();selectTab("timer");
+})();
+</script>
+</body>
+</html>

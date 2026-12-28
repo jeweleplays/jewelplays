@@ -1,0 +1,16 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const path=require("node:path");
+const page=fs.readFileSync(path.join(__dirname,"coach-tools.html"),"utf8");
+const core=page.match(/<script id="core">([\s\S]*?)<\/script>/);
+assert(core,"Core script missing");
+const C=vm.runInNewContext(core[1]+"\nCoachCore");
+const eq=(a,b)=>assert.deepEqual(JSON.parse(JSON.stringify(a)),b);
+eq(C.config({work:"",rest:-2,rounds:100}),{work:30,rest:0,rounds:30});assert.equal(C.timerTotal({work:30,rest:15,rounds:3}),120);
+let t=C.newTimer({work:10,rest:5,rounds:3});assert(C.start(t,1000));assert.equal(t.deadline,11000);eq(C.advance(t,10000),[]);assert.equal(t.remaining,1000);eq(C.advance(t,11000),["workCompleted","rest"]);assert.equal(t.round,1);assert.equal(t.completed,1);assert.equal(t.deadline,16000);eq(C.advance(t,16000),["work"]);assert.equal(t.round,2);
+eq(C.pause(t,19000),[]);assert.equal(t.remaining,7000);assert(!t.running);eq(C.advance(t,50000),[]);assert.equal(t.remaining,7000);assert(C.start(t,50000));eq(C.advance(t,57000),["workCompleted","rest"]);assert.equal(t.completed,2);eq(C.advance(t,73000),["work","workCompleted","done"]);assert.equal(t.completed,3);assert.equal(t.phase,"done");assert.equal(t.remaining,0);eq(C.advance(t,99999),[]);assert(C.start(t,100000));assert.equal(t.completed,0);assert.equal(t.round,1);
+let zero=C.newTimer({work:5,rest:0,rounds:3});C.start(zero,0);eq(C.advance(zero,15000),["workCompleted","work","workCompleted","work","workCompleted","done"]);assert.equal(zero.completed,3);
+let one=C.newTimer({work:5,rest:600,rounds:1});C.start(one,0);eq(C.advance(one,5000),["workCompleted","done"]);assert.equal(one.phase,"done");assert.equal(C.timerTotal(one.config),5);
+let g=C.freshGame(3,"queen");assert(C.add(g,0,"return"));assert(C.add(g,0,"rally"));assert(C.add(g,1,"return"));assert.equal(C.current(g).people[0].points,3);assert(!C.switchGame(g,"two",2));assert(!C.add(g,99,"return"));assert(!C.add(g,-1,"rally"));assert(!C.add(g,0,"other"));
+assert(C.add(g,0,"return"));assert(C.add(g,0,"return"));assert.equal(C.current(g).winner,0);assert.equal(C.current(g).people[0].points,7);assert(!C.add(g,1,"rally"));assert(C.undo(g));assert.equal(C.current(g).winner,null);assert(C.add(g,0,"return"));assert(C.archive(g));assert.equal(g.queen,0);assert.equal(g.history.length,0);assert.equal(g.started,1);assert.equal(C.aggregate(g).completed,1);assert.equal(C.aggregate(g).people[0].points,7);assert(C.add(g,1,"return"));assert.equal(C.aggregate(g).people[1].points,4);assert.equal(C.aggregate(g).completed,1);assert(!C.archive(g));assert(C.undo(g));assert(C.switchGame(g,"two",2));assert.equal(g.queen,null);assert.equal(C.aggregate(g).people.length,3);assert.equal(C.aggregate(g).people[0].wins,1);
+let h=C.freshGame(2,"two");for(let i=0;i<4;i++)assert(C.add(h,1,"return"));assert.equal(C.current(h).people[1].points,8);assert.equal(C.current(h).winner,1);assert.equal(C.aggregate(h).completed,1);assert(C.archive(h));assert.equal(C.aggregate(h).completed,1);
+console.log("PASS core: timer boundaries, pause/resume, background catch-up, zero rest, one round, no double work, score +2/+1, 7+ lock, undo, queen, aggregate, switches");
