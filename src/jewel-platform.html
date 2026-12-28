@@ -499,6 +499,16 @@ button.ghost,.btn.ghost{background:transparent;color:var(--lx-rose);border-color
 @keyframes qpop{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 160px)) rotate(400deg);opacity:0}}
 @keyframes qbig{0%{transform:scale(.2);opacity:0}30%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.qn-crown,.qhero-star{animation:none}}
+
+.hw{margin:0 0 22px}.hw-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.hw-h h2{margin:0}
+.hw-badge{font:700 12px 'IBM Plex Sans Arabic',sans-serif;background:linear-gradient(135deg,#FFD36B,#E4F05A);color:#4a2632;border-radius:999px;padding:4px 12px}
+.hw-x{background:var(--card,#fff);border:1px solid var(--line,#eadde2);border-radius:18px;margin:10px 0;overflow:hidden}
+.hw-x>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;flex-direction:column;gap:2px}.hw-x>summary b{font-size:17px;color:#713649}.hw-x>summary small{font:600 11px 'DM Sans',sans-serif;letter-spacing:.08em;opacity:.65;direction:ltr;text-align:right}
+.hw-x[open]>summary{border-bottom:1px solid var(--line,#eadde2)}.hw-x>*:not(summary){margin-inline:16px}
+.hw-imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}.hw-imgs figure{margin:0;position:relative}.hw-imgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.hw-imgs figcaption{position:absolute;top:6px;inset-inline-start:6px;background:#713649;color:#fff;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}
+.hw-goal,.hw-rep,.hw-tip{font-size:14.5px;line-height:1.8}.hw-x ol{padding-inline-start:20px;font-size:14.5px;line-height:1.8}.hw-rep{background:#fcf3f6;border-radius:12px;padding:8px 12px}
+.hw-fix{background:#fff8e6;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.7}.hw-fix p{margin:2px 0}.hw-tip{margin-bottom:14px!important;color:#713649}.hw-safe{font-size:13px}
 .m-board .m-nm{color:#fff!important}.m-board .m-row.win .m-nm{color:#E4F05A!important}.m-board .m-pt{color:#fff!important;background:#713649!important}.m-board .m-set{color:#c9b8c0!important}.m-board .m-set.cur{color:#fff!important}.mc .m-call b{color:#2E1F25!important}.mc .m-card h3{color:#713649!important}
 
 .lx3d{aspect-ratio:4/5!important;min-height:420px;background:radial-gradient(120% 90% at 50% 0%,#8a3f58 0%,#5E2236 70%,#3b1624 100%)}
@@ -2297,9 +2307,22 @@ function lastRec(L,id,before){var ds=Object.keys(L).filter(function(d){return d<
 var GOPEN={};document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.dataset&&d.dataset.gd!=null)GOPEN[d.dataset.gd]=d.open},true);
 function dayOfEx(id){return (+String(id).charAt(1)||1)-1}
 function gymToday(L,t){var has=function(d){return Object.keys(L[d]||{}).filter(function(id){return (L[d][id].s||[]).some(Boolean)})};var tt=has(t);if(tt.length)return {i:Math.max.apply(null,tt.map(dayOfEx)),busy:true};var ds=Object.keys(L).filter(function(d){return d<t&&has(d).length}).sort();if(!ds.length)return {i:0};var ld=Math.max.apply(null,has(ds[ds.length-1]).map(dayOfEx));return {i:(ld+1)%GYM.length}}
+
+/* تدريبات البيت: المحتوى في labs/homework.json، والواجب يظهر لمجموعة شوق */
+var HW=null,HW_ASSIGN={ids:['mx74omqobnuyx','girlrana01'],from:Date.parse('2026-12-28T00:00:00+03:00'),until:Date.parse('2027-01-04T00:00:00+03:00')};
+function hwLoad(){if(HW!==null)return;HW=false;fetch('labs/homework.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){HW=j;if(location.hash.replace('#','')==='gym')render()}).catch(function(){HW=false})}
+function hwHTML(){if(!ME||ME.sport==='badminton')return '';hwLoad();if(!HW||!HW.exercises)return '';var now=Date.now(),due=HW_ASSIGN.ids.indexOf(ME.id)>=0&&now>=HW_ASSIGN.from&&now<HW_ASSIGN.until;
+ return '<section class="hw"><div class="hw-h"><h2>'+esc(HW.section)+'</h2>'+(due?'<span class="hw-badge">⭐ '+esc(HW.badge)+'</span>':'')+'</div><p class="lead">كرة تنس ومساحة فارغة تكفيان. تمارين قصيرة تبني إحساس الضربة في البيت.</p>'
+ +HW.exercises.map(function(x){return '<details class="hw-x"'+(due?' open':'')+'><summary><b>'+esc(x.title)+'</b><small>'+esc(x.titleEn||'')+'</small></summary>'
+  +'<div class="hw-imgs">'+x.images.map(function(u,i){return '<figure><img src="'+esc(u)+'" alt="'+esc(x.title)+' — الخطوة '+n(i+1)+'" loading="lazy"><figcaption>'+n(i+1)+'</figcaption></figure>'}).join('')+'</div>'
+  +'<p class="hw-goal"><b>الهدف:</b> '+esc(x.goal)+'</p><ol>'+x.steps.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol>'
+  +'<p class="hw-rep">🔁 '+esc(x.repetitions&&x.repetitions.label||'')+'</p>'
+  +'<div class="hw-fix"><p><b>الخطأ الشائع:</b> '+esc(x.commonError)+'</p><p><b>التصحيح:</b> '+esc(x.correction)+'</p></div>'
+  +'<p class="hw-tip">💬 '+esc(x.coachTip)+'</p></details>'}).join('')
+ +(HW.safetyNote?'<p class="muted hw-safe">'+esc(HW.safetyNote)+'</p>':'')+'</section>'}
 function gGym(){
  var imgs=(GEN&&GEN.gymImg)||{},L=gymLog(),t=today(),T=L[t]||{},GT=gymToday(L,t);
- var h='<h2>برنامج الجيم</h2><p class="lead">ستة أيام في الأسبوع لتقوية الساعد والكتف والجذع والرجلين، كلها لخدمة ضربتكِ وحركتكِ في الملعب </p>';
+ var h=hwHTML()+'<h2>برنامج الجيم</h2><p class="lead">ستة أيام في الأسبوع لتقوية الساعد والكتف والجذع والرجلين، كلها لخدمة ضربتكِ وحركتكِ في الملعب </p>';
  h+='<div class="card wvid"><h3 style="margin:0 0 4px">ابدئي بالإحماء ▶</h3><p class="muted" style="margin:0 0 10px">إحماءٌ حركي للتنس قبل أي تمرين أو حصة، لتحمي جسمكِ وتبدئي بنشاط </p><div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/AYJu5sZjIpg?rel=0" title="إحماء التنس" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="muted" style="font-size:13px" href="https://www.youtube.com/watch?v=AYJu5sZjIpg" target="_blank" rel="noopener">لم يعمل الفيديو؟ افتحيه في يوتيوب</a></div>';
  h+='<details class="card tint-blush gday"><summary><div class="row" style="align-items:center"><h3 style="flex:1;margin:0">قبل أن تبدئي </h3><span class="bm">المزيد</span></div></summary><ul><li>نبدأ دائمًا بإحماءٍ ١٠ دقائق</li><li>اختاري وزنًا تُتمّين به التكرارات بأداءٍ صحيح، والأداء أهم من الثقل</li><li>راحة ٦٠ إلى ٩٠ ثانية بين المجموعات</li><li>اليوم السابع راحة، فالعضلة تقوى وهي ترتاح</li><li>إن شعرتِ بألمٍ حاد فتوقّفي، ويسعدني سؤالكِ في الخاص</li></ul><p class="muted" style="margin:0">بعد كل مجموعة اضغطي رقمها ✓، واكتبي الوزن إن شئتِ، فيُحفظ في سجلّكِ تلقائيًا.</p></details>';
  var cur=GYM[GT.i];h+='<div class="gnow"><div class="lbl">'+(GT.busy?'أحسنتِ.. أكملي تمارين اليوم ':'يلا  اليوم دوركِ مع')+'</div><b>'+esc(cur.t)+'</b><p>'+esc(cur.goal)+'</p></div>';
