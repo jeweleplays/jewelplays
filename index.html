@@ -492,6 +492,18 @@ button.ghost,.btn.ghost{background:transparent;color:var(--lx-rose);border-color
 .lx-stage-down{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);color:#fff!important;text-decoration:none!important;font-size:22px;opacity:.7;animation:lxdn 2s infinite}@keyframes lxdn{50%{transform:translate(-50%,5px)}}
 .lx-hero-solo{grid-template-columns:1fr!important}
 @media (min-width:900px){.lx-stage{height:min(88svh,760px);margin-inline:0;border-radius:28px}}
+
+.qn{position:relative;display:inline-block;padding-top:.55em}.qn-crown{position:absolute;top:-.2em;left:50%;transform:translateX(-50%) rotate(-12deg);font-size:.8em;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2));animation:qcr 2.4s ease-in-out infinite}
+@keyframes qcr{50%{transform:translateX(-50%) rotate(8deg) translateY(-2px)}}
+.qb{display:inline-block;vertical-align:middle;font:700 12px 'IBM Plex Sans Arabic',sans-serif;background:linear-gradient(135deg,#FFD36B,#E4F05A);color:#4a2632;border-radius:999px;padding:3px 10px;box-shadow:0 4px 12px -6px #c79a1c}
+.qstar{display:inline-block;animation:qst 2.2s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,211,107,.8))}.qhero{display:flex;gap:14px;align-items:center;padding:16px 18px;margin:0 0 14px;border-radius:22px;background:linear-gradient(135deg,#8a3f58,#5E2236);color:#fff;box-shadow:0 18px 36px -22px #713649;position:relative;overflow:hidden}
+.qhero h2{color:#fff!important;margin:2px 0 4px;font-size:clamp(20px,5vw,26px)}.qhero p{margin:0;color:#F2B8C8;font-size:14px;line-height:1.7}.qhero small{color:#E4F05A;font-weight:700}
+.qhero-star{font-size:44px;line-height:1;animation:qst 2.2s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,211,107,.8))}@keyframes qst{50%{transform:scale(1.15) rotate(12deg)}}
+.qfx{position:fixed;inset:0;z-index:999;pointer-events:none;display:grid;place-items:center}.qfx b{font-size:84px;animation:qbig 1.6s cubic-bezier(.2,1.6,.4,1) both}
+.qfx i{position:absolute;top:50%;left:50%;width:9px;height:9px;border-radius:2px;background:var(--c);animation:qpop 1.6s var(--d) ease-out forwards}
+@keyframes qpop{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 160px)) rotate(400deg);opacity:0}}
+@keyframes qbig{0%{transform:scale(.2);opacity:0}30%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.qn-crown,.qhero-star{animation:none}}
 .m-board .m-nm{color:#fff!important}.m-board .m-row.win .m-nm{color:#E4F05A!important}.m-board .m-pt{color:#fff!important;background:#713649!important}.m-board .m-set{color:#c9b8c0!important}.m-board .m-set.cur{color:#fff!important}.mc .m-call b{color:#2E1F25!important}.mc .m-card h3{color:#713649!important}
 
 .lx3d{aspect-ratio:4/5!important;min-height:420px;background:radial-gradient(120% 90% at 50% 0%,#8a3f58 0%,#5E2236 70%,#3b1624 100%)}
@@ -2158,6 +2170,13 @@ function savePin(p1,p2){
  }).catch(function(){pinMsg='تعذّر الحفظ الآن، نرجو المحاولة بعد قليل'}).then(function(){busy=false;render()});
 }
 var homeMsg='';
+
+/* شارات مؤقتة: تُضاف يدويًا بطلب المدرّبة، وتختفي تلقائيًا بعد موعدها */
+var JP_BADGES={'mx74omqobnuyx':[{k:'queen',until:Date.parse('2026-12-29T04:05:00Z'),ar:'ملكة الملعب',en:'Queen of the Court',day:'28 ديسمبر'}]};
+function jpBadge(id){return (JP_BADGES[id]||[]).filter(function(x){return Date.now()<x.until})[0]||null}
+function jpCrownName(id,html){var b=jpBadge(id);return b?'<span class="qn"><span class="qn-crown" aria-hidden="true">👑</span>'+html+'</span>':html}
+function jpBadgeChip(id){var b=jpBadge(id);return b?' <span class="qb" title="'+esc(b.ar)+' · '+esc(b.day)+'">⭐ '+T(b.ar,b.en)+'</span>':''}
+function jpBurst(){if(document.querySelector('.qfx')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.createElement('div');d.className='qfx';d.setAttribute('aria-hidden','true');var h='';for(var i=0;i<46;i++){var a=Math.random()*Math.PI*2,r=90+Math.random()*190;h+='<i style="--x:'+(Math.cos(a)*r).toFixed(0)+'px;--y:'+(Math.sin(a)*r-60).toFixed(0)+'px;--c:'+['#E4F05A','#F2B8C8','#ffffff','#C25E77','#FFD36B'][i%5]+';--d:'+(Math.random()*.5).toFixed(2)+'s"></i>'}d.innerHTML=h+'<b>⭐</b>';document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
 function girlHTML(r){
  if(r==='v-motion')r='motion';
  if(ME&&ME.tmp&&PUB.pin)return pinSetHTML();
@@ -2204,7 +2223,7 @@ function jyData(){var g=ME.group||{},ss=sortS(g.sessions||[]).filter(function(x)
 function jyLink(){var d=jyData();if(!d.ss.length&&!d.cm.length)return '';var last=d.ss.filter(function(x){return x.done}).slice(-1)[0];
  return '<a class="jy-link" href="#journey" data-noi18n><span class="jy-gem">'+JY_GEM+'</span><span style="min-width:0"><b>'+T('رحلتي','My journey')+'</b><small>'+(last?T('آخر ما تعلّمناه: ','Last we worked on: ')+esc(planOf(last).t):T('خطواتكِ حصةً بعد حصة','Your steps, class by class'))+'</small></span><span class="jy-go" aria-hidden="true">'+T('‹','›')+'</span></a>'}
 function gJourney(){var d=jyData(),h='<div data-noi18n>';
- h+='<div class="jy-hero"><h2>'+T('رحلتكِ يا ','Your journey, ')+esc(first(ME.name))+' '+lvChip(ME.level,1)+'</h2><p>'+(d.done?T('أتممتِ ','You have completed ')+n(d.done)+(d.pkg?T(' من ',' of ')+n(d.pkg):'')+T(' حصص، وكل حصة تبني على ما قبلها.',' classes, each one building on the last.'):T('تبدأ رحلتكِ مع أول حصة، وستظهر خطواتكِ هنا.','Your journey starts with your first class; your steps will appear here.'))+'</p>';
+ h+='<div class="jy-hero"><h2>'+T('رحلتكِ يا ','Your journey, ')+jpCrownName(ME.id,esc(first(ME.name)))+' '+lvChip(ME.level,1)+jpBadgeChip(ME.id)+'</h2><p>'+(d.done?T('أتممتِ ','You have completed ')+n(d.done)+(d.pkg?T(' من ',' of ')+n(d.pkg):'')+T(' حصص، وكل حصة تبني على ما قبلها.',' classes, each one building on the last.'):T('تبدأ رحلتكِ مع أول حصة، وستظهر خطواتكِ هنا.','Your journey starts with your first class; your steps will appear here.'))+'</p>';
  if(d.pkg){h+='<div class="jy-meter" aria-hidden="true">';for(var i=0;i<d.pkg;i++)h+='<i class="'+(i<d.done?'on':i===d.done&&d.nx?'nx':'')+'"></i>';h+='</div>'}
  if(d.nx)h+='<small>'+T('الخطوة القادمة: ','Next step: ')+esc(dLabel(d.nx.date))+' · '+esc(planOf(d.nx).t)+'</small>';
  h+='</div>';
@@ -2227,7 +2246,7 @@ function gJourney(){var d=jyData(),h='<div data-noi18n>';
 function jyNote(c){var fo=jyFocus(c.text),ld=jyLead(c.text);return '<div class="jy-note"><div class="lbl">'+T('ملاحظة المدرّبة لكِ','Coach\u2019s note to you')+'</div><p>'+esc(ld)+'</p>'+(fo.length?'<div class="jy-chips">'+fo.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>':'')+'</div>'}
 function gHome(){
  var g=ME.group||{},ss=g.sessions||[],done=ss.filter(function(x){return x.done&&!x.x}).length,pkg=+ME.pkg||+g.pkg||ss.length||0,nx=nextSession();
- var h='<h2>أهلًا يا '+esc(first(ME.name))+' '+lvChip(ME.level,1)+'</h2>'+(homeMsg?'<p class="chip ok" style="display:inline-block">'+esc(homeMsg)+'</p>':'');homeMsg='';
+ var qb=jpBadge(ME.id);if(qb&&!window.__qfx){window.__qfx=1;setTimeout(jpBurst,350)}var h='<h2>'+(qb?T('أهلًا يا ','Welcome, ')+jpCrownName(ME.id,T('ملكة الملعب','Queen of the Court'))+' <span class="qstar" aria-hidden="true">⭐</span>':'أهلًا يا '+esc(first(ME.name)))+' '+lvChip(ME.level,1)+'</h2>'+(homeMsg?'<p class="chip ok" style="display:inline-block">'+esc(homeMsg)+'</p>':'');homeMsg='';
  if(nx){var se=planOf(nx),dd=daysTo(nx.date),when=dd===0?'اليوم':dd===1?'غدًا':'بعد '+n(dd)+' أيام';
   h+='<div class="hero"><div class="hero-k">حصتكِ القادمة · '+when+'</div><div class="hero-d">'+esc(dLabel(nx.date))+'</div><div class="hero-t">'+esc(tLabel(nx.time))+(nx.place?' · '+esc(nx.place):'')+'</div><div class="hero-s">الحصة '+n(nx.n||1)+': '+esc(se.t)+'</div><div class="hero-b">'+calBtn(nx).replace('btn ghost sm','btn hbtn').replace(/style="[^"]*"/,'')+'<a class="btn hbtn" href="#bookings">ماذا سنأخذ؟</a></div></div>'}
  else h+='<div class="hero"><div class="hero-k">حصتكِ القادمة</div><div class="hero-d" style="font-size:22px">سيظهر موعدكِ هنا فور تثبيته </div></div>';
@@ -2511,7 +2530,7 @@ function girlsCoachHTML(){
  var gs=COACH.girls||[];
  var h='<div class="row" style="justify-content:space-between;margin:10px 0 6px"><h3>المشتركات ('+n(gs.length)+')</h3><button class="sm" data-act="add" data-path="girls" data-spec="girls">+ مشتركة جديدة</button></div>';
  gs.forEach(function(g,i){var ip='girls.'+i,gr=COACH.groups.filter(function(x){return x.id===g.group})[0],cs=sortS(g.comments||[]).reverse(),lc=cs[0],cnt=(g.assess||[]).length+(g.comments||[]).length;
-  h+='<div class="item gcard"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="min-width:0"><h3 style="margin:0">'+esc(g.name||'بدون اسم')+' '+lvChip(g.level)+'</h3><div class="muted" style="font-size:14px">'+esc(SPORT[g.sport]||'')+(gr?' · مجموعة '+esc(gr.name):'')+(g.pkg?' · '+n(g.pkg)+' حصص':'')+'</div><div class="muted" dir="ltr" style="font-size:13px;text-align:right">'+esc(g.phone||'— بلا رقم —')+'</div>'+(USE_PIN?'<div class="muted" style="font-size:13px">🔑 رمز الدخول: <b dir="ltr">'+esc(g.pin||'يُنشأ عند النشر')+'</b> '+(g.pin?(g.pinSet?'<span class="chip ok">اختارته بنفسها ✓</span>':'<span class="chip">مؤقت</span>'):'')+' <button class="ghost sm" data-act="repin" data-id="'+esc(g.id)+'">رمز جديد</button></div>':'')+'</div>'+(g.paid?'<span class="chip ok">دفعت ✓</span>':'<span class="chip warn">لم تدفع</span>')+'</div>'+(g.fee?'<p class="muted" style="margin:6px 0 0;font-size:14px">💳 '+esc(g.fee)+'</p>':'');
+  h+='<div class="item gcard"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="min-width:0"><h3 style="margin:0">'+jpCrownName(g.id,esc(g.name||'بدون اسم'))+' '+lvChip(g.level)+jpBadgeChip(g.id)+'</h3><div class="muted" style="font-size:14px">'+esc(SPORT[g.sport]||'')+(gr?' · مجموعة '+esc(gr.name):'')+(g.pkg?' · '+n(g.pkg)+' حصص':'')+'</div><div class="muted" dir="ltr" style="font-size:13px;text-align:right">'+esc(g.phone||'— بلا رقم —')+'</div>'+(USE_PIN?'<div class="muted" style="font-size:13px">🔑 رمز الدخول: <b dir="ltr">'+esc(g.pin||'يُنشأ عند النشر')+'</b> '+(g.pin?(g.pinSet?'<span class="chip ok">اختارته بنفسها ✓</span>':'<span class="chip">مؤقت</span>'):'')+' <button class="ghost sm" data-act="repin" data-id="'+esc(g.id)+'">رمز جديد</button></div>':'')+'</div>'+(g.paid?'<span class="chip ok">دفعت ✓</span>':'<span class="chip warn">لم تدفع</span>')+'</div>'+(g.fee?'<p class="muted" style="margin:6px 0 0;font-size:14px">💳 '+esc(g.fee)+'</p>':'');
   if(lc)h+='<div class="cnote cbox"><div class="row" style="justify-content:space-between"><div class="lbl">آخر ملاحظة لها</div><span class="muted" style="font-size:13px">'+esc(dShort(lc.date))+'</span></div>'+noteHTML(lc.text)+'</div>';
   var wa=waLink(g,gr);h+='<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:6px">'+(wa?'<a class="btn sm wab" target="_blank" rel="noopener" href="'+esc(wa)+'">💬 واتساب</a>':'')+'<button class="ghost sm" data-act="eg" data-id="'+esc(g.id)+'">'+(editGirl===g.id?'إغلاق التعديل':'✏️ تعديل البيانات')+'</button><button class="ghost sm" data-act="og" data-id="'+esc(g.id)+'">'+(openGirl===g.id?'إغلاق':'📝 التقييم والملاحظات')+' ('+n(cnt)+')</button></div>';
   if(editGirl===g.id)h+='<div class="nested"><div class="grid">'+SPEC.girls.map(function(f){return fieldHTML(ip,f,g[f[0]])}).join('')+'</div><div class="row" style="margin-top:8px"><button class="ghost sm" data-act="del" data-path="'+esc(ip)+'">'+(g._c?'متأكدة؟ احذفيها':'حذف المشتركة')+'</button></div></div>';
