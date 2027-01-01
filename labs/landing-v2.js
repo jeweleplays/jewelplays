@@ -1,10 +1,11 @@
-(() => {
+// Shared by the lab document and the isolated, built-in visitor view.
+function mountJewelLanding(page, language, onLanguageChange) {
   const root = document.documentElement;
-  const toggle = document.querySelector('.lang');
+  const toggle = page.querySelector('.lang');
   const title = document.title;
   const translations = [];
   for (const [key, attr] of [['en', null], ['alt', 'alt'], ['label', 'aria-label']]) {
-    document.querySelectorAll('[data-' + key + ']').forEach(el => {
+    page.querySelectorAll('[data-' + key + ']').forEach(el => {
       const ar = attr ? el.getAttribute(attr) : el.innerHTML;
       translations.push(english => {
         if (attr) el.setAttribute(attr, english ? el.dataset[key] : ar);
@@ -13,23 +14,51 @@
       });
     });
   }
-  toggle.addEventListener('click', () => {
-    const english = root.lang === 'ar';
+  function translate(english) {
     root.lang = english ? 'en' : 'ar';
     root.dir = english ? 'ltr' : 'rtl';
+    if (page.host) page.host.dir = root.dir;
     document.title = english ? 'Your court | Jewel Plays' : title;
     translations.forEach(render => render(english));
     toggle.textContent = english ? 'ع' : 'EN';
     toggle.lang = english ? 'ar' : 'en';
     toggle.setAttribute('aria-label', english ? 'العربية' : 'English');
+  }
+  translate(language === 'en');
+  toggle.addEventListener('click', () => {
+    translate(root.lang === 'ar');
+    if (onLanguageChange) onLanguageChange(root.lang);
   });
+
+  // Section links in a shadow root must not become application routes.
+  if (page !== document) {
+    page.querySelectorAll('a[href^="#"]').forEach(link => {
+      const section = page.getElementById(link.hash.slice(1));
+      if (!section) return;
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        section.tabIndex = -1;
+        section.focus({preventScroll:true});
+        const motion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        section.scrollIntoView({behavior:motion ? 'auto' : 'smooth'});
+      });
+    });
+  }
+  let observer;
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver(entries => {
+    observer = new IntersectionObserver(entries => {
       entries.filter(entry => entry.isIntersecting).forEach(entry => {
         entry.target.classList.add('arrived');
         observer.unobserve(entry.target);
       });
     });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    page.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   }
-})();
+  return function unmount() {
+    if (observer) observer.disconnect();
+    document.title = title;
+  };
+}
+
+if (document.body.id === 'top') mountJewelLanding(document, document.documentElement.lang);
