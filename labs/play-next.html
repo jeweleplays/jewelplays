@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خطوتكِ المقبلة | Jewel Plays</title>
+<link rel="stylesheet" href="../assets/jewel-club/club.css">
+<link rel="stylesheet" href="play-next.css">
+<header><b lang="en" dir="ltr">JEWEL PLAYS</b><a href="packages.html">جميع البرامج ↖</a></header>
+<main>
+<section class="intro">
+<div><small dir="ltr">ON COURT &nbsp; / &nbsp; 01</small>
+<h1>ما الذي تحبّين تجربته؟</h1>
+<p>بناءً على ما تختارينه، نقترح عليكِ برنامجًا وتمرينًا قصيرًا. تبقى إجاباتكِ في هذه الصفحة حتى تغلقيها.</p>
+<label>رياضتكِ<select id="sport"><option value="tennis">التنس الأرضي</option><option value="badminton">الريشة الطائرة</option></select></label>
+<label>هدفكِ<select id="goal"></select></label>
+</div>
+<div class="match"><img id="photo" alt="" src="../assets/jewel-club/photos/golden-hour.webp">
+<div aria-live="polite"><small>اقتراح الكوتش</small><h2 id="title"></h2><p id="reason"></p><p id="includes"></p>
+<a id="request" class="pill" href="book-v2.html">طلب موعد ↖</a></div>
+</div>
+</section>
+<section class="below">
+<div class="test">
+<small dir="ltr">02 &nbsp; / &nbsp; PRACTICE</small><h2 id="challenge"></h2><p id="how"></p>
+<a href="serve-lessons.html#toss" id="guide">خطوات الرمية المرسومة ↖</a>
+<div id="dots" aria-hidden="true"></div>
+<p id="score" aria-live="polite"></p>
+<div class="buttons"><button type="button" id="hit">نجحت</button><button type="button" id="miss">محاولة أخرى</button></div>
+<div class="buttons"><button type="button" class="plain" id="undo">تراجع</button><button type="button" class="plain" id="reset">جولة جديدة</button></div>
+</div>
+<div class="invite">
+<small dir="ltr">03 &nbsp; / &nbsp; TOGETHER</small><h2>نلعب معًا؟</h2>
+<p>هذه مسودة يمكنكِ نسخها لصديقة. لا تتضمّن نتيجتكِ أو بياناتكِ، ولا تُرسل تلقائيًا.</p>
+<textarea aria-label="مسودة دعوة صديقة" readonly id="note" rows="6"></textarea>
+<button type="button" id="copy">نسخ الدعوة</button>
+<p id="status" role="status"></p></div>
+</section>
+</main>
+<footer><i dir="ltr">Coach Jewel</i> <span>الكوتش الجوهرة</span></footer>
+<noscript>للاطّلاع على الخطط يمكنكِ الانتقال إلى <a href="packages.html">صفحة الباقات</a>.</noscript>
+<script src="plans-v2.js"></script>
+<script src="play-next.js"></script></html>
