@@ -22,6 +22,6 @@
      '<img alt="'+title+'" src="../assets/'+file+'">'+
      '<div class="text"><h2>'+title+'</h2><p>'+text+'</p></div>'+
      '<div class="coach"><strong>نصيحة الكوتش</strong> '+tip+'</div>'+
-     '<div class="sign"><span>الكوتش الجوهرة</span><i dir="ltr">Coach Jewel</i></div></article>';
+     '<div class="sign"><i dir="ltr">Coach Jewel</i></div></article>';
  }).join('');
 })();

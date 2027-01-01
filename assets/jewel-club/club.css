@@ -5,10 +5,26 @@
 @font-face{font-family:"Cormorant Garamond";src:url(type/cormorant.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:"Pinyon Script";src:url(type/pinyon.woff) format("woff");font-display:swap}
 :root{
- --wine:#5E2236;--ink:#2E1F25;--rose:#9b4a63;--blush:#EDB4C2;
- --clay:#b4643a;--terra:#C4744A;--pine:#4E7A45;--grass:#5f8f45;
+ --wine:#5E2236;--ink:#2E1F25;--crimson:#8E2F3C;
+ --pine:#4E7A45;--pine-dark:#2F4A2B;
+ --rose:#9b4a63;--blush:#EDB4C2;
+ --clay:#b4643a;--terra:#C4744A;--grass:#5f8f45;
  --sage:#E2EEDB;--paper:#FBF6F1;--sand:#F6EFE6;
  --body:"DM Sans","El Messiri",Tahoma,sans-serif;
  --poster:"Cormorant Garamond",Georgia,serif;
  --sign:"Pinyon Script","Snell Roundhand",cursive
+}
+
+/* Identity 2.1 · The catalogue and printable offers share the same sequence. */
+.plan-cards > article {
+ --card-bg:var(--wine); --card-fg:var(--sand);
+ --card-action:var(--sand); --card-label:var(--wine);
+ color:var(--card-fg); background:var(--card-bg);
+}
+.plan-cards > article:nth-child(3n+2) {
+ --card-bg:var(--pine-dark); --card-label:var(--pine-dark);
+}
+.plan-cards > article:nth-child(3n) {
+ --card-bg:var(--sand); --card-fg:var(--wine);
+ --card-action:var(--crimson); --card-label:var(--paper);
 }
