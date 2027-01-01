@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>طلب موعد | Coach Jewel · by Jewel Plays</title>
+<link rel="stylesheet" href="../assets/jewel-club/club.css"><link rel="stylesheet" href="book-v2.css">
+<header><div class="brand" dir="ltr"><i>Coach Jewel</i> · by Jewel Plays</div><a href="packages.html">الباقات ↖</a></header>
+<main>
+<div class="intro"><h1>موعد يناسبكِ</h1><p>هنا تختارين موعدًا مبدئيًا بتوقيت الرياض. ننسّق معكِ عبر واتساب، والكوتش تؤكّد الموعد يدويًا بعد مراجعة الدفع.</p></div>
+<noscript>يحتاج عرض المواعيد إلى تفعيل جافاسكربت. تتوفر أيضًا <a href="book.html">صفحة الحجز الحالية</a>.</noscript>
+<form id="request" hidden>
+<div>
+<section><h2>١ · تدريبكِ</h2>
+<div class="fields">
+<label>الرياضة<select id="sport"><option value="tennis">التنس الأرضي</option><option value="badminton">الريشة الطائرة</option></select></label>
+<label>الخيار<select id="plan"></select></label>
+<label id="countLabel">عدد اللاعبات<select id="count"><option value="1">لاعبة واحدة</option><option value="2">لاعبتان</option><option value="3" selected>ثلاث لاعبات</option><option value="4">أربع لاعبات</option></select></label>
+<label id="amountLabel">المبلغ بالريال <span id="amountHint"></span><input id="amount" type="number" inputmode="decimal" min="0.01" max="999999" step="0.01" placeholder="بعد موافقة الكوتش"></label></div>
+<p id="service"></p></section>
+<section id="times"><h2>٢ · موعد الحصة الأولى</h2>
+<p id="scheduleDesc"></p>
+<div id="days"></div>
+<p class="hint">المواعيد التي يفصلنا عنها أقل من ٣ ساعات مغلقة لإتاحة وقت إرسال الإيصال. هذا الجدول مبني على المواعيد المعلنة ويخضع لتأكيد الكوتش.</p>
+</section>
+</div>
+<aside>
+<h2 id="caption">ملخّص الطلب</h2>
+<p id="summary" aria-live="polite"></p>
+<p id="policy">أجرة الملعب منفصلة. بعد اتفاقكِ مع الكوتش على الموعد والمبلغ، نرجو التحويل عبر <bdi>STC Pay</bdi> أو برق إلى <bdi dir="ltr" id="transfer"></bdi> وإرسال الإيصال قبل الحصة بيوم أو قبلها بثلاث ساعات على الأقل.</p>
+<div id="feedback" role="status"></div>
+<button type="submit" id="preview">معاينة رسالة واتساب</button>
+<div hidden id="ready"><p id="message"></p><a id="send" target="_blank" rel="noopener noreferrer">فتح واتساب ↖</a></div>
+<p class="hint">يمكنكِ مراجعة الرسالة قبل إرسالها. فتح واتساب لا يثبّت الموعد ولا يسحب أي مبلغ.</p>
+</aside>
+</form></main>
+<footer><i dir="ltr">Coach Jewel</i> <span>الكوتش الجوهرة</span></footer>
+<script src="slots-v2.js"></script><script src="booking-time.js"></script>
+<script src="plans-v2.js"></script><script src="book-v2.js"></script></html>
