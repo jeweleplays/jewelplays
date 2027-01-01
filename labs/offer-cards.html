@@ -4,15 +4,14 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font:4.1vw/1.52 var(--body);color:var(--wine);background:var(--paper)}
 article{position:relative;overflow:hidden;height:125vw;break-after:page}
-article:nth-child(3n+2){background:var(--wine);color:var(--paper)}
-article:nth-child(3n+3){background:var(--sage)}article:nth-child(4){background:var(--blush)}
+article b{background:var(--card-action);color:var(--card-label)}
 header,footer{position:absolute;top:4vw;right:6%;width:88%;display:flex;align-items:center;justify-content:space-between;font-size:3.2vw;font-weight:bold}
 i{font:400 5.3vw/1 var(--sign)}em{font:700 5.15vw/1 var(--poster)}img{position:absolute;top:13vw;right:6%;width:88%;height:47vw;object-fit:cover;object-position:50% 42%;border-radius:2.5vw}
-b{position:absolute;left:9%;top:16vw;font:700 6vw/1 var(--poster);background:var(--paper);color:var(--wine);padding:1.3vw 2.2vw;border-radius:8vw}
+b{position:absolute;left:9%;top:16vw;font:700 6vw/1 var(--poster);padding:1.3vw 2.2vw;border-radius:8vw}
 div{position:absolute;top:63vw;right:6%;width:88%}h1{margin:0;font-size:8.2vw;line-height:1.45}p{margin:.8vw 0 0;font-size:3.4vw}
 footer{top:auto;bottom:5vw;padding-top:2.5vw;border-top:1px solid}article:last-child{break-after:auto}
 @media print{article{height:124.7vw}}
-</style><main></main>
+</style><main class="plan-cards"></main>
 <script src="plans-v2.js"></script>
 <script>
 document.querySelector('main').innerHTML = jewelPlans.map((p,i) =>

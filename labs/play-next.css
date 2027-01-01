@@ -6,14 +6,16 @@ header,footer{direction:ltr;padding:26px 0;color:var(--wine)}header b{font:700 c
 .intro{background:var(--wine);color:var(--paper);padding:20px;align-items:center}
 .intro>div:first-child,.below>div{padding:clamp(20px,3.4vw,50px)}
 h1,h2,p{margin:0 0 12px}h1{font-size:clamp(36px,4.6vw,70px);line-height:1.35;margin-top:10px}h2{font-size:clamp(26px,2.65vw,41px);line-height:1.5;color:var(--wine)}
-small{font:700 15px/1.5 var(--body);color:var(--rose)}.intro>div:first-child small{color:var(--blush)}
+small{font:700 15px/1.5 var(--body);color:var(--crimson)}.intro>div:first-child small{color:var(--blush)}
 label{display:block;margin-top:22px;font-weight:bold}
 select,textarea,button,.pill{border:0;border-radius:14px;padding:12px 17px;background:var(--paper);color:var(--ink);font:inherit;width:100%;min-width:0;line-height:1.65}
-select{display:block;margin-top:5px}button,.pill{font-weight:bold;display:inline-block;background:var(--wine);color:var(--paper);width:auto;cursor:pointer;text-decoration:none;min-height:46px;border-radius:40px}
+select{display:block;margin-top:5px}button,.pill{font-weight:bold;display:inline-block;background:var(--crimson);color:var(--paper);width:auto;cursor:pointer;text-decoration:none;min-height:46px;border-radius:40px}
 :focus{outline:3px solid var(--terra);outline-offset:3px}button:disabled{opacity:.55;cursor:default}
 .match{background:var(--sand);color:var(--ink)}.match img{width:100%;height:clamp(200px,19vw,315px);display:block;object-fit:cover;object-position:50% 30%}
 .match>div{padding:24px}.match p{font-size:17px}
-.below{margin-top:20px}.test{background:var(--sage)}.invite{background:var(--blush)}.invite small{color:var(--wine)}
+.below{margin-top:20px}.test{background:var(--sand)}.test h2{color:var(--pine-dark)}
+.invite{background:var(--pine-dark);color:var(--paper)}.invite h2,.invite small{color:var(--sand)}
+.invite button{background:var(--sand);color:var(--pine-dark)}.invite :focus{outline-color:var(--paper)}
 textarea{direction:rtl;resize:vertical;margin:14px 0;font-size:16px;min-height:150px}.buttons{justify-content:flex-start;flex-wrap:wrap;gap:10px}
 #dots{justify-content:flex-start;margin:22px 0 10px;gap:10px}#dots span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font:bold 18px var(--body);background:var(--paper)}
 #dots .yes{color:white;background:var(--pine)}#dots .no{color:white;background:var(--wine)}#score{min-height:64px;font-weight:bold}
