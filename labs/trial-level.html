@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الكلاس التجريبي وتحديد المستوى | Jewel Plays</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=El+Messiri:wght@600;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{--bg:#FBF6F1;--card:#fff;--ink:#2E1F25;--mute:#7a6a70;--line:#E7DBD1;--wine:#8E3A52;--pink:#C25E77;--green:#3F7B55;--soft:#F3EBE2;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#1d1518;--card:#2a1f23;--ink:#f3e9ec;--mute:#bba9b0;--line:#40323a;--soft:#33262b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:18px 60px}
+.wrap{max-width:820px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;color:var(--wine);font-family:"El Messiri",serif;font-weight:700;text-decoration:none;margin-bottom:6px}
+.brand svg{width:24px;height:24px}
+h1,h2{font-family:"El Messiri",serif;line-height:1.3;margin:0}
+h1{font-size:clamp(24px,6vw,32px);color:var(--wine)}
+h2{font-size:20px;margin-bottom:8px}
+.sub{color:var(--mute);margin:4px 0 16px}
+.tabs{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5;overflow-x:auto}
+.tabs button{flex:1;min-width:max-content;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.blk{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:start;margin-top:10px}
+.blk:first-of-type{margin-top:0}
+.t{font-family:"El Messiri",serif;font-weight:700;color:var(--wine);font-size:15px;background:var(--soft);border-radius:12px;text-align:center;padding:6px 4px}
+.blk h3{margin:0 0 2px;font-size:16px}
+.blk p{margin:0;color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;border-radius:99px;padding:1px 9px;background:var(--soft);color:var(--wine);margin-inline-start:4px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.names input{width:100%;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font:inherit;background:var(--card);color:var(--ink)}
+.cnt{display:flex;gap:6px;margin:8px 0 10px}
+.cnt button{flex:1;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:8px;font:inherit;font-weight:700;cursor:pointer}
+.cnt button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.girls{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin-bottom:12px}
+.girls button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 4px;font:inherit;font-weight:700;cursor:pointer}
+.girls button.on{border-color:var(--wine);background:var(--wine);color:#fff}
+.girls small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.st{border-bottom:1px solid var(--line);padding:10px 0}
+.st:last-child{border:0}
+.st h3{margin:0;font-size:15.5px}
+.st p{margin:2px 0 8px;color:var(--mute);font-size:13.5px}
+.sc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.sc button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:7px 2px;font:inherit;font-size:12.5px;cursor:pointer;line-height:1.3}
+.sc button b{display:block;font-size:16px}
+.sc button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.res{position:sticky;bottom:0;background:var(--wine);color:#fff;border-radius:18px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.res .lv{font-family:"El Messiri",serif;font-size:26px;font-weight:700}
+.res small{opacity:.85}
+.sum{width:100%;border-collapse:collapse;font-size:14px}
+.sum th,.sum td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:right}
+.sum th{color:var(--mute);font-weight:600}
+.lvpill{font-family:"El Messiri",serif;font-weight:700;color:var(--wine);font-size:18px}
+.tip{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+.tip b{color:var(--wine)}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;background:var(--card);color:var(--ink)}
+.btn{border:0;background:var(--green);color:#fff;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--mute)}
+ul.tips{margin:0;padding-inline-start:18px}ul.tips li{margin:5px 0}
+.court{width:100%;max-width:520px;display:block;margin:8px auto 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="../#coach"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor"><path d="M50 4L72 22V78L50 96L28 78V22Z" stroke-width="5"/><path d="M38 24H62V76H38Z" stroke-width="4"/><path d="M28 50H72" stroke-width="5"/></svg>Jewel Plays</a>
+  <h1>الكلاس التجريبي · تحديد المستوى</h1>
+  <p class="sub">خطة ٦٠ دقيقة وتقييم ٧ مهارات من ٢١ نقطة لكل لاعبة — للمدرّبة في الملعب.</p>
+
+  <nav class="tabs">
+    <button data-s="plan" class="on">خطة الكلاس</button>
+    <button data-s="score">التقييم</button>
+    <button data-s="report">النتائج والنصائح</button>
+  </nav>
+
+  <section id="plan" class="on">
+    <div class="card">
+      <h2>الخطة (٦٠ دقيقة)</h2>
+      <div class="blk"><div class="t">٠–١٠</div><div><h3>إحماء وتعارف <span class="tag">حركة</span></h3><p>جري خفيف حول الملعب، ثم خطوات جانبية وكاريوكا، ودوران الكتفين والرسغ. اسألي كل لاعبة: هل لعبت قبل؟ وما هدفها؟ وهل عندها إصابة؟</p></div></div>
+      <div class="blk"><div class="t">١٠–١٥</div><div><h3>المضرب والكرة <span class="tag">تقييم ١ و٢</span></h3><p>القبضة القارية للجميع، ثم تنطيط الكرة على المضرب لأعلى ١٠ مرات. راقبي وضعية الاستعداد والقبضة.</p></div></div>
+      <div class="blk"><div class="t">١٥–٢٨</div><div><h3>الضربة الأمامية والخلفية <span class="tag">تقييم ٣ و٤</span></h3><p>تغذية مغلقة باليد من قرب الشبكة (closed feeding)، ٦ كرات لكل لاعبة لكل ضربة، والأخريات يجمعن الكرات ويتابعن. عدّي الكرات التي تعبر الشبكة داخل الملعب.</p></div></div>
+      <div class="blk"><div class="t">٢٨–٣٨</div><div><h3>التبادل مع الكوتش <span class="tag">تقييم ٥</span></h3><p>من خط الإرسال (ميني تنس): تبادل بطيء مع كل لاعبة، وعدّي أطول سلسلة متتالية من ٣ محاولات.</p></div></div>
+      <div class="blk"><div class="t">٣٨–٤٥</div><div><h3>الطائرة <span class="tag">تقييم ٦</span></h3><p>اللاعبة قرب الشبكة، وأنتِ ترمين كرة سهلة باليد، ٥ كرات أمامية. ركّزي على ثبات المضرب أمام الجسم دون مرجحة.</p></div></div>
+      <div class="blk"><div class="t">٤٥–٥٢</div><div><h3>الإرسال <span class="tag">تقييم ٧</span></h3><p>إرسال من الأسفل للمبتدئة أو من الأعلى إن استطاعت، ٥ محاولات لكل لاعبة إلى المربع المقابل.</p></div></div>
+      <div class="blk"><div class="t">٥٢–٦٠</div><div><h3>لعبة ختامية وملاحظات</h3><p>لعبة «الملكة» على نصف الملعب: الفائزة تبقى والخاسرة تبدّل. ثم دقيقتان لكل لاعبة: نقطة قوة، ونقطة تطوير، والخطوة القادمة (الباقات).</p></div></div>
+    </div>
+    <div class="card">
+      <h2>توزيع الملعب</h2>
+      <svg class="court" viewBox="0 0 520 260" role="img" aria-label="الكوتش عند الشبكة تغذي، واللاعبة عند خط الإرسال، والأخريات خلف خط القاعدة يجمعن الكرات">
+        <rect x="10" y="10" width="500" height="240" rx="14" fill="#3F7B55"/>
+        <g fill="none" stroke="#fff" stroke-width="3"><rect x="40" y="35" width="440" height="190"/><line x1="40" y1="58" x2="480" y2="58"/><line x1="40" y1="202" x2="480" y2="202"/><line x1="142" y1="58" x2="142" y2="202"/><line x1="378" y1="58" x2="378" y2="202"/><line x1="142" y1="130" x2="378" y2="130"/></g>
+        <line x1="260" y1="25" x2="260" y2="235" stroke="#2E1F25" stroke-width="5"/>
+        <circle cx="285" cy="130" r="13" fill="#8E3A52"/><text x="285" y="135" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">ك</text>
+        <circle cx="170" cy="130" r="13" fill="#C25E77"/><text x="170" y="135" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">١</text>
+        <circle cx="70" cy="85" r="11" fill="#F3EBE2"/><text x="70" y="89" text-anchor="middle" font-size="11" fill="#2E1F25">٢</text>
+        <circle cx="70" cy="175" r="11" fill="#F3EBE2"/><text x="70" y="179" text-anchor="middle" font-size="11" fill="#2E1F25">٣</text>
+        <path d="M272 126 Q225 100 184 124" fill="none" stroke="#FFE36A" stroke-width="3" stroke-dasharray="6 5"/>
+        <text x="260" y="252" text-anchor="middle" font-size="11" fill="#fff">ك: الكوتش تغذي · ١: اللاعبة · ٢ و٣: جمع الكرات والتبديل كل ٦ كرات</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="score">
+    <div class="card">
+      <h2>اللاعبات</h2>
+      <div class="cnt" id="cnt"></div>
+      <div class="names" id="names"></div>
+    </div>
+    <div class="girls" id="girls"></div>
+    <div class="card" id="stations"></div>
+    <div class="res"><div><small id="resName"></small><div class="lv" id="resLv">—</div></div><div style="text-align:left"><small>المجموع</small><div class="lv" id="resPts">٠ / ٢١</div></div></div>
+  </section>
+
+  <section id="report">
+    <div class="card">
+      <h2>النتائج</h2>
+      <table class="sum"><thead><tr><th>اللاعبة</th><th>النقاط</th><th>المستوى</th><th>أضعف مهارة</th></tr></thead><tbody id="sumBody"></tbody></table>
+      <p class="sub" style="margin:10px 0 0">المستوى: ٠–٥ = ١٫٠ · ٦–٩ = ١٫٥ · ١٠–١٣ = ٢٫٠ · ١٤–١٧ = ٢٫٥ · ١٨–٢١ = ٣٫٠ (معيار تدريبي داخلي من Jewel Plays، وليس تصنيفًا رسميًا).</p>
+    </div>
+    <div class="card"><h2>نصيحة لكل لاعبة</h2><div id="tips"></div></div>
+    <div class="card">
+      <h2>نصائح لكِ أثناء التقييم</h2>
+      <ul class="tips">
+        <li>قيّمي الشكل قبل النتيجة: لاعبة تضرب بحركة صحيحة وتخطئ أفضل من لاعبة تصيب بحركة خاطئة.</li>
+        <li>أعطي كل مهارة ٣ محاولات تجريبية قبل العدّ، فالتوتر في أول الكلاس يظلم المستوى.</li>
+        <li>لا تصحّحي أكثر من نقطة واحدة لكل لاعبة في الكلاس التجريبي، واجعلي الباقي للحصص القادمة.</li>
+        <li>إن تقاربت اللاعبات في المستوى (فرق نصف درجة أو أقل) فهنّ مجموعة مناسبة؛ وإن زاد الفرق، فكّري في تمرين مختلف لكل واحدة داخل الحصة.</li>
+        <li>اختمي بالمستوى بلغة مشجّعة: «أنتِ الآن ٢٫٠، وهدفنا ٢٫٥ بعد ٤ حصص».</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>ملاحظاتكِ</h2>
+      <textarea id="notes" placeholder="أي ملاحظة عن اللاعبات (تُحفظ في جهازكِ فقط)"></textarea>
+      <button class="btn" id="copy" type="button">نسخ النتائج</button>
+      <button class="btn ghost" id="reset" type="button">بدء تقييم جديد</button>
+      <p class="sub" style="margin:8px 0 0">لا تُرسل هذه الصفحة أي بيانات؛ الأسماء والدرجات تبقى في هذا الجهاز فقط.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+var K='jpTrialLevel';
+var ST=[
+ {k:'ready',n:'وضعية الاستعداد والقبضة',d:'ركبتان مثنيتان، المضرب أمام الجسم، وقبضة صحيحة.',o:['لا تعرف','تحتاج تذكير','صحيحة غالبًا','ثابتة']},
+ {k:'control',n:'التحكم بالكرة على المضرب',d:'تنطيط الكرة لأعلى ١٠ مرات.',o:['٠–٢','٣–٥','٦–٨','٩–١٠']},
+ {k:'fh',n:'الضربة الأمامية',d:'٦ كرات بالتغذية: كم كرة عبرت الشبكة داخل الملعب؟',o:['٠–١','٢–٣','٤–٥','٦']},
+ {k:'bh',n:'الضربة الخلفية',d:'٦ كرات بالتغذية: كم كرة دخلت؟',o:['٠–١','٢–٣','٤–٥','٦']},
+ {k:'rally',n:'التبادل مع الكوتش',d:'أطول سلسلة متتالية في الميني تنس.',o:['٠–٢','٣–٥','٦–٩','١٠+']},
+ {k:'volley',n:'الطائرة',d:'٥ كرات قرب الشبكة.',o:['٠–١','٢','٣–٤','٥']},
+ {k:'serve',n:'الإرسال',d:'٥ محاولات إلى المربع المقابل.',o:['٠','١–٢','٣','٤–٥']}];
+var LV=[[0,5,'١٫٠','مبتدئة تمامًا'],[6,9,'١٫٥','مبتدئة'],[10,13,'٢٫٠','أساسيات بداية'],[14,17,'٢٫٥','أساسيات ثابتة'],[18,21,'٣٫٠','متوسطة']];
+var TIPS={ready:'ابدئي كل تمرين بكلمة «استعداد»: ركبتان مثنيتان والمضرب أمامكِ، قبل كل كرة.',control:'تنطيط الكرة على المضرب ٢٠ مرة يوميًا في البيت يقوّي إحساس اليد بالمضرب.',fh:'الضربة الأمامية: جانب الجسم للشبكة قبل الضرب، وإنهاء المضرب فوق الكتف المقابل.',bh:'الضربة الخلفية: دوران الكتفين مبكرًا، وابدئي بالقبضة المزدوجة باليدين لثبات أكبر.',rally:'في التبادل: ضربات بطيئة ومرتفعة فوق الشبكة بمتر، والعودة للمنتصف بعد كل ضربة.',volley:'الطائرة: المضرب أمام الجسم وثابت، «صدّ» لا «ضرب»، دون مرجحة للخلف.',serve:'الإرسال: ارمي الكرة أمام الكتف الأمامي بارتفاع ثابت، وكرّري الرمية وحدها ١٠ مرات.'};
+var D={n:3,names:['','','',''],scores:[{},{},{},{}],notes:''};
+try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s&&s.scores)D=s}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+var cur=0;
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var ORD=['الأولى','الثانية','الثالثة','الرابعة'];
+function nm(i){return D.names[i]&&D.names[i].trim()?D.names[i].trim():'اللاعبة '+ORD[i]}
+function total(i){var s=D.scores[i]||{},t=0,c=0;ST.forEach(function(x){if(s[x.k]!=null){t+=s[x.k];c++}});return {t:t,c:c}}
+function level(t){for(var i=0;i<LV.length;i++)if(t>=LV[i][0]&&t<=LV[i][1])return LV[i];return LV[0]}
+function weakest(i){var s=D.scores[i]||{},w=null;ST.forEach(function(x){if(s[x.k]!=null&&(w===null||s[x.k]<s[w.k]))w=x});return w}
+function renderSetup(){
+ document.getElementById('cnt').innerHTML=[1,2,3,4].map(function(n){return '<button type="button" data-n="'+n+'" class="'+(D.n===n?'on':'')+'">'+ar(n)+'</button>'}).join('');
+ var h='';for(var i=0;i<D.n;i++)h+='<input data-i="'+i+'" value="'+esc(D.names[i]||'')+'" placeholder="اسم اللاعبة '+ORD[i]+'" autocomplete="off">';document.getElementById('names').innerHTML=h;}
+function renderGirls(){var h='';for(var i=0;i<D.n;i++){var r=total(i);h+='<button type="button" data-i="'+i+'" class="'+(i===cur?'on':'')+'">'+esc(nm(i))+'<small>'+ar(r.c)+' / '+ar(ST.length)+' مهارات</small></button>'}document.getElementById('girls').innerHTML=h}
+function renderStations(){var s=D.scores[cur]||{};document.getElementById('stations').innerHTML=ST.map(function(x,i){return '<div class="st"><h3>'+ar(i+1)+'. '+x.n+'</h3><p>'+x.d+'</p><div class="sc">'+x.o.map(function(o,v){return '<button type="button" data-k="'+x.k+'" data-v="'+v+'" class="'+(s[x.k]===v?'on':'')+'"><b>'+ar(v)+'</b>'+o+'</button>'}).join('')+'</div></div>'}).join('');
+ var r=total(cur),l=level(r.t);document.getElementById('resName').textContent=nm(cur)+(r.c<ST.length?' · لم يكتمل التقييم':' · '+l[3]);document.getElementById('resLv').textContent=r.c?l[2]:'—';document.getElementById('resPts').textContent=ar(r.t)+' / ٢١';}
+function renderReport(){var b='',t='';for(var i=0;i<D.n;i++){var r=total(i),l=level(r.t),w=weakest(i);b+='<tr><td>'+esc(nm(i))+'</td><td>'+(r.c?ar(r.t):'—')+'</td><td class="lvpill">'+(r.c?l[2]:'—')+'</td><td>'+(w?w.n:'—')+'</td></tr>';if(w)t+='<div class="tip"><b>'+esc(nm(i))+' ('+l[2]+'):</b> '+TIPS[w.k]+'</div>'}document.getElementById('sumBody').innerHTML=b;document.getElementById('tips').innerHTML=t||'<p class="sub">قيّمي اللاعبات أولًا لتظهر النصائح.</p>';}
+function all(){if(cur>=D.n)cur=0;renderSetup();renderGirls();renderStations();}
+document.getElementById('cnt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;D.n=+b.dataset.n;save();all();});
+document.getElementById('names').addEventListener('input',function(e){var i=+e.target.dataset.i;D.names[i]=e.target.value;save();renderGirls();var r=total(cur);document.getElementById('resName').textContent=nm(cur)+(r.c<ST.length?' · لم يكتمل التقييم':' · '+level(r.t)[3]);});
+document.getElementById('girls').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;renderGirls();renderStations();});
+document.getElementById('stations').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=D.scores[cur]=D.scores[cur]||{};var v=+b.dataset.v;s[b.dataset.k]=(s[b.dataset.k]===v?null:v);save();renderGirls();renderStations();});
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===b.dataset.s)});if(b.dataset.s==='report')renderReport();window.scrollTo(0,0);});});
+var nt=document.getElementById('notes');nt.value=D.notes||'';nt.addEventListener('input',function(){D.notes=nt.value;save();});
+var rs=document.getElementById('reset'),armed=false;rs.addEventListener('click',function(){if(!armed){armed=true;rs.textContent='اضغطي مرة أخرى لمسح كل الأسماء والدرجات';setTimeout(function(){armed=false;rs.textContent='بدء تقييم جديد'},4000);return}D={n:3,names:['','','',''],scores:[{},{},{},{}],notes:''};save();nt.value='';cur=0;armed=false;rs.textContent='بدء تقييم جديد';all();renderReport();});
+document.getElementById('copy').addEventListener('click',function(){var btn=this,txt='نتائج الكلاس التجريبي وتحديد المستوى — Jewel Plays:\n';for(var i=0;i<D.n;i++){var r=total(i),l=level(r.t),s=D.scores[i]||{};txt+='\n'+nm(i)+': '+ar(r.t)+'/٢١ ← المستوى '+l[2]+'\n'+ST.map(function(x){return '  - '+x.n+': '+(s[x.k]!=null?ar(s[x.k]):'—')}).join('\n')+'\n'}if(nt.value.trim())txt+='\nملاحظات: '+nt.value.trim();
+ var ok=function(){btn.textContent='تم النسخ ✓';setTimeout(function(){btn.textContent='نسخ النتائج'},2000)};try{navigator.clipboard.writeText(txt).then(ok,function(){nt.value=txt;nt.select();btn.textContent='النص محدّد في المربع، انسخيه'})}catch(e){nt.value=txt;nt.select();}});
+all();
+})();
+</script>
+</body>
+</html>
