@@ -1,0 +1,32 @@
+<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رمز واحد وتوقيعان | Jewel Plays</title>
+<link rel="stylesheet" href="../assets/jewel-club/club.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--wine);font:2.8vw/1.6 var(--body);background:var(--sand)}
+article{height:124.7vw;break-after:page;padding:5vw 6vw;overflow:hidden}
+article:last-child{break-after:auto}
+header,section,aside,footer,.lock,.account{display:flex;align-items:center;justify-content:space-between}
+header{padding-bottom:2vw;border-bottom:1px solid var(--clay)}h1{font-size:4.8vw;margin:0}
+header b{font:700 3.4vw var(--poster)}.lock{height:21vw;direction:ltr;justify-content:center;background:var(--paper);border-radius:2.1vw;margin-top:2vw}
+.lock img{width:14vw;height:14vw;object-fit:contain;margin-right:3vw}i{font:400 9vw/1.3 var(--sign)}strong{font:700 7.8vw/1 var(--poster);letter-spacing:-.045em}
+section{background:var(--sage);margin-top:3vw;padding:2vw 4vw;border-radius:2.1vw}section p{font-weight:700}.account{direction:ltr;font-size:2.4vw}.account img{padding:1.4vw;background:var(--paper);width:13vw;height:13vw;object-fit:contain;border-radius:50%;margin-right:2vw;border:.2vw solid var(--blush)}
+.account b{display:block}aside{margin-top:3vw;padding:1.8vw 4vw;background:var(--paper);border-radius:2vw 2vw 0 0;direction:ltr}.bar{display:flex;align-items:center;font-size:1.65vw}.bar img{width:7vw;height:7vw;object-fit:contain;margin-right:1.2vw}.bar i{font-size:4.8vw;margin-right:1vw}aside a{font-size:2.1vw;color:inherit}
+footer{background:var(--wine);color:var(--paper);border-radius:0 0 2vw 2vw;padding:3vw 4vw 4vw}footer b{font-size:4.4vw}footer span{font-size:2.4vw;display:block}footer em{background:var(--blush);border-radius:10vw;padding:1.5vw 3vw;color:var(--ink);font-style:normal;font-weight:bold}
+article>p{font-size:2.6vw;margin:3vw 0}
+@media screen{article{border-bottom:1px solid var(--blush)}}
+</style><main></main>
+<script>
+const entries=[
+ ['توقيع الحركة','الحرف ومسار الكرة','علامة شخصية للتدريب، تربط حرف الاسم بحركة الكرة.'],
+ ['الجوهرة والكرة','دائرة واحدة','تجمع بين اسم المنصة والتنس في رمز واضح داخل صورة الحساب.'],
+ ['ملعب الجوهرة','ختم النادي','تُبرز أوجه الجوهرة هندسة الملعب وتناسب ترويسة التقارير والشهادات.']
+];
+document.querySelector('main').innerHTML=entries.map(([name,label,note],i)=>{
+ const img='<img alt="'+label+'" src="../assets/jewel-marks/mark-'+(i+1)+'.webp">';
+ return '<article><header><h1>'+name+'</h1><b dir="ltr">JEWEL &nbsp; / &nbsp; 0'+(i+1)+'</b></header>'+
+ '<div class="lock">'+img+'<i>Coach Jewel</i></div><div class="lock">'+img+'<strong>JEWEL PLAYS</strong></div>'+
+ '<section><p>صورة الحساب</p><div class="account">'+img+'<div><b>Jewel Plays</b>@jewelplays.sa</div></div></section>'+
+ '<aside><div class="bar">'+img+'<i>Coach Jewel</i> · by Jewel Plays</div><a href="book-v2.html">معاينة الحجز</a></aside>'+
+ '<footer><div><b>موعد يناسبكِ</b><span>تختارين الوقت، ونؤكّد لكِ الموعد يدويًا.</span></div><em>احجزي الآن</em></footer><p>'+note+'</p></article>'
+}).join('');
+</script></html>
