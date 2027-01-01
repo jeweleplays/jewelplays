@@ -963,14 +963,364 @@ html[dir=ltr] .lx-signature .je-arrow svg{transform:scaleX(-1)}
 #app .sl .sl-tools button:not(.x){background:transparent;border:1px solid #efdae1;color:#805b69;font-size:13px;padding:4px 14px}
 #app .sl .sl-call strong{color:#fff}
 #app .sl .sl-head h3{font-family:'El Messiri',serif;font-size:22px;color:#713649}
+/* Guest-only shell. The actual page has a separate style scope. */
+body.jp-visiting{padding:0;background:#FBF6F1}
+body.jp-visiting::before{background:#5E2236}
+.jp-visiting #app{margin:0;padding:0;max-width:none}
+#club-landing{display:block;letter-spacing:normal}
 </style>
 <link rel="stylesheet" href="courts-directory.css">
 </head>
 <body>
+<style>/* Jewel Plays · local families. Licences in type/. */
+@font-face{font-family:"JP Home DM Sans";src:url(assets/jewel-club/type/sans.woff) format("woff");font-display:swap}
+@font-face{font-family:"JP Home DM Sans";src:url(assets/jewel-club/type/bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"JP Home El Messiri";src:url(assets/jewel-club/type/messiri.woff) format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"JP Home Cormorant Garamond";src:url(assets/jewel-club/type/cormorant.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"JP Home Pinyon Script";src:url(assets/jewel-club/type/pinyon.woff) format("woff");font-display:swap}
+</style>
+<template id="club-template">
+<style>:host{
+ --wine:#5E2236;--ink:#2E1F25;--crimson:#8E2F3C;
+ --pine:#4E7A45;--pine-dark:#2F4A2B;
+ --rose:#9b4a63;--blush:#EDB4C2;
+ --clay:#b4643a;--terra:#C4744A;--grass:#5f8f45;
+ --sage:#E2EEDB;--paper:#FBF6F1;--sand:#F6EFE6;
+ --body:"JP Home DM Sans","JP Home El Messiri",Tahoma,sans-serif;
+ --poster:"JP Home Cormorant Garamond",Georgia,serif;
+ --sign:"JP Home Pinyon Script","Snell Roundhand",cursive
+}
+
+/* Identity 2.1 · The catalogue and printable offers share the same sequence. */
+.plan-cards > article {
+ --card-bg:var(--wine); --card-fg:var(--sand);
+ --card-action:var(--sand); --card-label:var(--wine);
+ color:var(--card-fg); background:var(--card-bg);
+}
+.plan-cards > article:nth-child(3n+2) {
+ --card-bg:var(--pine-dark); --card-label:var(--pine-dark);
+}
+.plan-cards > article:nth-child(3n) {
+ --card-bg:var(--sand); --card-fg:var(--wine);
+ --card-action:var(--crimson); --card-label:var(--paper);
+}
+
+*{box-sizing:border-box}
+:host{scroll-behavior:smooth;scroll-padding-top:25px}
+#top{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 var(--body)}
+h1,h2,h3,p,figure{margin:0}
+h2{font-size:clamp(32px,3.6vw,66px);line-height:1.4}
+h3{font-size:26px}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus,summary:focus,button:focus{outline:3px solid var(--wine);outline-offset:3px}
+.skip{position:absolute;top:-100px;z-index:2;padding:15px;background:#fff}
+.skip:focus{top:0}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{width:88%;max-width:1500px;margin:auto}
+.lead{position:relative;isolation:isolate;color:white;background:var(--wine);min-height:max(630px,54vw);padding:1.3vw 0 5vw}
+.lead picture,.lead:before{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-2}
+.lead:before{content:"";z-index:-1;background:linear-gradient(230deg,#2e1f2512,transparent 65%),linear-gradient(300deg,#2e1f25bb,transparent 48%)}
+nav,.links,.footer-links{display:flex;align-items:center;justify-content:space-between}
+nav{direction:ltr;padding-bottom:12px;border-bottom:1px solid #ffffff85}
+.logo,.signature i,footer i{font:400 36px/1.2 var(--sign)}
+.links{direction:rtl;margin:auto;font-size:15px;font-weight:bold}
+:lang(en) .links{direction:ltr}
+.links a{margin:0 1.4vw}
+.lang,.btn,.down{display:inline-flex;align-items:center;justify-content:center;padding:0 24px;min-height:48px;font:700 15px/1.6 var(--body);border-radius:40px;background:var(--crimson);color:var(--paper);transition:transform .25s}
+.lang,.down,.clear{border:1px solid #ffffff94;color:white;background:#2e1f2580}
+.lang,.down{padding:0;width:48px;cursor:pointer;margin-right:10px}
+.down{position:absolute;bottom:5%;left:6%;background:var(--ink);font-size:24px}
+.btn:hover,.lang:hover,.down:hover{transform:translateY(-3px);text-decoration:none}
+h1,.word{font:700 14.35vw/1.1 var(--poster);text-align:center;letter-spacing:-.04em;white-space:nowrap}
+h1{margin:1vw 0 2vw}
+.message{width:44%;margin-left:50%;margin-right:6%;text-align:right}
+.message h2{font-size:clamp(46px,5.85vw,110px);line-height:1.4}
+.message p{font-size:clamp(16px,1.36vw,26px);margin:0 0 1.6vw;line-height:1.7}
+:lang(en) .message p{margin-left:auto;max-width:385px}
+.clear{margin-inline-start:8px}
+.eyebrow,small{font-size:13px;font-weight:700}
+small{display:inline-block;letter-spacing:.12em;color:var(--wine);margin-bottom:12px}
+main section.wrap{padding:5.5vw 0;border-top:1px solid #5e223640}
+main section:first-child{border:0}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:end;margin-bottom:3.3vw}
+#about .intro{grid-template-columns:1.35fr 1fr auto;gap:4%}
+.signature{display:grid;text-align:center;color:var(--wine)}
+.signature span{font-size:13px;margin-top:6px}
+.pair,.programs,.gallery,.shuttle,.call,#faq{display:grid;gap:15px}
+.pair{grid-template-columns:1.65fr 1fr;direction:ltr}
+figure,.programs details,.shuttle,.call,.gallery img{border-radius:18px;overflow:hidden}
+figure{position:relative;height:clamp(290px,34vw,620px)}
+figcaption{position:absolute;bottom:22px;left:24px;color:white;background:#2e1f25a9;font-size:12px;letter-spacing:.15em;padding:4px 12px;border-radius:20px}
+.sport{margin-bottom:12px}
+.programs{grid-template-columns:repeat(4,1fr);align-items:start}
+.programs details{background:var(--sand);color:var(--ink);position:relative}
+summary{list-style:none;cursor:pointer;position:relative;font-weight:bold}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';position:absolute;inset-inline-end:15px;bottom:15px;border:1px solid currentColor;border-radius:50%;width:28px;height:28px;line-height:26px;text-align:center;font-size:22px}
+details[open] summary:after{content:'−'}
+.programs img{height:clamp(200px,20vw,365px);transition:filter .3s}
+.programs summary:hover img{filter:brightness(1.12)}
+.programs b{position:absolute;left:14px;top:14px;border-radius:50%;width:42px;height:42px;text-align:center;line-height:42px;background:var(--paper)}
+.programs strong,.programs span{display:block;margin:14px 18px 0;font-size:clamp(18px,1.5vw,28px)}
+.programs span{margin:1px 18px 15px;padding-inline-end:30px;font-size:15px;min-height:58px;font-weight:400}
+.programs details p,.programs details a{display:block;margin:0 18px 14px}
+.programs details a{text-decoration:underline;font-weight:bold}
+.shuttle,.call{grid-template-columns:37% 1fr;align-items:center;margin:2.8vw 0 0;background:var(--sage);color:var(--ink)}
+.shuttle img{height:340px}
+.shuttle div,.call div{padding:34px 5vw}
+.shuttle p,.call p{margin:6px 0 20px;max-width:520px}
+.shuttle small{color:var(--pine)}
+.shuttle h3{font-size:34px}
+.gallery{grid-template-columns:1.7fr 1fr;grid-template-rows:16vw 16vw;direction:ltr}
+.gallery img:first-child{grid-row:span 2}
+.gallery img:nth-child(2){object-position:center 74%}
+#faq{grid-template-columns:1fr 1.3fr}
+.questions details{border-bottom:1px solid #5e223640}
+.questions summary{padding:18px 0;padding-inline-end:52px;font-size:18px}
+.questions p{padding:0 0 18px}
+main .call.wrap{background:var(--pine-dark);color:var(--sand);grid-template-columns:1.1fr 1fr;border:none;padding:0;margin-bottom:6vw}
+.call small{color:var(--sage)}
+.call img{min-height:350px;max-height:460px}
+.dark{background:var(--sand);color:var(--pine-dark)}
+footer{background:var(--wine);color:white;padding:3vw 0}
+.footer-links{padding-bottom:2vw;border-bottom:1px solid #ffffff60}
+footer i{margin-inline-end:auto}
+footer a{margin-inline-start:30px}
+.word{color:var(--sand);font-size:min(14vw,245px)}
+@media(max-width:960px){
+ .lead{min-height:565px}.programs{grid-template-columns:1fr 1fr}.links a{margin:0 9px}
+ #about .intro{grid-template-columns:1fr 1fr}.signature{display:none}.message{margin-top:5vw;width:53%;margin-left:41%}
+ .pair{grid-template-columns:1.2fr 1fr}.shuttle img{height:100%;min-height:280px}
+ .gallery{grid-template-rows:22vw 22vw}
+ .btn{padding:0 18px}.logo{font-size:30px}
+}
+@media(max-width:760px){.links{display:none}.logo{margin-right:auto}.questions summary{font-size:16px}}
+@media(max-width:660px){
+ .lead{padding:16px 0 28px;min-height:0}.lead:before{background:linear-gradient(0deg,#2e1f25ed,transparent 56%)}
+ .lead img{object-position:center 45%}h1{margin:7vw 0 0;font-size:14.5vw}
+ .logo{font-size:27px}.btn,.lang{font-size:14px;padding:0 15px;min-height:44px}.lang{width:44px}
+ .message{margin:81vw auto 0;width:88%;text-align:start}.message h2{font-size:43px}.eyebrow,.down{display:none}
+ .message p{margin:0 0 19px;font-size:15px}.clear{margin-inline-start:4px}
+ .intro,#about .intro,#faq,.shuttle,main .call.wrap{grid-template-columns:1fr;gap:18px}
+ .intro{margin-bottom:28px}.signature{display:block;text-align:start}.signature span{display:none}
+ .signature i,footer i{font-size:29px}main section.wrap{padding:48px 0}
+ .pair,.gallery,.programs{gap:9px}.pair{grid-template-columns:1.4fr 1fr}.pair figure{height:56vw}figcaption{display:none}
+ .programs img{height:44vw}.programs b{width:30px;height:30px;line-height:30px;left:9px;top:9px;font-size:13px}
+ .programs strong,.programs span,.programs details p,.programs details a{margin:10px 12px;font-size:16px}
+ .programs span,.programs details p{font-size:14px;padding:0;min-height:0}
+ .programs summary{padding-bottom:39px}.programs summary:after{bottom:12px}
+ .shuttle{margin-top:24px}.shuttle img,.call img{height:52vw;min-height:0}.shuttle div,.call div{padding:8px 22px 28px}.call div{padding:30px 22px 4px}
+ .gallery{grid-template-columns:1fr 1fr;grid-template-rows:49.5vw 39vw}.gallery img:first-child{grid-row:auto;grid-column:span 2}
+ .footer-links{flex-wrap:wrap;font-size:14px;padding:18px 0}.footer-links i{width:100%;margin-bottom:15px}.footer-links a{margin:0}
+ .word{margin:14px 0}footer{padding-bottom:18px}
+}
+@media(max-width:360px){.programs{grid-template-columns:1fr}.logo{font-size:22px}.btn{padding:0 12px}.message{margin-top:92vw}}
+@media(prefers-reduced-motion:no-preference) and (min-width:661px){
+ .reveal.arrived{animation:enter .65s ease-out both}
+ @keyframes enter{from{transform:translateY(20px);opacity:.45}to{transform:none;opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){:host{scroll-behavior:auto}*{transition:none!important}}
+@media print{*{animation:none!important}}
+main .call.wrap{margin-left:auto;margin-right:auto}
+summary:after{left:15px;right:auto}
+:host([dir=ltr]) summary:after{right:15px;left:auto}
+.programs>*{min-width:0}
+@media(min-width:361px) and (max-width:960px){.programs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.lead img{object-position:50% 83%}.message{margin-top:86vw}.lead:before{background:linear-gradient(0deg,#2e1f25ee,transparent 58%)}}
+@media(max-width:360px){.message{margin-top:98vw}}
+
+.logo{font:700 32px/1.15 var(--poster)}
+h1,.word{letter-spacing:-.055em}
+:lang(en) h2{font-family:var(--poster)}
+.lead h2,nav,.message{color:var(--paper)}
+.intro h2,#faq h2{color:var(--wine)}
+main #programs{background:var(--wine);color:var(--paper);width:100%;padding-left:6%;padding-right:6%;max-width:none}
+#programs .intro h2{color:var(--paper)}
+#programs .intro small,.sport{color:var(--blush)}
+.programs b{background:var(--wine);color:var(--paper)}
+.programs details:nth-child(even){background:var(--pine-dark);color:var(--sand)}
+.programs details a{color:inherit}.programs details:nth-child(even) b{background:var(--pine-dark)}
+.shuttle h3,.shuttle small{color:var(--pine-dark)}
+.shuttle .btn{background:var(--crimson);color:var(--paper)}
+.shuttle img{object-position:50% 60%}
+.call h2{color:inherit}.call a:focus{outline-color:var(--sand)}
+.gallery img:first-child{object-fit:contain;background:var(--sage)}
+.gallery img:nth-child(2){object-position:center 26%}
+.gallery img:last-child{object-position:center 45%}
+#community img,.programs img,.call img{filter:sepia(.12) saturate(.88)}
+.programs details:nth-child(4) img{object-position:center 72%}
+small{color:var(--crimson)}
+.signature{color:var(--wine)}
+.footer-links{border-bottom-color:var(--sand)}
+#programs :focus,.lead :focus,footer :focus{outline:3px solid var(--sand);outline-offset:2px}.programs summary:focus{outline:3px solid currentColor!important;outline-offset:-4px!important}.shuttle a:focus{outline-color:var(--wine)!important}
+@media(max-width:660px){.logo{font-size:25px}.message{margin-top:90vw}.lead img{object-position:center}.message h2{font-size:42px}}
+@media(max-width:365px){.logo{font-size:22px}.message{margin-top:98vw}}
+
+/* Account and learning links stay visible even when the section list collapses. */
+.access{display:flex;align-items:center;margin-right:1.35vw;font-size:15px;font-weight:700}
+.access a{display:inline-flex;align-items:center;min-height:44px;padding:0 .85vw}
+.access a+a:before{content:"";height:1.1em;width:1px;background:currentColor;opacity:.55;margin-right:1.7vw}
+.lead{padding-top:max(16px,1.3vw,env(safe-area-inset-top))}
+footer{padding-bottom:max(18px,3vw,env(safe-area-inset-bottom))}
+@media screen and (max-width:1150px){.links{display:none}.logo{margin-right:auto}.access{margin-right:14px}}
+@media(max-width:660px){
+  nav{flex-wrap:wrap;padding-bottom:0}
+  .access{order:4;width:100%;justify-content:space-between;margin:8px 0 0;font-size:14px;border-top:1px solid #ffffff65}
+  .access a{padding:0}.access a+a:before{display:none}
+  .lead .message{margin-top:76vw}
+}
+@media(max-width:365px){.lead .message{margin-top:84vw}}
+</style>
+<div id="top">
+<a class="skip" href="#programs" data-en="Skip to training">إلى البرامج</a>
+<header class="lead">
+  <picture><source media="(max-width:660px)" srcset="assets/jewel-club/photos/dusk-tall.webp"><img src="assets/jewel-club/photos/dusk-wide.webp" alt="" fetchpriority="high"></picture>
+  <nav class="wrap">
+    <a class="logo" href="#top" dir="ltr">Jewel Plays</a>
+    <div class="links">
+      <a href="#about" data-en="About">عن جويل</a><a href="#programs" data-en="Training">البرامج</a><a href="#community" data-en="Community">المجتمع</a><a href="#faq" data-en="FAQ">الأسئلة</a>
+    </div>
+    <div class="access">
+      <a dir="auto" href="#v" data-en="Jewel Court">ملعب Jewel</a>
+      <a href="#login" data-en="Member sign in">دخول المشتركات</a>
+    </div>
+    <button class="lang" type="button" aria-label="English" lang="en">EN</button>
+    <a class="btn" href="labs/book.html" data-en="Book now">احجزي الآن</a>
+  </nav>
+  <h1 dir="ltr">JEWEL PLAYS</h1>
+  <div class="message">
+    <span class="eyebrow" data-en="Women’s racket coaching">تدريب نسائي لرياضات المضرب</span>
+    <h2 data-en="Your court.">الملعب لكِ</h2>
+    <p data-en="Your first rally starts with one shot. We’ll find your pace together.">من أول ضربة إلى أول تبادل طويل،<br> نبدأ من مستواكِ ونتقدّم على إيقاعكِ.</p>
+    <a class="btn" href="labs/book.html" data-en="Book now">احجزي الآن</a>
+    <a class="btn clear" href="#programs" data-en="Find your session">اكتشفي البرامج</a>
+  </div>
+  <a class="down" href="#about" aria-label="عن جويل" data-label="Learn more">↓</a>
+</header>
+<main>
+  <section id="about" class="wrap reveal">
+    <div class="intro">
+      <div><small dir="ltr">01 &nbsp; / &nbsp; THE CLUB</small><h2 data-en="A coach in your corner.">كلّ لاعبة لها بدايتها</h2></div>
+      <p data-en="A first session starts with a question. What would you like to feel more confident doing? We try a short drill and pick one thing to work on together.">كيف تحبّين أن تشعري في الملعب؟ بهذا السؤال نبدأ. نجرّب تمرينًا قصيرًا، ثم نختار مهارة واحدة تهمّكِ ونخصص لها وقت الحصة.</p>
+      <div class="signature"><i dir="ltr">Coach Jewel</i></div>
+    </div>
+    <div class="pair">
+      <figure><img loading="lazy" src="assets/jewel-club/photos/golden-hour.webp" alt="شخصية جويل من الخلف تحمل مضرب التنس" data-alt="Jewel holding a tennis racket, seen from behind"><figcaption dir="ltr">JEWEL &nbsp; / &nbsp; ON COURT</figcaption></figure>
+      <figure><img loading="lazy" src="assets/jewel-club/photos/palm-tall.webp" alt="كرة تنس فوق كف مفتوحة" data-alt="A tennis ball above an open palm"></figure>
+    </div>
+  </section>
+  <section id="programs" class="wrap reveal">
+    <div class="intro">
+      <div><small dir="ltr">02 &nbsp; / &nbsp; TRAINING</small><h2 data-en="Find your game.">كيف تحبّين أن تلعبي؟</h2></div>
+      <p data-en="Explore four tennis goals. Open a card for a sample activity, then choose tennis and the number of players on the booking page.">أربعة أهداف لحصص التنس. في كل بطاقة مثال لما يمكنكِ تجربته، وفي صفحة الحجز تختارين التنس وعدد اللاعبات.</p>
+    </div>
+    <h3 class="sport" data-en="Tennis">التنس الأرضي</h3>
+    <div class="programs">
+      <details><summary><img loading="lazy" src="assets/jewel-club/photos/strings-tall.webp" alt=""><b>01</b><strong data-en="A first rally">تبادلكِ الأول</strong><span data-en="How the ball feels on the strings.">تتعرّفين على المضرب وارتداد الكرة.</span></summary><p data-en="From near the net, we aim for three gentle exchanges.">من قرب الشبكة، نجرّب تبادل ثلاث كرات بهدوء.</p><a href="labs/book.html" data-en="Book now">احجزي الآن</a></details>
+      <details><summary><img loading="lazy" src="assets/jewel-club/photos/palm-wide.webp" alt=""><b>02</b><strong data-en="A steady serve">إرسال أكثر ثباتًا</strong><span data-en="A repeatable rhythm for your toss.">نبحث عن إيقاع مريح لرمية الكرة.</span></summary><p data-en="First we repeat the toss without hitting. Then we add the racket.">نجرّب الرمية وحدها، ثم نضيف حركة المضرب.</p><a href="labs/book.html" data-en="Book now">احجزي الآن</a></details>
+      <details><summary><img loading="lazy" src="assets/jewel-club/photos/net-tall.webp" alt=""><b>03</b><strong data-en="At the net">قرب الشبكة</strong><span data-en="Short volleys with a partner.">تتدرّبين مع زميلتكِ على الضربة الطائرة.</span></summary><p data-en="One player feeds an easy ball and the other volleys before the bounce. Then swap.">ترسل إحداكما كرة سهلة، وتردّها الأخرى قبل ارتدادها، ثم تتبادلان الدور.</p><a href="labs/book.html" data-en="Book now">احجزي الآن</a></details>
+      <details><summary><img loading="lazy" src="assets/jewel-club/photos/cones-tall.webp" alt=""><b>04</b><strong data-en="Point play">بناء النقطة</strong><span data-en="Choose a target in a short game.">تختارين هدفًا في مباراة قصيرة.</span></summary><p data-en="We start with a crosscourt rally and look for space before changing direction.">نبدأ بتبادل قطري ونبحث عن مساحة مفتوحة قبل تغيير الاتجاه.</p><a href="labs/book.html" data-en="Book now">احجزي الآن</a></details>
+    </div>
+    <aside class="shuttle">
+      <img loading="lazy" src="assets/jewel-club/shuttle.webp" alt="ريشة بيضاء أمام مضرب الريشة الطائرة" data-alt="White shuttlecock and badminton racket">
+      <div><small dir="ltr">BADMINTON</small><h3 data-en="Badminton">الريشة الطائرة</h3><p data-en="Prefer a shuttle? Try a short serve, a light first step and a return to centre. Select badminton when booking.">إن كنتِ تفضّلين الريشة، نجرّب الإرسال القصير وخطوة الانطلاق والعودة إلى وسط الملعب. خيار «ريشة طائرة» متاح في الحجز.</p><a class="btn" href="labs/book.html" data-en="Book now">احجزي الآن</a></div>
+    </aside>
+  </section>
+  <section id="community" class="wrap reveal">
+    <div class="intro"><div><small dir="ltr">03 &nbsp; / &nbsp; COMMUNITY</small><h2 data-en="Better together.">للّعب معًا متعة أخرى</h2></div><p data-en="Bring a friend or a small group. You’ll choose one sport for the session and take turns playing, feeding and watching the ball.">يمكنكِ الحضور مع صديقة أو مجموعة صغيرة. تخترن رياضة واحدة للحصة، وتتبادلن أدوار اللعب وتمرير الكرة أو الريشة وملاحظة مسارها.</p></div>
+    <div class="gallery">
+      <img loading="lazy" src="assets/jewel-club/photos/court-wide.webp" alt="تصوّر علوي لملعب تنس كامل" data-alt="Illustration of a complete tennis court">
+      <img loading="lazy" src="assets/jewel-club/photos/cones-tall.webp" alt="أقماع حصة التنس وقت الغروب" data-alt="Training cones on court at sunset">
+      <img loading="lazy" src="assets/jewel-club/photos/palm-wide.webp" alt="رمية من كفّ مفتوحة" data-alt="Toss from the open hand">
+    </div>
+  </section>
+  <section id="faq" class="wrap reveal">
+    <div><small dir="ltr">04 &nbsp; / &nbsp; FAQ</small><h2 data-en="Before we play">قبل أن نلتقي</h2></div>
+    <div class="questions">
+      <details><summary data-en="Can I start with no experience?">هل تناسبني الحصة لو كانت تجربتي الأولى؟</summary><p data-en="Yes. We’ll start with a short activity to see what feels comfortable.">نعم، نبدأ بتمرين قصير لنتعرّف على مستواكِ ونختار نقطة البداية المناسبة لكِ.</p></details>
+      <details><summary data-en="Can we book as a group?">هل يمكن أن نحجز معًا؟</summary><p data-en="The booking page accepts up to four players. Court rental is separate.">يتسع الحجز لأربع لاعبات كحد أقصى. أجرة الملعب منفصلة عن التدريب.</p></details>
+      <details><summary data-en="When is a booking confirmed?">متى يتأكّد الحجز؟</summary><p data-en="After payment is verified and your time is confirmed. The payment options are STC Pay and barq.">بعد التحقّق من الدفع وتأكيد الموعد مع الكوتش. وسيلتا الدفع هما STC Pay وبرق.</p></details>
+    </div>
+  </section>
+  <section class="call wrap reveal">
+    <div><small dir="ltr">NEXT UP &nbsp; / &nbsp; YOU</small><h2 data-en="Ready to play?">موعدكِ مع الملعب</h2><p data-en="Choose your sport, group size and preferred time.">في صفحة الحجز تختارين الرياضة وعدد اللاعبات والوقت المناسب لكِ.</p><a class="btn dark" href="labs/book.html" data-en="Book now">احجزي الآن</a></div>
+    <img loading="lazy" src="assets/jewel-club/photos/strings-wide.webp" alt="">
+  </section>
+</main>
+<footer><div class="wrap"><div class="footer-links"><i dir="ltr">Coach Jewel</i><a href="#programs" data-en="Training">البرامج</a><a href="#faq" data-en="FAQ">الأسئلة</a><a href="#top" data-en="Back to top ↑">للأعلى ↑</a></div><div class="word" dir="ltr" aria-hidden="true">JEWEL PLAYS</div></div></footer>
+</div>
+</template>
 <main class="wrap" id="app"></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="courts-data.js"></script>
 <script src="courts-directory.js"></script>
+<script>
+// Shared by the lab document and the isolated, built-in visitor view.
+function mountJewelLanding(page, language, onLanguageChange) {
+  const root = document.documentElement;
+  const toggle = page.querySelector('.lang');
+  const title = document.title;
+  const translations = [];
+  for (const [key, attr] of [['en', null], ['alt', 'alt'], ['label', 'aria-label']]) {
+    page.querySelectorAll('[data-' + key + ']').forEach(el => {
+      const ar = attr ? el.getAttribute(attr) : el.innerHTML;
+      translations.push(english => {
+        if (attr) el.setAttribute(attr, english ? el.dataset[key] : ar);
+        else if (english) el.textContent = el.dataset.en;
+        else el.innerHTML = ar;
+      });
+    });
+  }
+  function translate(english) {
+    root.lang = english ? 'en' : 'ar';
+    root.dir = english ? 'ltr' : 'rtl';
+    if (page.host) page.host.dir = root.dir;
+    document.title = english ? 'Your court | Jewel Plays' : title;
+    translations.forEach(render => render(english));
+    toggle.textContent = english ? 'ع' : 'EN';
+    toggle.lang = english ? 'ar' : 'en';
+    toggle.setAttribute('aria-label', english ? 'العربية' : 'English');
+  }
+  translate(language === 'en');
+  toggle.addEventListener('click', () => {
+    translate(root.lang === 'ar');
+    if (onLanguageChange) onLanguageChange(root.lang);
+  });
+
+  // Section links in a shadow root must not become application routes.
+  if (page !== document) {
+    page.querySelectorAll('a[href^="#"]').forEach(link => {
+      const section = page.getElementById(link.hash.slice(1));
+      if (!section) return;
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        section.tabIndex = -1;
+        section.focus({preventScroll:true});
+        const motion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        section.scrollIntoView({behavior:motion ? 'auto' : 'smooth'});
+      });
+    });
+  }
+  let observer;
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    observer = new IntersectionObserver(entries => {
+      entries.filter(entry => entry.isIntersecting).forEach(entry => {
+        entry.target.classList.add('arrived');
+        observer.unobserve(entry.target);
+      });
+    });
+    page.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  }
+  return function unmount() {
+    if (observer) observer.disconnect();
+    document.title = title;
+  };
+}
+
+if (document.body.id === 'top') mountJewelLanding(document, document.documentElement.lang);
+</script>
 <script id="jp-js">
 (function(){
 document.documentElement.dir='rtl';document.documentElement.lang='ar';
@@ -1155,6 +1505,24 @@ function lxWordmarkStatus(){
  function finish(){clearTimeout(reveal);lxWordmarkState='done';lxWordmarkStatus()}
  try{document.fonts.load('58px "Pinyon Script"','Jewel Plays').then(finish,finish)}catch(e){finish()}
 }
+// The builder embeds the lab as an inert template. Keep the original entry as fallback.
+var closeClubHome;
+function showClubHome(){
+ var template=document.getElementById('club-template');
+ if(!template||!app.attachShadow||typeof mountJewelLanding!=='function')return false;
+ if(closeClubHome)return true; // The asynchronous session check may render again.
+ var host=document.createElement('div');
+ host.id='club-landing';
+ host.setAttribute('data-noi18n','');
+ var view=host.attachShadow({mode:'open'});
+ view.appendChild(template.content.cloneNode(true));
+ app.textContent='';
+ app.appendChild(host);
+ app.setAttribute('role','presentation');
+ document.body.classList.add('jp-visiting');
+ closeClubHome=mountJewelLanding(view,LANG,setLang);
+ return true;
+}
 function coachLoginHTML(){
  var h=headerHTML('دخول المدرّبة','');
  h+='<div class="card tint-blush" style="max-width:460px;margin:0 auto"><form id="coachf"><label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" required></label><label style="margin-top:10px">كلمة المرور<input name="pass" type="password" autocomplete="current-password" required minlength="8"></label><div class="row" style="margin-top:12px"><button type="submit" name="mode" value="in">دخول</button><button type="submit" class="ghost" name="mode" value="up">إنشاء حساب المدرّبة (أول مرة فقط)</button></div><p class="err" style="margin-top:10px">'+esc(coachMsg)+'</p></form></div><p style="text-align:center"><a href="#">العودة</a></p>';
@@ -1172,6 +1540,12 @@ function coachSignedIn(user){
 }
 function render(){
  var r=route(),h='';
+ if(!r&&!isCoach&&!(ME&&GEN)&&showClubHome())return;
+ if(closeClubHome){
+  closeClubHome();closeClubHome=null;
+  document.body.classList.remove('jp-visiting');
+  app.removeAttribute('role');
+ }
  if(r==='coach'){h=isCoach?coachHTML():coachLoginHTML()}
  else if(/^v(-|$)/.test(r)){h=visitorHTML(r)}
  else if(ME&&GEN){h=girlHTML(r)}
