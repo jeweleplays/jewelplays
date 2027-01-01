@@ -1,8 +1,14 @@
-/* Jewel Plays • Club collection. Local fonts, OFL notices in type/. */
-@font-face{font-family:JP;src:url(type/sans.woff) format("woff");font-display:swap}
-@font-face{font-family:JP;src:url(type/bold.woff) format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:JPArabic;src:url(type/arabic-Regular.woff) format("woff");font-display:swap}
-@font-face{font-family:JPArabic;src:url(type/arabic-Bold.woff) format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:JPPoster;src:url(type/display.woff) format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:JPSign;src:url(type/italic.woff) format("woff");font-weight:700;font-style:italic;font-display:swap}
-:root{--ink:#101e29;--lime:#e0f45b;--sky:#0657ad;--paper:#fffef9;--wine:#8e3a52;--pine:#104c42;--body:JP,JPArabic,Tahoma,sans-serif;--poster:JPPoster,Impact,sans-serif;--sign:JPSign,Georgia,serif}
+/* Jewel Plays · local families. Licences in type/. */
+@font-face{font-family:"DM Sans";src:url(type/sans.woff) format("woff");font-display:swap}
+@font-face{font-family:"DM Sans";src:url(type/bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"El Messiri";src:url(type/messiri.woff) format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(type/cormorant.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Pinyon Script";src:url(type/pinyon.woff) format("woff");font-display:swap}
+:root{
+ --wine:#5E2236;--ink:#2E1F25;--rose:#9b4a63;--blush:#EDB4C2;
+ --clay:#b4643a;--terra:#C4744A;--pine:#4E7A45;--grass:#5f8f45;
+ --sage:#E2EEDB;--paper:#FBF6F1;--sand:#F6EFE6;
+ --body:"DM Sans","El Messiri",Tahoma,sans-serif;
+ --poster:"Cormorant Garamond",Georgia,serif;
+ --sign:"Pinyon Script","Snell Roundhand",cursive
+}
