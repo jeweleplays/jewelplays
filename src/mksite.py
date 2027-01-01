@@ -73,5 +73,30 @@ s=head+s
 s=s.replace('<main class="wrap" id="app"></main>','</head>\n<body>\n<main class="wrap" id="app"></main>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>',1)
 s=s.rstrip()+'\n</body>\n</html>\n'
 s=s.replace("body{background:var(--bg)","html{background:var(--bg)}body{margin:0;background:var(--bg)",1)
+# Build the guest page from the same HTML, CSS and behaviour as the lab.
+# Only the font definitions escape the shadow root. Alias them to protect the app.
+from pathlib import Path
+repo = Path(__file__).resolve().parents[1]
+labs = repo / 'labs'
+club = (repo / 'assets/jewel-club/club.css').read_text(encoding='utf8')
+landing = (labs / 'landing-v2.html').read_text(encoding='utf8')
+styles = (labs / 'landing-v2.css').read_text(encoding='utf8')
+behaviour = (labs / 'landing-v2.js').read_text(encoding='utf8')
+markup = landing.split('<body id="top">', 1)[1].split('</body>', 1)[0]
+markup = markup.replace('../assets/', 'assets/').replace('href="book.html"', 'href="labs/book.html"')
+markup = markup.replace('href="../index.html#', 'href="#')
+faces, palette = club.split(':root{', 1)
+for family in re.findall(r'@font-face\{font-family:"([^"]+)"', faces):
+    alias = '"JP Home ' + family + '"'
+    faces = faces.replace('"' + family + '"', alias)
+    palette = palette.replace('"' + family + '"', alias)
+faces = faces.replace('url(type/', 'url(assets/jewel-club/type/')
+styles = styles.replace('body{', '#top{').replace('html[dir=ltr]', ':host([dir=ltr])').replace('html{', ':host{')
+view = ('<style>' + faces + '</style>\n<template id="club-template">\n'
+        '<style>:host{' + palette + '\n' + styles + '</style>\n'
+        '<div id="top">' + markup + '</div>\n</template>\n')
+s = s.replace('<main class="wrap" id="app"></main>', view + '<main class="wrap" id="app"></main>', 1)
+s = s.replace('<script id="jp-js">', '<script>\n' + behaviour + '</script>\n<script id="jp-js">', 1)
+
 open('site/index.html','w',encoding='utf8').write(s)
 print('ok',len(s))

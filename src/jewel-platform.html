@@ -958,6 +958,11 @@ html[dir=ltr] .lx-signature .je-arrow svg{transform:scaleX(-1)}
 #app .sl .sl-tools button:not(.x){background:transparent;border:1px solid #efdae1;color:#805b69;font-size:13px;padding:4px 14px}
 #app .sl .sl-call strong{color:#fff}
 #app .sl .sl-head h3{font-family:'El Messiri',serif;font-size:22px;color:#713649}
+/* Guest-only shell. The actual page has a separate style scope. */
+body.jp-visiting{padding:0;background:#FBF6F1}
+body.jp-visiting::before{background:#5E2236}
+.jp-visiting #app{margin:0;padding:0;max-width:none}
+#club-landing{display:block;letter-spacing:normal}
 </style>
 <link rel="stylesheet" href="courts-directory.css">
 <main class="wrap" id="app"></main>
@@ -1147,8 +1152,32 @@ function lxWordmarkStatus(){
  function finish(){clearTimeout(reveal);lxWordmarkState='done';lxWordmarkStatus()}
  try{document.fonts.load('58px "Pinyon Script"','Jewel Plays').then(finish,finish)}catch(e){finish()}
 }
+// The builder embeds the lab as an inert template. Keep the original entry as fallback.
+var closeClubHome;
+function showClubHome(){
+ var template=document.getElementById('club-template');
+ if(!template||!app.attachShadow||typeof mountJewelLanding!=='function')return false;
+ if(closeClubHome)return true; // The asynchronous session check may render again.
+ var host=document.createElement('div');
+ host.id='club-landing';
+ host.setAttribute('data-noi18n','');
+ var view=host.attachShadow({mode:'open'});
+ view.appendChild(template.content.cloneNode(true));
+ app.textContent='';
+ app.appendChild(host);
+ app.setAttribute('role','presentation');
+ document.body.classList.add('jp-visiting');
+ closeClubHome=mountJewelLanding(view,LANG,setLang);
+ return true;
+}
 function render(){
  var r=route(),h='';
+ if(!r&&!isCoach&&!(ME&&GEN)&&showClubHome())return;
+ if(closeClubHome){
+  closeClubHome();closeClubHome=null;
+  document.body.classList.remove('jp-visiting');
+  app.removeAttribute('role');
+ }
  if(r==='coach'&&isCoach){h=coachHTML()}
  else if(/^v(-|$)/.test(r)){h=visitorHTML(r)}
  else if(ME&&GEN){h=girlHTML(r)}
