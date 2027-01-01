@@ -1,0 +1,8 @@
+/* Jewel Plays • Club collection. Local fonts, OFL notices in type/. */
+@font-face{font-family:JP;src:url(type/sans.woff) format("woff");font-display:swap}
+@font-face{font-family:JP;src:url(type/bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:JPArabic;src:url(type/arabic-Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:JPArabic;src:url(type/arabic-Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:JPPoster;src:url(type/display.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:JPSign;src:url(type/italic.woff) format("woff");font-weight:700;font-style:italic;font-display:swap}
+:root{--ink:#101e29;--lime:#e0f45b;--sky:#0657ad;--paper:#fffef9;--wine:#8e3a52;--pine:#104c42;--body:JP,JPArabic,Tahoma,sans-serif;--poster:JPPoster,Impact,sans-serif;--sign:JPSign,Georgia,serif}

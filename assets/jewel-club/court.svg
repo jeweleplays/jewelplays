@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15000 -7000 30000 14000" role="img" aria-labelledby="t">
+<title id="t">ملعب تنس للزوجي والفردي بمقياس المليمتر</title>
+<!-- ITF Rule 1, 2026. Outside edges in mm. Service boxes terminate at the singles lines. -->
+<path fill="#1064b3" d="M-11885-5485h23770v10970h-23770z"/>
+<g fill="none" stroke="#fff" stroke-width="50">
+<path d="M-11860-5460h23720v10920h-23720zM-11860-4090H11860M-11860 4090H11860M-6375-4090V4090M6375-4090V4090M-6375 0H6375M-11835 0h100M11835 0h-100"/>
+</g>
+<path fill="#071d25" opacity=".44" d="M0-6399v12798l-470 450Q-350 0-470-5949z"/>
+<path stroke="#0f2839" stroke-width="105" d="M0-6399V6399"/>
+<path stroke="#fff" stroke-width="45" d="M0-6399V6399"/>
+<g fill="#102d35"><circle cy="-6399" r="73"/><circle cy="6399" r="73"/></g>
+</svg>
