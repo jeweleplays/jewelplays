@@ -60,7 +60,8 @@ details[open] summary:after{content:'−'}
 .programs details p,.programs details a{display:block;margin:0 18px 14px}
 .programs details a{text-decoration:underline;font-weight:bold}
 .shuttle,.call{grid-template-columns:37% 1fr;align-items:center;margin:2.8vw 0 0;background:var(--sage);color:var(--ink)}
-.shuttle img{height:340px}
+.shuttle picture{display:block;min-width:0;align-self:stretch;position:relative;min-height:340px}
+.shuttle img{position:absolute;inset:0;object-position:center}
 .shuttle div,.call div{padding:34px 5vw}
 .shuttle p,.call p{margin:6px 0 20px;max-width:520px}
 .shuttle small{color:var(--pine)}
@@ -84,7 +85,7 @@ footer a{margin-inline-start:30px}
 @media(max-width:960px){
  .lead{min-height:565px}.programs{grid-template-columns:1fr 1fr}.links a{margin:0 9px}
  #about .intro{grid-template-columns:1fr 1fr}.signature{display:none}.message{margin-top:5vw;width:53%;margin-left:41%}
- .pair{grid-template-columns:1.2fr 1fr}.shuttle img{height:100%;min-height:280px}
+ .pair{grid-template-columns:1.2fr 1fr}.shuttle picture{min-height:280px}
  .gallery{grid-template-rows:22vw 22vw}
  .btn{padding:0 18px}.logo{font-size:30px}
 }
@@ -103,7 +104,7 @@ footer a{margin-inline-start:30px}
  .programs strong,.programs span,.programs details p,.programs details a{margin:10px 12px;font-size:16px}
  .programs span,.programs details p{font-size:14px;padding:0;min-height:0}
  .programs summary{padding-bottom:39px}.programs summary:after{bottom:12px}
- .shuttle{margin-top:24px}.shuttle img,.call img{height:52vw;min-height:0}.shuttle div,.call div{padding:8px 22px 28px}.call div{padding:30px 22px 4px}
+ .shuttle{margin-top:24px}.shuttle picture,.call img{height:52vw;min-height:0}.shuttle div,.call div{padding:8px 22px 28px}.call div{padding:30px 22px 4px}
  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:49.5vw 39vw}.gallery img:first-child{grid-row:auto;grid-column:span 2}
  .footer-links{flex-wrap:wrap;font-size:14px;padding:18px 0}.footer-links i{width:100%;margin-bottom:15px}.footer-links a{margin:0}
  .word{margin:14px 0}footer{padding-bottom:18px}
@@ -136,7 +137,6 @@ main #programs{background:var(--wine);color:var(--paper);width:100%;padding-left
 .programs details a{color:inherit}.programs details:nth-child(even) b{background:var(--pine-dark)}
 .shuttle h3,.shuttle small{color:var(--pine-dark)}
 .shuttle .btn{background:var(--crimson);color:var(--paper)}
-.shuttle img{object-position:50% 60%}
 .call h2{color:inherit}.call a:focus{outline-color:var(--sand)}
 .gallery img:first-child{object-fit:contain;background:var(--sage)}
 .gallery img:nth-child(2){object-position:center 26%}
