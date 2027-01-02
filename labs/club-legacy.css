@@ -1,0 +1,27 @@
+/* Public standalone tools. Retain interactive court surface and score colours. */
+html:root{--cream:#fbf6f1;--paper:#fbf6f1;--sand:#f6efe6;--bg:#fbf6f1;--wine:#5e2236;--rose:#8e2f3c;--deep:#2e1f25;--pink:#8e2f3c;--wash:#e2eedb;--soft:#f6efe6;--green:#2f4a2b;--greenbg:#e2eedb;--mint:#e2eedb;--line:#e3d8cc;--muted:#6a5354;--ink:#2e1f25;--olive:#4e7a45;--card:#fffaf5;--wine-dark:#2e1f25;--mute:#705c56;color-scheme:light}
+html body,html[lang=en] body{font-family:var(--body)}
+body h1,body h2,body h3{font-family:var(--body);line-height:1.35}
+html[lang=en] body h1{font-family:var(--poster)}
+body .brand-sub,body .submark{color:var(--wine)}
+.masthead+section.intro,body main.shell>.head,body #entryPanel>.section-head{
+ background:var(--pine-dark);color:var(--paper);border-radius:20px;padding:clamp(16px,2.5vw,36px);margin:16px 0 20px}
+body .masthead+section.intro h1,body .masthead+section.intro p,body main.shell>.head h1,body main.shell>.head p,
+body #entryPanel>.section-head h1,body #entryPanel>.section-head p{color:var(--paper)}
+body .masthead+section.intro .action:not(.primary){background:#fbf6f1;color:var(--wine)}
+body .masthead+section.intro .action.primary,body .choice[aria-pressed=true]{background:#5e2236;color:#fbf6f1}
+body .boutique{display:block;margin-top:16px;border-radius:22px;overflow:hidden}
+body .boutique img{display:block;width:100%;height:clamp(180px,24vw,370px);object-fit:cover}
+body .catalog-intro h1{color:var(--wine)}
+body .exercise-list .jp-lesson{grid-column:1/-1}
+body .catalog-grid article{border:1px solid var(--line)}
+body .header .brand,body .top .brand{color:var(--wine)}
+body .mast-title{color:var(--pine-dark)}
+body .timer-card{border-top:5px solid var(--pine-dark)}
+body .hero#hero{background:#5e2236}
+body .hero#hero .card{background:#2f4a2b}
+body .hero#hero .card h2,body .hero#hero .card p{color:#fbf6f1}
+@media(max-width:560px){body .masthead+section.intro{display:block}body .masthead+section.intro .actions{margin-top:12px}body .header .brand{font-size:26px}}
+@media(max-height:550px) and (orientation:landscape){body .masthead+section.intro{display:flex;padding:8px;margin:4px 0}body .masthead+section.intro .actions{margin:0}}
+/* The embedded surface explorer already has navigation in its host. */
+html.embed body>jewel-header,html.embed body>jewel-footer{display:none!important}
