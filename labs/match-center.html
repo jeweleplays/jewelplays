@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#26151c">
+<title>البطولات والتحكيم | Jewel Plays</title>
+<link rel="stylesheet" href="../assets/jewel-club/club.css">
+<link rel="stylesheet" href="match-center.css">
+<script src="match-core.js" defer></script>
+<script src="match-center.js" defer></script>
+</head>
+<body>
+<header class="bar"><a href="../index.html" dir="ltr">Jewel Plays</a>
+<nav><a href="#desk">الحكم العام</a><a href="#display">شاشة العرض</a><a href="scoreboard.html">مباراة ودّية</a></nav>
+<button id="full">ملء الشاشة</button></header>
+<div role="alert" id="notice"></div>
+<main id="root"></main>
+<footer><span>تجربة محلية على متصفّح واحد. تُحفظ آخر بطولة على هذا الجهاز وتُعرض في نوافذه فقط.</span>
+<div><button id="save">تصدير JSON</button> <label class="file">استيراد JSON<input id="load" type="file" accept=".json,application/json"></label></div></footer>
+<template id="setup">
+<section class="cover">
+<picture><source media="(max-width:600px)" srcset="../assets/jewel-club/photos/umpire-tall.webp"><img src="../assets/jewel-club/photos/umpire-wide.webp" alt="كرسي الحكم ولوحة النتيجة بجانب الشبكة عند الغروب"></picture>
+<div><small>MATCH CENTER &nbsp; / &nbsp; 01</small><h1>يوم البطولة</h1><p>من القرعة وحتى نقطة الحسم، لكل ملعب لوحته ولكل مباراة دورها.</p>
+<button data-do="demo" class="gold">تجربة بطولة بأربعة ملاعب ↙</button></div></section>
+<form id="create">
+<div class="row"><h2>بطولة جديدة</h2><small>تجربة محلية · جهاز واحد</small></div>
+<p>نقترح أسماء رمزية للمشاركات والحكمات، فستظهر على الشاشة وفي الملف المُصدّر. لا حاجة لأي بيانات تواصل.</p>
+<div class="fields">
+<label>اسم البطولة<input required name="title" maxlength="70" placeholder="كأس الربيع"></label>
+<label>التاريخ<input type="date" required name="date"></label>
+<label>الرياضة<select name="sport"><option value="badminton">الريشة الطائرة</option><option value="tennis">التنس</option></select></label>
+<label>المنافسة<select name="format"><option value="single">فردي</option><option value="pair">زوجي</option></select></label>
+<label>عدد الملاعب<input type="number" min="1" max="16" name="courts" value="4" required></label>
+<label>القرعة<select name="draw"><option value="auto">عشوائية</option><option value="manual">يدوية بترتيب القائمة</option></select></label>
+<label class="refs">الحكمات، اسم في كل سطر<textarea name="refs" rows="4" required placeholder="حكمة ١&#10;حكمة ٢"></textarea></label></div>
+<h2>الفئات والمجموعات</h2>
+<p>لكل مشاركة سطر. في الزوجي يُفصل الاسمان بشرطة مائلة / . في القرعة اليدوية تُملأ المجموعة الأولى أولًا ثم التالية، وتتوزّع الزيادة بدءًا من الأولى. لكل لاعبة فئة واحدة.</p>
+<div id="divs"></div><button type="button" data-do="add">＋ فئة إضافية</button>
+<h2>نقاط كل مرحلة</h2>
+<p>شوط واحد بنظام النقاط المخصّص. في التنس يتناوب الطرفان على الإرسال بعد النقطة الأولى ثم كل نقطتين، وفي الريشة يرسل الطرف الفائز بالنقطة. مع خيار الفارق يستمر الشوط حتى التقدّم بنقطتين دون سقف.</p>
+<div id="rules" class="fields"></div>
+<p>تتأهل أول مشاركتين من كل مجموعة. الأولوية لعدد الانتصارات ثم فارق النقاط ثم النقاط المسجّلة ثم ترتيب القرعة. في المجموعة الواحدة تتأهّلان للنهائي مباشرة.</p>
+<button class="gold" type="submit">إعداد القرعة والجدول ←</button></form>
+</template>
+</body></html>
