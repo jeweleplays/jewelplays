@@ -150,7 +150,7 @@ function courtsList(){return (S.cfg&&S.cfg.courts)||[];}
 /* ---------- stores ---------- */
 const SB_URL='https://ogwcqzexxvgkdoestsgc.supabase.co',SB_KEY='sb_publishable_cNbf_h8nEpMoeppqvYBnXw_zdK64EOy';
 const DEFAULT_CODE='lab2jan';
-const SEEDS={lab2jan:{name:'بطولة الريشة – ٢ يناير',sport:'badminton',courts:[1,2,3,4,5],courtNote:'ملعب ٦: إحماء ولعب حر',refs:'أميرة\nصبا\nغادة\nريهام\nديم\nرنا\nريومة\nهالة\nلمى',points:{group:11,r16:15,qf:15,sf:15,third:15,final:21},winBy2:false,third:true,cats:[{id:'c1',name:'المتقدم',groups:2,advance:2,draw:'random',entries:''},{id:'c2',name:'المفتوح',groups:2,advance:2,draw:'random',entries:''}],groups:{},pin:''}};
+const SEEDS={lab2jan:{name:'بطولة الريشة – ٢ يناير',sport:'badminton',courts:[1,2,3,4,5],courtNote:'ملعب ٦: إحماء ولعب حر',refs:'أميرة\nصبا\nغادة\nريهام\nديم\nرنا\nريومة\nهالة\nلمى',points:{group:11,r16:15,qf:15,sf:15,third:15,final:21},winBy2:false,third:true,cats:[{id:'c1',name:'المتقدم',groups:2,advance:2,draw:'random',entries:''},{id:'c2',name:'المفتوح',groups:2,advance:2,draw:'random',entries:''}],groups:{},pin:'',times:{groupStart:'16:30',groupEnd:'17:30',koStart:'17:40',koEnd:'18:50'}}};
 function meshStore(code,onStatus){
   const KEY='jewel.t.'+code;let st={cfg:null,cfgV:0,cfgTs:0,m:{},del:{}};
   try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r));}catch(e){}
@@ -279,6 +279,40 @@ function refFor(m){
   const cs=courtsList(),ci=Math.max(0,cs.indexOf(m.court));const slot=m.slot||1;
   return refs[((Math.floor((slot-1)/2)*cs.length)+ci)%refs.length];
 }
+function toMin(t){const m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?Number(m[1])*60+Number(m[2]):null;}
+function fmtMin(x){x=Math.round(x);let hh=Math.floor(x/60)%24,mm=x%60;const pm=hh>=12;let h12=hh%12||12;return h12+':'+String(mm).padStart(2,'0')+(pm?' م':' ص');}
+function matchTime(m){
+  const t=(S.cfg&&S.cfg.times)||{};if(!m.slot)return'';
+  const g=S.matches.filter(x=>x.stage==='group').map(x=>x.slot||0);const gMax=g.length?Math.max(...g):0;
+  if(m.stage==='group'){const a=toMin(t.groupStart),b=toMin(t.groupEnd);if(a==null)return'';const per=(b!=null&&b>a&&gMax)?(b-a)/gMax:10;return fmtMin(a+(m.slot-1)*per);}
+  const ko=S.matches.filter(x=>x.stage!=='group').map(x=>x.slot||0);const kMin=ko.length?Math.min(...ko):m.slot;
+  const a=toMin(t.koStart);if(a==null)return'';return fmtMin(a+(m.slot-kMin)*15);
+}
+function projected(catId){
+  const cat=(S.cfg.cats||[]).find(c=>c.id===catId);const gs=Object.keys(groupDefs()[catId]||{}).sort();if(!cat||!gs.length)return null;
+  const adv=Math.max(1,Number(cat.advance)||2),q=[];for(let r=0;r<adv;r++)gs.forEach(g=>q.push((r===0?'أول':r===1?'ثاني':r===2?'ثالث':'رابع')+' المجموعة '+g));
+  const n=q.length,stage={16:'r16',8:'qf',4:'sf',2:'final'}[n];if(!stage)return null;
+  const cols=[];let pairs=[];for(let i=0;i<n/2;i++)pairs.push([q[i],q[n-1-i]]);let st=stage;
+  while(true){cols.push({st,pairs});if(st==='final')break;const nx=KO_ORDER[KO_ORDER.indexOf(st)+1];const np=[];for(let i=0;i<pairs.length/2;i++)np.push(['الفائزة '+(2*i+1),'الفائزة '+(2*i+2)]);pairs=np;st=nx;}
+  return h('div',{class:'br'},cols.map(c=>h('div',{class:'col'},h('h4',null,STAGES[c.st]),c.pairs.map(([a,b])=>h('div',{class:'bm'},h('div',null,h('span',null,a)),h('div',null,h('span',null,b)))))));
+}
+function schedule(limit){
+  const ms=S.matches.filter(m=>m.status!=='done').sort((a,b)=>(a.slot||0)-(b.slot||0)||a.court-b.court);
+  const show=limit?ms.slice(0,limit):ms;if(!show.length)return h('p',{class:'hint'},'لا مباريات متبقية.');
+  return h('div',{class:'tw'},h('table',null,h('thead',null,h('tr',null,['الوقت','الملعب','المرحلة','المباراة','الحكمة',''].map(t=>h('th',null,t)))),
+    h('tbody',null,show.map(m=>h('tr',{class:m.status==='live'?'q':null},h('td',{class:'n'},matchTime(m)),h('td',{class:'n'},String(m.court)),h('td',null,matchLabel(m)),h('td',null,m.a+' × '+m.b),h('td',null,refFor(m)),h('td',null,m.status==='live'?h('span',{class:'tag live'},'الآن '+(m.sa||0)+'–'+(m.sb||0)):h('span',{class:'tag'},'قادمة')))))));
+}
+function treeFor(catId){return koMatches(catId).length?bracket(catId):projected(catId);}
+function overview(){
+  const box=h('div');if(!S.cfg)return box;
+  if(!S.matches.length){box.appendChild(h('div',{class:'panel'},h('h2',null,'القرعة لم تُسحب بعد'),h('p',{class:'hint'},'تظهر هنا شجرة المباريات والجدول بعد توليد الجدول من لوحة المنظمة.')));return box;}
+  box.appendChild(h('div',{class:'panel'},h('h2',null,'على الملاعب الآن'),h('div',{class:'courts'},courtsList().map(c=>courtCard(c,true)))));
+  box.appendChild(h('div',{class:'panel'},h('h2',null,'جدول المباريات القادمة'),schedule(12)));
+  (S.cfg.cats||[]).forEach(cat=>{const st=standings(cat.id),tr=treeFor(cat.id);
+    const p=h('div',{class:'panel'},h('h2',null,cat.name+' · شجرة البطولة'));if(tr)p.appendChild(tr);
+    const g=h('div',{class:'grid2',style:'margin-top:12px'});Object.keys(st).forEach(k=>g.appendChild(standTable(k,st[k],Number(cat.advance)||2)));p.appendChild(g);box.appendChild(p);});
+  return box;
+}
 function matchLabel(m){let t=catName(m.cat)+' · '+STAGES[m.stage];if(m.stage==='group')t+=' '+m.group;return t;}
 
 /* ---------- rendering ---------- */
@@ -320,6 +354,7 @@ function vHome(){
       h('a',{class:'card',href:orgOK()&&S.cfg?'#control':'#org'},h('span',{class:'ic'},'⭐'),h('b',null,'المنظمة'),h('span',null,'إعداد البطولة، توليد الجدول، التأهيل، وتعديل النتائج.'))
     ),
     h('p',{class:'hint',style:'margin-top:18px'},h('a',{href:'#new',style:'color:var(--pink)'},'+ إنشاء بطولة جديدة'),' — بأي عدد من الملاعب والحكمات واللاعبات.')));
+  $app.appendChild(overview());
 }
 function vOrg(){
   if(orgOK()&&S.cfg){go('control');return;}
@@ -351,6 +386,8 @@ function vSetup(){
   const inCourts=h('input',{value:c.courts.join('، '),placeholder:'1، 2، 3، 4',oninput:dirty});
   const inNote=h('input',{value:c.courtNote||'',placeholder:'مثال: ملعب ٥ احتياطي وودّي · ملعب ٦ إحماء ولعب حر',oninput:dirty});
   const inRefs=h('textarea',{oninput:dirty,placeholder:'كل اسم في سطر'});inRefs.value=c.refs||'';
+  const tm=Object.assign({groupStart:'16:30',groupEnd:'17:30',koStart:'17:40',koEnd:'18:50'},c.times||{});
+  const tIn={};['groupStart','groupEnd','koStart','koEnd'].forEach(k=>tIn[k]=h('input',{type:'time',value:tm[k],oninput:dirty}));
   const inPin=h('input',{type:'password',inputmode:'numeric',placeholder:c.pin?'•••• (اتركيه فارغًا لإبقائه)':'ضعي رمزًا من ٤ أرقام',oninput:dirty});
   const pts={};const ptsBox=h('div',{class:'grid2'},Object.keys(STAGES).map(k=>{pts[k]=h('input',{type:'number',min:1,max:99,value:c.points[k]||21,oninput:dirty});return h('label',{class:'f'},'نقاط '+STAGES[k],pts[k]);}));
   const inWin=h('input',{type:'checkbox',checked:c.winBy2,onchange:dirty});
@@ -369,6 +406,7 @@ function vSetup(){
   c.cats.forEach(cat=>catsBox.appendChild(catEl(cat)));
   wrap.append(
     h('div',{class:'panel'},h('h2',null,'البطولة'),h('div',{class:'grid2'},h('label',{class:'f'},'اسم البطولة',inName),h('label',{class:'f'},'الرياضة',inSport),h('label',{class:'f'},'ملاعب المباريات (أرقامها)',inCourts),h('label',{class:'f'},'ملاحظة عن بقية الملاعب (تظهر على الشاشة)',inNote),h('label',{class:'f'},'رمز المنظمة (يحمي الإعداد ولوحة الحكم العام)',inPin))),
+    h('div',{class:'panel'},h('h2',null,'الأوقات'),h('div',{class:'grid2'},h('label',{class:'f'},'بداية المجموعات',tIn.groupStart),h('label',{class:'f'},'نهاية المجموعات',tIn.groupEnd),h('label',{class:'f'},'بداية الإقصائيات',tIn.koStart),h('label',{class:'f'},'نهاية الإقصائيات',tIn.koEnd)),h('p',{class:'hint'},'يوزّع النظام أوقات المباريات تقريبيًا داخل هذه الفترات.')),
     h('div',{class:'panel'},h('h2',null,'الحكمات'),h('label',{class:'f'},'أسماء الحكمات',inRefs),h('p',{class:'hint'},'يوزّع النظام الحكمات على الملاعب تلقائيًا بالتناوب: كل حكمة مباراتان ثم راحة (إذا كان عدد الحكمات أكبر من عدد الملاعب). ويمكنكِ تغيير حكمة أي مباراة من لوحة الحكم العام.')),
     h('div',{class:'panel'},h('h2',null,'النقاط'),ptsBox,h('div',{class:'row',style:'margin-top:12px'},h('label',{class:'chk'},inWin,'فارق نقطتين للفوز (بحد أقصى +٩)'),h('label',{class:'chk'},inThird,'مباراة المركز الثالث')),
       S.cfg&&S.cfg.sport==='tennis'?h('p',{class:'hint'},'في التنس تُحسب النقاط بنظام النقاط المتتالية (مثل كسر التعادل).'):null),
@@ -379,8 +417,9 @@ function vSetup(){
       if(!courts.length){toast('اكتبي رقم ملعب واحد على الأقل');return;}
       const points={};Object.keys(pts).forEach(k=>points[k]=Math.max(1,Number(pts[k].value)||21));
       let pin=(S.cfg&&S.cfg.pin)||'';if(inPin.value.trim()){if(inPin.value.trim().length<4){toast('الرمز ٤ أرقام على الأقل');return;}pin=await sha(inPin.value.trim());}
-      if(!pin){toast('ضعي رمز المنظمة أولًا حتى لا يعدّل أحد البطولة');return;}
-      const nc=Object.assign({},S.cfg||{},{pin,name:inName.value.trim(),sport:inSport.value,courts,courtNote:inNote.value.trim(),refs:inRefs.value,points,winBy2:inWin.checked,third:inThird.checked,cats,groups:(S.cfg&&S.cfg.groups)||{}});
+      if(!pin)toast('تنبيه: لم تضعي رمز المنظمة بعد، فأي أحد يستطيع التعديل.');
+      const times={};Object.keys(tIn).forEach(k=>times[k]=tIn[k].value);
+      const nc=Object.assign({},S.cfg||{},{times,pin,name:inName.value.trim(),sport:inSport.value,courts,courtNote:inNote.value.trim(),refs:inRefs.value,points,winBy2:inWin.checked,third:inThird.checked,cats,groups:(S.cfg&&S.cfg.groups)||{}});
       try{await store.setCfg(nc);S.cfg=nc;try{localStorage.setItem('jewel.org.'+CODE,pin);}catch(e){}S.setupDirty=false;toast('حُفظ الإعداد ✓');go(S.matches.length?'control':'control');}catch(e){toast('تعذّر الحفظ. تأكدي من تسجيل الدخول.');}
     }},'حفظ الإعداد'),h('span',{class:'hint'},'بعد الحفظ: «توليد الجدول» من لوحة الحكم العام.')));
   $app.appendChild(wrap);
@@ -419,7 +458,7 @@ function vControl(){
       h('button',{class:'btn sm green',onclick:()=>toast(makeKO(cat.id))},'توليد الإقصائيات'),
       h('button',{class:'btn sm ghost',onclick:()=>toast(advanceKO(cat.id))},'الدور التالي')));
     const gwrap=h('div',{class:'grid2'});Object.keys(st).forEach(g=>gwrap.appendChild(standTable(g,st[g],adv)));box.appendChild(gwrap);
-    const ko=koMatches(cat.id);if(ko.length)box.appendChild(h('div',{style:'margin-top:14px'},bracket(cat.id)));
+    const tr=treeFor(cat.id);if(tr)box.appendChild(h('div',{style:'margin-top:14px'},tr));
     $app.appendChild(box);
   });
   // all matches
@@ -430,12 +469,12 @@ function vControl(){
     const refs=lines(S.cfg.refs);const rs=h('select',{class:'mini',style:'width:110px',onchange:()=>patchMatch(m.id,{ref:rs.value||null})},h('option',{value:''},'تلقائي: '+refFor(Object.assign({},m,{ref:null}))),refs.map(r=>h('option',{value:r},r)));rs.value=m.ref||'';
     const ia=h('input',{class:'mini',type:'number',value:m.sa||0}),ib=h('input',{class:'mini',type:'number',value:m.sb||0});
     const st=m.status==='done'?h('span',{class:'tag done'},'انتهت'):m.status==='live'?h('span',{class:'tag live'},'مباشرة'):h('span',{class:'tag'},'بانتظار');
-    tb.appendChild(h('tr',null,h('td',{class:'n'},String(m.slot||'')),h('td',null,sel),h('td',null,matchLabel(m)),h('td',null,m.a+' × '+m.b),h('td',null,ia,' ',ib),h('td',null,st),h('td',null,rs),
+    tb.appendChild(h('tr',null,h('td',{class:'n'},matchTime(m)||String(m.slot||'')),h('td',null,sel),h('td',null,matchLabel(m)),h('td',null,m.a+' × '+m.b),h('td',null,ia,' ',ib),h('td',null,st),h('td',null,rs),
       h('td',null,h('button',{class:'btn sm green',onclick:()=>{const a=Number(ia.value)||0,b=Number(ib.value)||0;if(a===b){toast('لا تعادل في الشوط');return;}patchMatch(m.id,{sa:a,sb:b,status:'done',hist:[]});}},'اعتماد'),' ',
         h('button',{class:'btn sm ghost',onclick:()=>patchMatch(m.id,{sa:0,sb:0,hist:[],status:'pending',server:null})},'تصفير'))));
   });
   $app.appendChild(h('div',{class:'panel'},h('h2',null,'كل المباريات'),h('p',{class:'hint'},'الدور = رقم الجولة. غيّري الملعب أو الحكمة من القائمة، أو اكتبي النتيجة واضغطي «اعتماد».'),
-    h('div',{class:'tw'},h('table',null,h('thead',null,h('tr',null,['الدور','الملعب','المرحلة','المباراة','النتيجة','الحالة','الحكمة',''].map(t=>h('th',null,t)))),tb))));
+    h('div',{class:'tw'},h('table',null,h('thead',null,h('tr',null,['الوقت','الملعب','المرحلة','المباراة','النتيجة','الحالة','الحكمة',''].map(t=>h('th',null,t)))),tb))));
 }
 function standTable(g,rows,adv){
   return h('div',{class:'tw'},h('h3',{style:'font-size:16px;margin:4px 0 6px'},'المجموعة '+g),h('table',null,h('thead',null,h('tr',null,['','اللاعبة','لعبت','فوز','خسارة','الفارق'].map(t=>h('th',null,t)))),
@@ -453,8 +492,8 @@ function courtCard(c,withRef){
   const d=m.status==='done',l=m.status==='live';
   const ln=(side)=>{const nm=side==='a'?m.a:m.b,sc=side==='a'?m.sa:m.sb;return h('div',{class:'line'},h('span',{class:'nm'},m.server===side&&l?h('span',{class:'dot'}):null,nm),h('span',{class:'sc'},String(sc||0)));};
   return h('div',{class:'court'+(l?' live':'')},h('div',{class:'row'},h('span',{class:'no'},'COURT '+c),h('span',{class:'sp'}),l?h('span',{class:'tag live'},'مباشرة'):h('span',{class:'tag'},'التالية الآن')),
-    h('div',{class:'meta'},'ملعب '+c+' · '+matchLabel(m)+' · إلى '+target(m)),ln('a'),ln('b'),
-    h('div',{class:'next'},(withRef!==false&&refFor(m)?('الحكمة: '+refFor(m)+' · '):'')+(nx?('بعدها: '+nx.a+' × '+nx.b+(refFor(nx)?' (الحكمة '+refFor(nx)+')':'')):'آخر مباراة على هذا الملعب')));
+    h('div',{class:'meta'},'ملعب '+c+' · '+matchLabel(m)+' · إلى '+target(m)+(matchTime(m)?' · '+matchTime(m):'')),ln('a'),ln('b'),
+    h('div',{class:'next'},(withRef!==false&&refFor(m)?('الحكمة: '+refFor(m)+' · '):'')+(nx?('بعدها'+(matchTime(nx)?' ('+matchTime(nx)+')':'')+': '+nx.a+' × '+nx.b+(refFor(nx)?' (الحكمة '+refFor(nx)+')':'')):'آخر مباراة على هذا الملعب')));
 }
 
 /* referee */
@@ -506,7 +545,8 @@ function vTV(){
   const cat=cats[S.tvCat%cats.length];const st=standings(cat.id);
   const low=h('div',{class:'tvlow'});
   Object.keys(st).forEach(g=>low.appendChild(h('div',{class:'panel'},h('div',{class:'row'},h('h2',{style:'font-size:20px'},cat.name),h('span',{class:'tag'},'المجموعة '+g)),standTable(g,st[g],Number(cat.advance)||2))));
-  if(koMatches(cat.id).length)low.appendChild(h('div',{class:'panel',style:'grid-column:1/-1'},h('h2',{style:'font-size:20px'},cat.name+' · الإقصائيات'),bracket(cat.id)));
+  const tr=treeFor(cat.id);if(tr)low.appendChild(h('div',{class:'panel',style:'grid-column:1/-1'},h('h2',{style:'font-size:20px'},cat.name+' · شجرة البطولة'),tr));
+  low.appendChild(h('div',{class:'panel',style:'grid-column:1/-1'},h('h2',{style:'font-size:20px'},'المباريات القادمة'),schedule(8)));
   $app.appendChild(low);
 }
 setInterval(()=>{if(S.view==='tv'){const c=document.querySelector('.clock');if(c)c.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}},20000);
