@@ -24,3 +24,18 @@
   toggle.addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";render()});
   render();
 })();
+
+// The catalogue and all shared product templates keep a single public navigation.
+(() => {
+  const root = document.querySelector('.catalog-intro');
+  if (root) {
+    const cover = document.createElement('picture');
+    cover.className = 'boutique';
+    cover.innerHTML = '<source media="(max-width:520px)" srcset="../assets/jewel-club/photos/shop-tall.webp">' +
+      '<img src="../assets/jewel-club/photos/shop-wide.webp" alt="">';
+    root.before(cover);
+  }
+  const directory = document.createElement('script');
+  directory.src = 'jewel-nav.js';
+  document.head.append(directory);
+})();
