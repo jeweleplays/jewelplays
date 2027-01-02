@@ -106,6 +106,7 @@ tr.q td{color:var(--gold)}
 .corner{position:absolute;top:12px;font-family:var(--lat);font-weight:700;font-size:15px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(251,246,241,.35);color:rgba(251,246,241,.55)}
 .corner.r{right:14px}.corner.l{left:14px}
 .corner.on{background:var(--gold);color:#3B0F1E;border-color:var(--gold)}
+.preq{margin-top:12px}
 .callbar{text-align:center;margin:0 0 12px;padding:12px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
 .callbar b{display:block;font-family:var(--lat);font-size:clamp(20px,3vw,30px);letter-spacing:.3px}
 .callbar span{display:block;color:var(--mute);font-size:16px;margin-top:2px}
@@ -332,9 +333,9 @@ function overview(){
 }
 function players(x){return String(x||'').split('/').map(p=>p.trim()).filter(Boolean);}
 function replay(m){
-  const T=target(m),first=m.first||'a';let server=first,pos={a:[0,1],b:[0,1]},sa=0,sb=0,call='',ar='';
+  const T=target(m),first=m.first||'a';let server=first,pos=m.posInit?{a:(m.posInit.a||[0,1]).slice(),b:(m.posInit.b||[0,1]).slice()}:{a:[0,1],b:[0,1]},sa=0,sb=0,call='',ar='';
   const nm=k=>k==='a'?m.a:m.b;const iv={11:6,15:8,21:11}[T];
-  if(!(m.hist||[]).length){call=nm(first)+' to serve; love all; play';ar='ترسل '+nm(first)+'، صفر للجميع، العبن';}
+  if(!(m.hist||[]).length){const fp=players(nm(first));const fn=fp.length>1?fp[pos[first][0]]:nm(first);call=fn+' to serve; love all; play';ar='ترسل '+fn+'، صفر للجميع، العبن';}
   (m.hist||[]).forEach((w,i)=>{const prev=server;if(w==='a')sa++;else sb++;if(w===prev)pos[w]=[pos[w][1],pos[w][0]];server=w;
     const a=w==='a'?sa:sb,b=w==='a'?sb:sa;
     call=(w!==prev?'Service over, ':'')+a+(a===b?' all':'–'+b);ar=(w!==prev?'انتقل الإرسال، ':'')+a+(a===b?' للجميع':'–'+b);
@@ -547,13 +548,27 @@ function vRef(){
       h('div',{class:'refpick'},lines(S.cfg.refs).map(n=>h('button',{onclick:()=>pick(n)},n))),h('div',{class:'row',style:'margin-top:12px'},other,h('button',{class:'btn sm',onclick:()=>pick(other.value.trim())},'متابعة'))));
     return;}
   const head=h('div',{class:'refhead'},h('h2',null,'ملعب '+c),m?h('span',{class:'tag'},matchLabel(m)+' · إلى '+target(m)):null,h('span',{class:'tag live'},'الحكمة: '+me),h('button',{class:'btn ghost sm',onclick:()=>{S.pickRef=true;render(true);}},'تبديل الحكمة'),h('span',{class:'sp'}),
-    h('button',{class:'btn ghost sm',onclick:()=>{S.swap=!S.swap;render();}},'⇄ تبديل الجهتين'),h('button',{class:'btn ghost sm',onclick:()=>go('ref')},'ملعب آخر'));
+    m&&m.status!=='done'?h('button',{class:'btn ghost sm',onclick:()=>patchMatch(m.id,{rightSide:(m.rightSide||'a')==='a'?'b':'a'})},'⇄ تبديل الجهتين'):null,m&&!(m.hist&&m.hist.length)&&m.status==='live'?h('button',{class:'btn ghost sm',onclick:()=>{S.setupMatch=m.id;render(true);}},'إعداد المباراة'):null,h('button',{class:'btn ghost sm',onclick:()=>go('ref')},'ملعب آخر'));
   $app.appendChild(head);
   if(!m){$app.appendChild(h('div',{class:'endbox'},h('b',null,'لا مباريات متبقية على هذا الملعب 🤍'),h('span',{class:'hint'},'انتظري تعليمات الحكم العام.')));return;}
-  if(m.status==='pending'&&!(m.hist&&m.hist.length)){
-    $app.appendChild(h('div',{class:'endbox'},h('b',null,m.a+'  ×  '+m.b),h('p',{class:'hint'},'من يبدأ الإرسال؟'),h('div',{class:'refbar'},
-      h('button',{class:'btn',onclick:()=>{wake();patchMatch(m.id,{status:'live',server:'a',first:'a',hist:[],sa:0,sb:0,startedAt:Date.now(),refBy:me,call:m.a+' to serve; love all; play',callAr:'ترسل '+m.a+'، صفر للجميع، العبن'});}},m.a),
-      h('button',{class:'btn green',onclick:()=>{wake();patchMatch(m.id,{status:'live',server:'b',first:'b',hist:[],sa:0,sb:0,startedAt:Date.now(),refBy:me,call:m.b+' to serve; love all; play',callAr:'ترسل '+m.b+'، صفر للجميع، العبن'});}},m.b))));
+  if(m.status==='pending'&&!(m.hist&&m.hist.length)||S.setupMatch===m.id){
+    const st=S.pre&&S.pre.id===m.id?S.pre:(S.pre={id:m.id,right:m.rightSide||'a',first:m.first||'a',sp:(m.posInit&&m.posInit.a?null:null),srvIdx:0,rcvIdx:0});
+    const pa=players(m.a),pb=players(m.b),dbl=pa.length>1||pb.length>1;
+    const nm=k=>k==='a'?m.a:m.b,rk=st.first==='a'?'b':'a';
+    const opt=(label,cur,choices,set)=>h('div',{class:'preq'},h('span',{class:'hint'},label),h('div',{class:'refbar',style:'justify-content:flex-start;margin-top:6px'},
+      choices.map(([v,t])=>h('button',{class:'btn sm '+(cur===v?'':'ghost'),onclick:()=>{set(v);render(true);}},t))));
+    const box=h('div',{class:'panel'},h('h2',null,'إعداد المباراة: '+m.a+'  ×  '+m.b),h('p',{class:'hint'},'حدّدي الجهات والإرسال كما في القرعة، ثم ابدئي.'),
+      opt('على يمين الحكمة:',st.right,[['a',m.a],['b',m.b]],v=>st.right=v),
+      opt('من تبدأ الإرسال؟',st.first,[['a',m.a],['b',m.b]],v=>{st.first=v;st.srvIdx=0;st.rcvIdx=0;}),
+      dbl&&players(nm(st.first)).length>1?opt('المرسِلة الأولى (تبدأ في المربع الأيمن):',st.srvIdx,players(nm(st.first)).map((p,i)=>[i,p]),v=>st.srvIdx=v):null,
+      dbl&&players(nm(rk)).length>1?opt('المستقبِلة الأولى (في المربع الأيمن):',st.rcvIdx,players(nm(rk)).map((p,i)=>[i,p]),v=>st.rcvIdx=v):null,
+      h('div',{class:'refbar',style:'margin-top:14px'},h('button',{class:'btn green',onclick:()=>{wake();
+        const posInit={a:[0,1],b:[0,1]};posInit[st.first]=st.srvIdx===1?[1,0]:[0,1];posInit[rk]=st.rcvIdx===1?[1,0]:[0,1];
+        const server=nm(st.first),sv=players(server),srvName=sv.length>1?sv[st.srvIdx]:server;
+        S.setupMatch=null;S.pre=null;
+        patchMatch(m.id,{status:'live',server:st.first,first:st.first,rightSide:st.right,posInit,hist:[],sa:0,sb:0,startedAt:m.startedAt||Date.now(),refBy:me,call:srvName+' to serve; love all; play',callAr:'ترسل '+srvName+'، صفر للجميع، العبن'});}},'Love all — ابدئي المباراة'),
+        S.setupMatch===m.id?h('button',{class:'btn ghost',onclick:()=>{S.setupMatch=null;S.pre=null;render(true);}},'إلغاء'):null));
+    $app.appendChild(box);
     const nx=nextOn(c);if(nx)$app.appendChild(h('p',{class:'hint',style:'text-align:center'},'بعدها: '+nx.a+' × '+nx.b));
     return;
   }
@@ -569,7 +584,7 @@ function vRef(){
       h('div',{class:'sv'},isS?('● الإرسال'+(players(k==='a'?m.a:m.b).length>1?': '+R.srvName:'')+' · '+(lit==='R'?'يمين ▸ Right':'يسار ◂ Left')):(players(k==='a'?m.a:m.b).length>1?'تستقبل: '+R.rcvName:'')),
       h('div',{class:'plus'},over?'':'اضغطي لإضافة نقطة'));};
   $app.appendChild(h('div',{class:'callbar'},h('b',{dir:'ltr'},R.call),h('span',null,R.ar)));
-  $app.appendChild(h('div',{class:'pad'},S.swap?[side('b'),side('a')]:[side('a'),side('b')]));
+  $app.appendChild(h('div',{class:'pad'},(m.rightSide||'a')==='a'?[side('a'),side('b')]:[side('b'),side('a')]));
   $app.appendChild(h('div',{class:'refbar'},h('button',{class:'btn ghost',onclick:undo,disabled:!(m.hist&&m.hist.length)},'↶ تراجع عن آخر نقطة')));
   if(over){const w=m.sa>m.sb?m.a:m.b;
     $app.appendChild(h('div',{class:'endbox'},h('b',null,'انتهى الشوط: '+m.sa+' – '+m.sb),h('p',null,'الفائزة: '+w),h('div',{class:'refbar'},
