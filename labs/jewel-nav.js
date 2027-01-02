@@ -6,7 +6,7 @@ const labs=/\/labs\/[^/]+\.html$/.test(location.pathname);
 const page=location.pathname.split('/').pop();
 const url=path=>new URL(path,base).href;
 const data=[
- ['home','../index.html','الرئيسية','Home','calm-court',1],
+ ['home','../index.html','الرئيسية','Home','ball-sky',1],
  ['hub','jewel-court.html','ملعب Jewel','Jewel Court'],
  ['plans','packages.html','الباقات','Packages','passes',1],
  ['book','book-v2.html','احجزي الآن','Book now','planner',1],
@@ -18,7 +18,7 @@ const data=[
  ['court','court-studio.html','استوديو ملعب التنس','Tennis Court Studio','tennis-top',3],
  ['bird','court-studio.html?sport=badminton','استوديو ملعب الريشة','Badminton Court Studio','bird-top',3],
  ['venues','../index.html#v-courts','دليل الملاعب','Court directory','court',3],
- ['tournament','match-center.html','البطولات والتحكيم','Match Center','umpire',4],
+ ['tournament','../tournament/','البطولات','Tournaments','umpire',4],
  ['game','../index.html#v-match','مباراة ودّية','Play a match','net',4],
  ['score','scoreboard.html','لوحة الحكم','Scoreboard','strings',4],
  ['rotate','badminton-rotation.html','تناوب الريشة','Badminton rotation','shuttle',4],
@@ -26,7 +26,7 @@ const data=[
  ['food','online-program.html#fuel','تغذية الملعب','Court nutrition','fuel',2],
  ['next','play-next.html','خطوتكِ المقبلة','Your next step','jewel',1],
  ['store','store.html','المتجر','Training shop','shop',1],
- ['level','level-test.html','اختبار المستوى','Level check','golden-hour',2],
+ ['level','online-program.html#test','اختبار المستوى','Level check','golden-hour',2],
  ['login','../index.html#login','دخول المشتركات','Member sign in','palm',1]
 ];
 const menuCSS=`
@@ -37,7 +37,7 @@ nav,footer{background:#291820;padding:12px max(4%,14px);color:#fbf6f1}
 a,button{color:inherit;text-decoration:none;font:inherit;padding:9px 12px;border:0;background:none;border-radius:32px;cursor:pointer;text-align:start}
 a:focus-visible,button:focus-visible{outline:2px solid #eab980;outline-offset:2px}
 a:hover,button:hover{background:#ffffff13}
-.brand{display:flex;align-items:center;gap:9px;padding:0;font:700 28px "Cormorant Garamond",serif}
+:host([compact]) .quick{display:none}.brand{white-space:nowrap;display:flex;align-items:center;gap:9px;padding:0;font:700 28px "Cormorant Garamond",serif}
 .brand img{width:34px;height:34px;border-radius:50%;margin-inline-end:4px}
 .btn{color:#411929;background:#f0d3a1;font-weight:700;white-space:nowrap}
 .btn:hover{background:#ffe1b2}
@@ -67,12 +67,13 @@ function link(key,cls=''){
 }
 function chrome(container,end,landing){
  const host=document.createElement(end?'jewel-footer':'jewel-header');
+ if(!labs&&!landing)host.setAttribute("compact","");
  const box=host.attachShadow({mode:'open'});
  function draw(){
    const list=data.map(row=>link(row[0])).join('');
    const brand=`<a class="brand" href="${url('../index.html')}" dir="ltr"><img src="${url('../assets/jewel-marks/mark-2.webp')}" alt="">Jewel Plays</a>`;
    const en=language();
-   const toggle=landing||page==='jewel-court.html'?`<button id="lang" aria-label="${en?'العربية':'English'}">${en?'ع':'EN'}</button>`:'';
+   const toggle=landing||!labs||page==='jewel-court.html'?`<button id="lang" aria-label="${en?'العربية':'English'}">${en?'ع':'EN'}</button>`:'';
    const nav=`<nav><div class="bar">${brand}<div class="quick">${['hub','plans','online','tournament'].map(k=>link(k)).join('')}</div>
      <div class="tools">${link('login','login')}${toggle}${link('book','btn')}
      <button id="toggle" aria-expanded="false" aria-controls="menu">☰ ${local('القائمة','Menu')}</button></div></div>
@@ -88,6 +89,7 @@ function chrome(container,end,landing){
    host.onfocusout=()=>setTimeout(()=>{if(!box.activeElement)show(false)},0);
    if(toggle)box.getElementById('lang').onclick=()=>{
      if(landing)landing.querySelector('.lang').click();
+     else if(!labs)document.querySelector('#app .langb')?.click();
      else location.search=en?'?lang=ar':'?lang=en';
    };
  }
@@ -100,7 +102,7 @@ function catalogue(){
    document.documentElement.dir='ltr';document.documentElement.lang='en';document.title='Jewel Court | Jewel Plays';
    root.querySelector('h1').innerHTML='<i>Jewel</i> Court';
    root.querySelector('p').textContent='From a short home session to the last point of a tournament, where would you like to start?';
-   root.querySelector('.vista a').textContent='Match Center ↘';root.querySelector('h2').textContent='Explore';
+   root.querySelector('.vista a').textContent='Tournaments ↘';root.querySelector('h2').textContent='Explore';
    root.querySelector('#filters').setAttribute('aria-label','Filter activities');
  }
  const list=root.querySelector('#collection'),photos=url('../assets/jewel-club/photos/');
@@ -130,13 +132,19 @@ function visitorTools(container){
  if(!container.querySelector('.jp-guest')){
    const style=document.createElement('style');style.className='jp-guest';
    style.textContent=`
+   #app .vz>.lx{width:100%;margin-inline:0}
+   #app .vz>.lx .lx-bar,#app .vz~.langb{display:none}
+   #app .vz .ml .ml-card,#app .vz .ml-card{background:#e2eedb;border-color:#c2d5b6}
+   #app .vz .ml-card strong{color:#2f4a2b}
+   #app .vz .ml-panel:not(.ml-zoom){color:#2e1f25;background:#fbf6f1}
    .vz .jp-lesson,.vz .jp-strip{display:flex;gap:10px;flex-wrap:wrap;margin:16px auto}
    .vz .jp-lesson a,.vz .jp-strip a{color:#fbf6f1;background:#5e2236;border-radius:24px;padding:10px 16px;font-size:15px}
    .vz .jp-lesson a+a,.vz .jp-strip a+a{background:#2f4a2b}
    .vz .ml{--ml-accent:#5e2236;--ml-dark:#2f4a2b;--ml-line:#d7c7b6;--ml-tint:#e2eedb}
    .vz .ml .ml-panel{background:#fbf6f1;border-color:#e5d5be;border-top-color:#5e2236}
    .vz .mc:not(.mc-big) .m-head{background:#2f4a2b;border-radius:20px;padding:24px}
-   .vz .mc:not(.mc-big) .m-head :is(p,h2,.muted){color:#fbf6f1}
+   #app .vz #mc .m-head p,#app .vz #mc .m-head h2,#app .vz #mc .m-head .muted{color:#fbf6f1}
+   #app .vz #mc .jp-strip a{color:#fbf6f1;border:1px solid #f0d3a199}
    .vz .jp-cover{display:block;width:100%;height:clamp(165px,23vw,325px);object-fit:cover;border-radius:20px;margin:18px 0}
    .vz .ml-panel.ml-zoom{background:#24161c}
    .vz jewel-header,.vz jewel-footer{display:block;margin:12px auto}
@@ -174,7 +182,10 @@ function visitorTools(container){
  }
 }
 function lessons(){
- if(page==='court-studio.html'&&new URLSearchParams(location.search).get('sport')==='badminton')document.querySelector('button[data-sport="badminton"]')?.click();
+ if(page==='court-studio.html'&&new URLSearchParams(location.search).get('sport')==='badminton'){
+   const activate=()=>document.querySelector('button[data-sport="badminton"][aria-pressed="false"]')?.click();
+   if(document.readyState==='complete')activate();else addEventListener('load',activate,{once:true});
+ }
  const style=document.createElement('style');
  style.textContent=`
  .jp-lesson{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:16px 0 5px;font:700 14px/1.5 "DM Sans","El Messiri",sans-serif}
@@ -182,7 +193,6 @@ function lessons(){
  .jp-lesson a+a{background:#2f4a2b}
  .jp-lesson a:hover{text-decoration:underline}
  @media print{.jp-lesson{display:none!important}}
- body.display jewel-header,body.display jewel-footer,body.judge jewel-header,body.judge jewel-footer{display:none}
  `;
  document.head.append(style);
  if(page==='serve-lessons.html'){
@@ -196,7 +206,11 @@ function lessons(){
    const connect=()=>document.querySelectorAll('.drill .copy').forEach((a,i)=>actionLinks(a,i>=3&&i<=4?'six':'month'));
    connect();new MutationObserver(connect).observe(document.getElementById('content'),{childList:true});
  }
- if(page.startsWith('store-'))document.querySelectorAll('.workout,.preview-intro,.accordion-body').forEach(a=>actionLinks(a,page.includes('fitness')?'month':'six'));
+ if(page.startsWith('store-'))document.querySelectorAll('.exercise-list li, .preview-intro').forEach(a=>actionLinks(a,page.includes('fitness')?'month':'six'));
+ if(page.startsWith('store-'))for(const item of document.querySelectorAll('.accordion-body')){
+   if(!item.querySelector('.exercise-list'))actionLinks(item,page.includes('fitness')?'month':'six');
+ }
+ if(page==='trial-level.html')document.querySelectorAll('#plan .blk>div:last-child').forEach(item=>actionLinks(item,'trial'));
  if(page==='gear-lab.html')actionLinks(document.getElementById('grip'),'six');
  if(page==='badminton-rotation.html')actionLinks(document.querySelector('main'),'four','badminton');
 }
@@ -224,7 +238,6 @@ function enhance(doc,container,landing){
    if(tiles[3])tiles[3].src=url('../assets/jewel-club/photos/agility-wide.webp');
    const mosaic=doc.querySelectorAll('.gallery img');
    if(mosaic[0])mosaic[0].src=url('../assets/jewel-club/photos/tennis-top-wide.webp');
-   if(mosaic[1])mosaic[1].src=url('../assets/jewel-club/photos/rings-tall.webp');
  }
 }
 function visit(){
