@@ -277,7 +277,12 @@ function nextOn(c){const q=courtQueue(c).filter(m=>m.status!=='done');const cur=
 function refFor(m){
   if(m.ref)return m.ref;if(m.refBy&&m.status!=='pending')return m.refBy;const refs=lines(S.cfg&&S.cfg.refs);if(!refs.length)return'';
   const cs=courtsList(),ci=Math.max(0,cs.indexOf(m.court));const slot=m.slot||1;
-  return refs[((Math.floor((slot-1)/2)*cs.length)+ci)%refs.length];
+  const busy=new Set();S.matches.filter(x=>x.slot===m.slot).forEach(x=>[x.a,x.b].forEach(n=>String(n).split('/').forEach(p=>busy.add(p.trim()))));
+  const start=((Math.floor((slot-1)/2)*cs.length)+ci)%refs.length;
+  const used=new Set();S.matches.filter(x=>x.slot===m.slot&&cs.indexOf(x.court)<ci&&!x.ref).forEach(x=>used.add(refFor(x)));
+  const isBusy=r=>[...busy].some(p=>p&&(p===r||p.startsWith(r+' ')||p.split(' ')[0]===r));
+  for(let k=0;k<refs.length;k++){const r=refs[(start+k)%refs.length];if(!isBusy(r)&&!used.has(r))return r;}
+  return refs[start];
 }
 function toMin(t){const m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?Number(m[1])*60+Number(m[2]):null;}
 function fmtMin(x){x=Math.round(x);let hh=Math.floor(x/60)%24,mm=x%60;const pm=hh>=12;let h12=hh%12||12;return h12+':'+String(mm).padStart(2,'0')+(pm?' م':' ص');}
