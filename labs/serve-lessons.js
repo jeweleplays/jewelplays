@@ -16,7 +16,7 @@
  document.body.classList.toggle('story',story);
  document.querySelector('main').innerHTML=list.map(([title,text,tip],i)=>{
    const index=ids[i],label=index===9?'تمرين الرمية':(index<=4?'مراحل الإرسال':'رمية الكرة');
-   const file=index===9?'jewel-club/photos/dusk-wide.webp':'jewel-teaching/step-'+index+'.webp';
+   const file=index===9?'jewel-club/photos/calm-court-wide.webp':'jewel-teaching/step-'+index+'.webp';
    return '<article id="'+({1:'serve',5:'toss',9:'exercise'}[index]||'step-'+index)+'">'+
      '<div class="rail"><b dir="ltr">JEWEL PLAYS</b><span>تنس · '+label+'</span><bdi>0'+(i+1)+' / 0'+list.length+'</bdi></div>'+
      '<img alt="'+title+'" src="../assets/'+file+'">'+
