@@ -337,8 +337,9 @@ function replay(m){
   const nm=k=>k==='a'?m.a:m.b;const iv={15:8,21:11}[T];
   if(!(m.hist||[]).length){const fp=players(nm(first)),rk0=first==='a'?'b':'a',rp0=players(nm(rk0));const fn=fp.length>1?fp[pos[first][0]]:nm(first),rn=rp0.length>1?rp0[pos[rk0][0]]:nm(rk0);
     const R0=m.rightSide||'a',L0=R0==='a'?'b':'a',tw=m.toss||first,el=m.elect||'serve';
-    call='Ladies and gentlemen. On my right, '+nm(R0)+'; on my left, '+nm(L0)+'. '+nm(tw)+' won the toss and elected to '+(el==='serve'?'serve':'receive')+'. '+fn+' to serve to '+rn+'; love all; play';
-    ar='سيداتي. على يميني '+nm(R0)+'، وعلى يساري '+nm(L0)+'. فازت '+nm(tw)+' بالقرعة واختارت '+(el==='serve'?'الإرسال':'الاستقبال')+'. ترسل '+fn+' إلى '+rn+'، صفر للجميع، العبن';}
+    const jn=k=>players(nm(k)).join(' and '),ja=k=>players(nm(k)).join(' و');
+    call='Ladies and gentlemen, on my right '+jn(R0)+'; on my left '+jn(L0)+'. '+fn+' serve to '+rn+', love all, play';
+    ar='سيداتي وسادتي، على يميني '+ja(R0)+'، وعلى يساري '+ja(L0)+'. '+fn+' ترسل إلى '+rn+'، صفر للجميع، العبن';}
   (m.hist||[]).forEach((w,i)=>{const prev=server;if(w==='a')sa++;else sb++;if(w===prev)pos[w]=[pos[w][1],pos[w][0]];server=w;
     const a=w==='a'?sa:sb,b=w==='a'?sb:sa;
     call=(w!==prev?'Service over, ':'')+a+(a===b?' all':'–'+b);ar=(w!==prev?'انتقل الإرسال، ':'')+a+(a===b?' للجميع':'–'+b);
