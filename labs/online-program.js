@@ -128,7 +128,7 @@
       '<div class="row">'+action('training','تمارين الأسبوع ↓','button light')+
       '<a href="#test" class="subtle">اختبار المستوى</a></div>'+
       '<small>اشتراك شهري عن بُعد &nbsp; · &nbsp; السعر: يُعتمد من الكوتش</small></div>'+
-      '<img src="'+photos+'golden-hour.webp" alt="لاعبة تنس من الخلف وقت الغروب"></section>'+
+      '<img src="'+photos+'kit-wide.webp" alt="حقيبة الملعب مع زجاجة ماء وموزة ومنشفة ومضرب"></section>'+
       '<section id="week" tabindex="-1">'+periodBar()+
       '<p class="print-week">'+periodLabel({start:period.start,end:C.plus(period.start,6)})+'</p><div class="weeks">'+tiles+'</div>'+
       '<p class="caption">الأسبوع الأول نموذج مجاني. في الاشتراك تفتح الملفات أسبوعًا بأسبوع. تبقى الأسابيع التالية مقفلة في هذه المعاينة.</p>'+
@@ -345,7 +345,7 @@
   function fuel() {
     return '<section class="hero fuel"><div class="pitch"><span class="kicker" dir="ltr">04 &nbsp; / &nbsp; COURT FUEL</span>'+
       '<h1>طاقة للملعب</h1><p>اختيارات بسيطة ترافقكِ من تجهيز الحقيبة إلى آخر تبادل، بما يناسب شهيّتكِ وراحتكِ.</p></div>'+
-      '<img src="'+art+'fuel.webp" alt="قارورة ماء وتمر ويوسفي على مقعد بجوار الملعب"></section>'+
+      '<img src="'+photos+'fuel-wide.webp" alt="ماء وموز وعنب ومنشفة للملعب"></section>'+
       '<p class="disclaimer">إرشادات عامة؛ للخطة الخاصة أو أي حالة صحية راجعي أخصائية تغذية</p>'+
       '<div class="fuel-grid"><article class="panel"><span class="kicker" dir="ltr">01 &nbsp; / &nbsp; BEFORE</span>'+
       '<h2>قبل التمرين</h2><p>بعض الماء مع وجبتكِ يهيّئكِ للحركة. عندما يتّسع الوقت، قد يناسبكِ شوفان باللبن والموز، أو خبز بالبيض والخيار. إذا اقترب وقت اللعب، فثمرة فاكهة مألوفة خيار خفيف.</p></article>'+

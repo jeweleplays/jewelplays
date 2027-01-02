@@ -3,11 +3,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>برامج التدريب | Coach Jewel · by Jewel Plays</title>
+<script defer src="jewel-nav.js"></script>
 <link rel="stylesheet" href="../assets/jewel-club/club.css">
 <link rel="stylesheet" href="packages.css">
 <header><div dir="ltr"><i>Coach Jewel</i> · by Jewel Plays</div><a href="#options">البرامج ↓</a></header>
 <main>
-<section class="hero"><div><small dir="ltr">PERSONAL COACHING</small><h1>من أين نبدأ؟</h1><p>ربما تتمنّين تبادلًا أطول، أو إرسالًا أهدأ. نختار هدفًا يمكنكِ ملاحظته في الملعب، ونعود إليه في نهاية البرنامج.</p><a href="#options">اكتشفي مساركِ ↓</a></div><img alt="لاعبة جويل من الخلف على ملعب طيني" src="../assets/jewel-club/photos/golden-hour.webp"></section>
+<section class="hero"><div><small dir="ltr">PERSONAL COACHING</small><h1>من أين نبدأ؟</h1><p>ربما تتمنّين تبادلًا أطول، أو إرسالًا أهدأ. نختار هدفًا يمكنكِ ملاحظته في الملعب، ونعود إليه في نهاية البرنامج.</p><a href="#options">اكتشفي مساركِ ↓</a></div><img alt="بطاقات التدريب" src="../assets/jewel-club/photos/passes-wide.webp"></section>
 <section class="choose" id="options">
 <h2>مسارات التدريب</h2>
 <p>يمكنكِ الاطّلاع على تفاصيل كل حصة وما يصلكِ بين اللقاءات. جميع البرامج معروضة للمراجعة، ويُحدّد المبلغ مع الكوتش قبل الدفع.</p>
@@ -15,6 +16,7 @@
 <div class="cards plan-cards" aria-live="polite" id="catalog"></div>
 <noscript>يمكنكِ الاطّلاع على الحصص من <a href="book.html">صفحة الحجز الحالية</a>.</noscript>
 </section>
+<section class="terms"><h2>تفضّلين التدريب من البيت؟</h2><a href="online-program.html">الأسبوع الأول من البرنامج الأونلاين ↖</a></section>
 <section class="future"><small dir="ltr">JEWEL PLAYS</small><h2>قريبًا في خططنا</h2><p>نستكشف بطاقة هدية تختار صاحبتها موعدها، ودعوة صديقة تشاركينها بنفسكِ. هذان الخياران قيد الدراسة ولا يقبلان طلبات الآن.</p></section>
 <section class="terms"><h2>قبل تأكيد الموعد</h2><p>أجرة الملعب منفصلة عن التدريب. تتحقّقين من المبلغ مع الكوتش قبل التحويل عبر <bdi>STC Pay</bdi> أو برق. يتأكّد الحجز بعد التحقّق من الدفع وتأكيد الموعد.</p><a href="book.html">الحجز الحالي ↖</a></section>
 </main><footer><i dir="ltr">Coach Jewel</i></footer>
@@ -25,15 +27,16 @@ function displayPlans(sport) {
   const tennis = sport === 'tennis';
   choices.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.sport === sport)));
   const photo = document.querySelector('.hero img');
-  photo.src = tennis ? '../assets/jewel-club/photos/golden-hour.webp' : '../assets/jewel-offers/badminton.webp';
-  photo.alt = tennis ? 'لاعبة جويل من الخلف على ملعب طيني' : 'ريشة بيضاء ومضرب الريشة الطائرة';
+  photo.src = tennis ? '../assets/jewel-club/photos/passes-wide.webp' : '../assets/jewel-offers/badminton.webp';
+  photo.alt = tennis ? 'بطاقات تدريب على مقعد الملعب' : 'ريشة بيضاء ومضرب الريشة الطائرة';
   document.getElementById('catalog').innerHTML = jewelPlans.filter(p=>p[sport]).map(p=>
-    '<article><b dir="ltr">'+p.tag+'</b><small>'+p.label+'</small><h3>'+p.name+'</h3><p>'+p.goal+'</p>'+
+    '<article id="plan-'+p.id+'"><b dir="ltr">'+p.tag+'</b><small>'+p.label+'</small><h3>'+p.name+'</h3><p>'+p.goal+'</p>'+
     '<details><summary>'+(p.id==='home'?'الأسابيع الأربعة':'داخل البرنامج')+'</summary><ol>'+
     p[sport].map(step=>'<li>'+step+'</li>').join('')+'</ol><p>'+p.extras+'</p></details>'+
     '<strong>السعر: يُعتمد من الكوتش</strong><a href="book-v2.html?plan='+p.id+'&amp;sport='+sport+'">'+
     (p.id==='home'?'استفسار عن البرنامج':'طلب موعد')+' ↖</a></article>').join('');
 }
 choices.forEach(b=>b.addEventListener('click',()=>displayPlans(b.dataset.sport)));
-displayPlans('tennis');
+displayPlans(new URLSearchParams(location.search).get('sport')==='badminton'?'badminton':'tennis');
+if(location.hash.startsWith('#plan-'))document.getElementById(location.hash.slice(1))?.scrollIntoView();
 </script></html>

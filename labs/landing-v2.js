@@ -62,3 +62,28 @@ function mountJewelLanding(page, language, onLanguageChange) {
 }
 
 if (document.body.id === 'top') mountJewelLanding(document, document.documentElement.lang);
+
+// The guest directory is external so private views keep their own navigation.
+(function installJewelNavigation(){
+  const standalone=document.body.id==='top';
+  function loadDirectory(){
+    if(!standalone&&!document.getElementById('club-landing')&&!document.querySelector('#app .vz'))return;
+    if(document.querySelector('script[data-jewel-directory]'))return;
+    const script=document.createElement('script');
+    script.dataset.jewelDirectory='';
+    script.src=(standalone?'':'labs/')+'jewel-nav.js';
+    document.head.appendChild(script);
+  }
+  if(standalone)loadDirectory();
+  else{
+    const view=document.getElementById('app');
+    if(view){
+      const watch=new MutationObserver(()=>{
+        loadDirectory();
+        if(document.querySelector('script[data-jewel-directory]'))watch.disconnect();
+      });
+      watch.observe(view,{childList:true});
+    }
+    loadDirectory();
+  }
+})();
